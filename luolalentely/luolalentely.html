@@ -615,6 +615,8 @@ let AX=0,AY=0;
 /* Ammuksiin ja sirpaleisiin veto vaikuttaa voimakkaammin kuin aluksiin, jotta nopeiden luotien kaartuminen näkyy
    (VWING.DOC: Grav-Gun vaikuttaa kaikkiin ammuksiin). */
 const PROJ_PULL=10;
+/* Aluksiin veto 1,5-kertaisena (käyttäjän toive: kenttä vahvemmaksi aluksille). */
+const SHIP_PULL=1.5;
 const attractors=[];
 function buildAttractors(){attractors.length=0;
   for(const p of projs){
@@ -1481,14 +1483,15 @@ const LM_REACH=14,DM_DIV=5,DM_CAP=48;
 /* Äänipommi: lähimaasto muuttuu pölyksi (osa leijuu sorapartikkeleina ja asettuu kasoiksi), räjähde ei syty.
    Vahinko aluksiin pienenee jyrkästi etäisyyden mukaan. Molemmat koneet ajavat maastomuutoksen (viesti so);
    vahingon päättää isäntä. */
-const SONIC_R=15;
+/* Äänipommi: säde ja osuus pölyksi muuttuneesta maasta, joka putoaa mutana (sorana). */
+const SONIC_R=24,SONIC_MUD=0.7;
 function sonicBlast(x,y,owner){
   if(net.mode==='host')net.send({t:'so',x:Math.round(x*10)/10,y:Math.round(y*10)/10});
   const r=SONIC_R,r2=r*r,x0=Math.max(2,Math.floor(x-r)),x1=Math.min(W-3,Math.ceil(x+r)),y0=Math.max(2,Math.floor(y-r)),y1=Math.min(H-3,Math.ceil(y+r));
   for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++){const dx=cx+0.5-x,dy=cy+0.5-y;if(dx*dx+dy*dy>r2)continue;const i=cy*W+cx,t=grid[i];
     if(t!==ROCK&&t!==RUBBLE&&t!==PLANT&&t!==WOOD&&t!==METAL&&t!==EXPL&&t!==ICE)continue;
     const sh=shade[i];grid[i]=EMPTY;aux[i]=0;
-    if(R()<0.3)spawnP(PR,cx+0.5,cy+0.5,(R()-0.5)*16,(R()-0.5)*16,9,sh);}
+    if(R()<SONIC_MUD)spawnP(PR,cx+0.5,cy+0.5,(R()-0.5)*16,(R()-0.5)*16,9,sh);}
   wakeRect(x0,y0,x1,y1);setMmDirty(true);
   rings.push({x,y,r:r*1.6,age:0});sfx.play('sonic',{x,y,vol:0.8});
   if(net.mode==='guest')return;
@@ -1535,20 +1538,22 @@ const BURN_ACC=200,BURN_MAXV=330;
 const MOTION=new Set(['dart','spin']);
 
 /* Pulssilaser: säde siiven kärjestä suoraan eteen, osuu heti. Vain isäntä; säde lähetetään liittyjälle piirrettäväksi. */
-const LASER_R=220,LASER_DMG=14;
+/* Kantama, vahinko ja säteen puolileveys (osuu tämän verran keskilinjan sivuun, polttaa leveämmän reiän). */
+const LASER_R=320,LASER_DMG=24,LASER_W=2.5;
 const beams=[];
-function addBeam(x0,y0,x1,y1){beams.push({x0,y0,x1,y1,age:0});if(net.mode==='host')net.send({t:'lz',a:[x0,y0,x1,y1].map(v=>Math.round(v*10)/10)});}
+/* w: piirtoleveyden kerroin (pulssilaser 2, tornin hiukkassäde 1). */
+function addBeam(x0,y0,x1,y1,w){beams.push({x0,y0,x1,y1,age:0,w:w||1});if(net.mode==='host')net.send({t:'lz',a:[x0,y0,x1,y1].map(v=>Math.round(v*10)/10),w:w||1});}
 function fireLaser(s){const c=Math.cos(s.a),sn=Math.sin(s.a),side=(s.laserSide=-(s.laserSide||1));
   const x0=s.x+c*2-sn*3*side,y0=s.y+sn*2+c*3*side;let x=x0,y=y0,hit=null,solid=false;
   for(let d=0;d<LASER_R;d+=1){x=x0+c*d;y=y0+sn*d;const cx=Math.floor(x),cy=Math.floor(y);
     if(cx<1||cy<1||cx>=W-1||cy>=H-1)break;
     const t=grid[cy*W+cx];if(t!==EMPTY&&t!==WATER&&t!==FIRE){solid=true;break;}
-    let h=null;for(const o of ships){if(o===s||!o.alive)continue;const rr=o.mode==='pilot'?3:5;if((o.x-x)**2+(o.y-y)**2<rr*rr){h=o;break;}}
+    let h=null;for(const o of ships){if(o===s||!o.alive)continue;const rr=(o.mode==='pilot'?3:5)+LASER_W;if((o.x-x)**2+(o.y-y)**2<rr*rr){h=o;break;}}
     if(h){hit=h;break;}
-    const e=enemyAt(x,y,0);if(e){hurtEnemy(e,LASER_DMG);break;}}
-  addBeam(x0,y0,x,y);sfx.play('ziu',{x:s.x,y:s.y,vol:0.6,rate:1.3});
+    const e=enemyAt(x,y,LASER_W);if(e){hurtEnemy(e,LASER_DMG);break;}}
+  addBeam(x0,y0,x,y,2);sfx.play('ziu',{x:s.x,y:s.y,vol:0.6,rate:1.3});
   if(hit){hit.hurt(LASER_DMG,s);for(let k=0;k<5;k++)spawnP(PS,x,y,(R()-0.5)*90,(R()-0.5)*90,0.2+R()*0.2);}
-  else if(solid)explode(x,y,2.5,0,s,true);}
+  else if(solid)explode(x,y,4,0,s,true);}
 
 /* Inertian kumoaja: kaikki liike NULL_R:n säteellä pysähtyy (ammukset, alukset, hiukkaset). Isäntä päättää;
    liittyjä pysäyttää omat hiukkasensa ja piirtää renkaan viestistä nu. */
@@ -1827,6 +1832,8 @@ const DEFS=[
 const K0=DEFS[0].keys,K1=DEFS[1].keys,KALL={};for(const a in K0)KALL[a]=[...K0[a],...K1[a]];
 /* Napalm: palaa aluksessa enintään NAPALM_MAX s (vesi sammuttaa), vahinko sekunnissa. */
 const NAPALM_MAX=15,NAPALM_DMG=11;
+/* Maan sisään jäänyt aavealus: vahinko = perus + siirto (soluja) · kerroin. */
+const GHOST_STUCK=[20,3];
 /* Maassa jäätynyt alus pysyy jäässä vähintään FROZEN_MIN s (maan kosketus sulattaa vasta sen jälkeen). */
 const FROZEN_MIN=2.5;
 /* Kilven palautuminen: odotus ja nopeus (kuntoa sekunnissa). */
@@ -1918,7 +1925,7 @@ class Ship{
     const wp=WEAPONS[this.weapon],burn=wp.id==='burner'&&I.special&&this.ammo>0&&!crit(this,CR_AUX);
     if(burn){this.vx+=c*BURN_ACC*dt;this.vy+=s*BURN_ACC*dt;this.thrusting=true;}
     this.vy+=SET.g*dt;
-    if(attractors.length){attract(this.x,this.y,false,this);this.vx+=AX*dt;this.vy+=AY*dt;}
+    if(attractors.length){attract(this.x,this.y,false,this);this.vx+=AX*dt*SHIP_PULL;this.vy+=AY*dt*SHIP_PULL;}
     const cx=Math.floor(this.x),cy=Math.floor(this.y);
     const wetNow=cx>=0&&cy>=0&&cx<W&&cy<H&&grid[cy*W+cx]===WATER;
     if(wetNow&&!this.wasWet&&Math.hypot(this.vx,this.vy)>40)sfx.play('splash',{x:this.x,y:this.y,vol:0.6});this.wasWet=wetNow;
@@ -1926,7 +1933,11 @@ class Ship{
     this.vx*=0.998;this.vy*=0.998;
     const mv=spin?SPIN_MAXV:burn?Math.max(BURN_MAXV,SET.maxv*1.4):SET.maxv,sp=Math.hypot(this.vx,this.vy);if(sp>mv){this.vx*=mv/sp;this.vy*=mv/sp;}
     if(this.ghost){this.x=Math.max(3,Math.min(W-4,this.x+this.vx*dt));this.y=Math.max(3,Math.min(H-4,this.y+this.vy*dt));}
-    else{if(this.hullHit(this.x,this.y,this.a))this.unstick();this.move(dt);}
+    else{if(this.hullHit(this.x,this.y,this.a)){const d=this.unstick();
+        /* Aavealus jäi maan sisään (energia loppui tai nappi päästettiin): vahinko syvyyden mukaan. */
+        if(this.ghostPrev)this.crash(GHOST_STUCK[0]+d*GHOST_STUCK[1]);}
+      this.move(dt);}
+    this.ghostPrev=this.ghost;
     if(!this.alive)return;
     wormTeleport(this);
     this.checkBase();if(this.onBase)this.fuel=Math.min(100,this.fuel+40*dt);}
@@ -1941,8 +1952,9 @@ class Ship{
     if(this.dartT<=0){this.vx*=0.4;this.vy*=0.4;}}
   /* Maan sisään jäänyt alus (aavealuksen energia loppui) siirretään lähimpään vapaaseen kohtaan. */
   rcBreak(){if(this.rcT>=0){const t=ships[this.rcT];if(t&&t.ctrlBy===this.id)t.ctrlBy=-1;}this.rcT=-1;}
+  /* Palauttaa siirron pituuden (0, jos vapaata kohtaa ei löytynyt). */
   unstick(){for(let r=1;r<=40;r++)for(let k=0;k<16;k++){const a=k/16*6.283,x=this.x+Math.cos(a)*r,y=this.y+Math.sin(a)*r;
-      if(!this.hullHit(x,y,this.a)){this.x=x;this.y=y;return;}}}
+      if(!this.hullHit(x,y,this.a)){this.x=x;this.y=y;return r;}}return 0;}
   checkBase(){this.onBase=false;
     if(Math.hypot(this.vx,this.vy)<30){
       for(let dy=2;dy<=7;dy++)for(let dx=-4;dx<=4;dx++){const bx=Math.floor(this.x+dx),by=Math.floor(this.y+dy);
@@ -2212,7 +2224,8 @@ function updProjs(dt){
         if(dms.length&&(t==='bullet'||t==='pellet')){let d=null;for(const m of dms)if(!m.pop&&Math.abs(m.x-p.x)<2.5&&Math.abs(m.y-p.y)<2.5){d=m;break;}
           if(d){d.pop=true;dead=true;break;}}
         /* Ohjus ja reittipisteohjus eivät osu ampujaansa (pudotettu ohjus jäisi muuten nopean aluksen alle). */
-        const hs=shipAt(p.x,p.y,t==='bullet'||t==='pellet'?5:6,p.owner,ms||wm?0:p.age);
+        /* Ampujan suoja lasketaan todellisesta lentoajasta (kiertävän luodin ikä on jäädytetty, p.orb kertoo kiertoajan). */
+        const hs=shipAt(p.x,p.y,t==='bullet'||t==='pellet'?5:6,p.owner,ms||wm?0:p.age+(p.orb||0));
         /* Tykkitornit ja H-wingit (vihollisten omat ammukset eivät osu niihin). */
         if(!hs&&!p.en&&enemies.length){const e=enemyAt(p.x,p.y,1);if(e){const dmg=t==='bullet'?BULLET.dmg:t==='pellet'?6:t==='pulse'?2:0;if(dmg)hurtEnemy(e,dmg);if(t==='snow')freezeEnemy(e);impact(p,null);dead=true;break;}}
         if(hs||cellSolid(p.x,p.y)){impact(p,hs);dead=true;}}
@@ -2725,7 +2738,7 @@ function onData(d){if(!d||typeof d!=='object')return;
     case 'pb':if(net.mode==='guest')detonatePad(d.x|0,d.y|0);break;
     case 'so':if(net.mode==='guest')sonicBlast(d.x,d.y,null);break;
     case 'pl':if(net.mode==='guest')plasticBlob(d.x,d.y,d.vx,d.vy);break;
-    case 'lz':if(net.mode==='guest'){beams.push({x0:d.a[0],y0:d.a[1],x1:d.a[2],y1:d.a[3],age:0});sfx.play('ziu',{x:d.a[0],y:d.a[1],vol:0.6,rate:1.3});}break;
+    case 'lz':if(net.mode==='guest'){beams.push({x0:d.a[0],y0:d.a[1],x1:d.a[2],y1:d.a[3],age:0,w:d.w||1});sfx.play('ziu',{x:d.a[0],y:d.a[1],vol:0.6,rate:1.3});}break;
     case 'nu':if(net.mode==='guest')nullify(d.x,d.y);break;
     case 'sw':if(net.mode==='host'){const p=projs.find(q=>q.type==='shadow'&&q.k===d.k&&q.owner===ships[1]);if(p){p.x=d.x;p.y=d.y;}}break;
     case 'ds':if(net.mode==='guest'){const me=ships[1];me.dartT=0;me.vx*=0.2;me.vy*=0.2;}break;
@@ -2903,8 +2916,8 @@ function renderView(v,left,width){
   for(const e of enemies)if(!e.dead&&e.k===0&&e.type===5&&e.charge&&inView(e.x,e.y,200)){const X=ox+e.x*S,Y=oy+(e.y-e.dir*2.5)*S;
     ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+Math.cos(e.a)*200*S,Y+Math.sin(e.a)*200*S);ctx.strokeStyle='rgba(200,120,255,.35)';ctx.lineWidth=0.6*S;ctx.stroke();}
   for(const b of beams){const a=1-b.age/0.12;if(a<=0)continue;ctx.lineCap='round';
-    ctx.beginPath();ctx.moveTo(ox+b.x0*S,oy+b.y0*S);ctx.lineTo(ox+b.x1*S,oy+b.y1*S);ctx.strokeStyle=`rgba(255,60,50,${0.6*a})`;ctx.lineWidth=2.2*S;ctx.stroke();
-    ctx.strokeStyle=`rgba(255,230,220,${0.9*a})`;ctx.lineWidth=0.8*S;ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(ox+b.x0*S,oy+b.y0*S);ctx.lineTo(ox+b.x1*S,oy+b.y1*S);ctx.strokeStyle=`rgba(255,60,50,${0.6*a})`;ctx.lineWidth=2.2*S*(b.w||1);ctx.stroke();
+    ctx.strokeStyle=`rgba(255,230,220,${0.9*a})`;ctx.lineWidth=0.8*S*(b.w||1);ctx.stroke();}
   for(const s of ships)if(s.alive&&s.spinT>0&&inView(s.x,s.y,30))glow(ox+s.x*S,oy+s.y*S,11*S,'140,210,255',0.55);
   for(const s of ships)if(s.alive&&s.auxOn&&WEAPONS[s.weapon].id==='agshield'&&inView(s.x,s.y,60)){
     ctx.beginPath();ctx.arc(ox+s.x*S,oy+s.y*S,AG_R*S,0,6.283);ctx.strokeStyle=`rgba(150,200,255,${0.25+0.15*Math.sin(performance.now()/80)})`;ctx.lineWidth=2*S;ctx.stroke();
@@ -3017,8 +3030,17 @@ function render(el){
 /* Versionumero ja muutosloki. Ainoa lähde: peli näyttää nämä valikon kohdassa Muutokset, ja build.py kirjoittaa niistä
    tiedoston CHANGELOG.md. Uusin versio ensin. Data on JSON-muotoista (lainausmerkit), jotta build.py voi lukea sen.
    Jokainen pelaajalle näkyvä muutos kirjataan tänne ja VERSION nostetaan (pieni muutos 0.8.1, uusi ominaisuus 0.9.0). */
-const VERSION="0.13.1";
+const VERSION="0.13.5";
 const CHANGELOG=[
+  {"v":"0.13.5","date":"27.11.2026","title":"Äänipommi",
+   "items":["Äänipommin räjähdyssäde on suurempi (24), ja siitä jää enemmän mutaa."]},
+  {"v":"0.13.4","date":"27.11.2026","title":"Pulssilaser",
+   "items":["Pulssilaser on pidempi (320), leveämpi ja voimakkaampi (vahinko 24)."]},
+  {"v":"0.13.3","date":"27.11.2026","title":"Aavealus",
+   "items":["Kallion sisään jäävä aavealus (energia loppuu tai nappi päästetään) ottaa vahinkoa sitä enemmän, mitä syvemmällä se on."]},
+  {"v":"0.13.2","date":"27.11.2026","title":"Korjauksia",
+   "items":["Gravitaatiolähdettä kiertävät omat luodit osuvat nyt myös ampujaan.",
+     "Gravitaatiomiinojen ja -tykin veto aluksiin on 1,5-kertainen."]},
   {"v":"0.13.1","date":"27.11.2026","title":"Antigravitaatiokilpi ja muoviräjähde",
    "items":["Antigravitaatiokilpi työntää myös maassa olevia aluksia ja lentäjiä sekä torjuu räjähdesirpaleet ja lentävän napalmin.",
      "Muoviräjähdettä tulee enemmän, ja toinen pallo samaan kohtaan kasvattaa aluetta. Muoviräjähde tarttuu myös lumeen ja jäähän."]},
