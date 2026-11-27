@@ -80,11 +80,40 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
 .sel .pick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sel p{margin:0 0 4px;color:#b9c0d2}
 .sel .am{color:#ffd08a;margin:0}
-.setg{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin:0 auto 14px;max-width:640px;text-align:left}
-.setg .srow{display:grid;grid-template-columns:9.5em 1fr 4em;align-items:center;gap:8px;font-size:clamp(11px,1.4vw,14px);color:#c9cfdc}
-.setg input{width:100%;accent-color:#ffd08a}
-.setg b{color:#ffd08a;text-align:right;font-weight:600}
-@media (max-width:560px){.setg{grid-template-columns:1fr}}
+.panel.wide{max-width:920px}
+.setg{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px;margin:0 auto 16px;text-align:left}
+.stabrow{flex:1 0 100%;display:flex;justify-content:center}
+.stabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:3px;margin:0 auto;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.stabs button{font:inherit;font-weight:600;font-size:clamp(12px,1.5vw,14px);padding:6px 14px;border:0;border-radius:7px;background:transparent;color:#c9cfdc;cursor:pointer}
+.stabs button:hover{background:rgba(255,255,255,.08)}
+.stabs button[aria-selected="true"]{background:#ffd08a;color:#1d1105}
+.stabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.scard[hidden]{display:none}
+.scard{flex:1 1 380px;max-width:560px;min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(18,22,34,.82);overflow:hidden}
+.shead{padding:10px 14px 9px;background:rgba(255,208,138,.08);border-bottom:1px solid rgba(255,208,138,.22)}
+.shead h3{margin:0;font-size:clamp(14px,1.7vw,17px);color:#ffd08a;letter-spacing:.02em}
+.shead p{margin:2px 0 0;font-size:clamp(11px,1.3vw,13px);color:#a9b1c4;line-height:1.35}
+.sbody{display:flex;flex-direction:column;padding:4px 14px 8px}
+.sitem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:6px 14px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.sbody>.sitem:first-child{border-top:0}
+.stext{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sname{color:#eef1f7;font-weight:600;font-size:clamp(12px,1.45vw,14px)}
+.shint{color:#8f98ad;font-size:clamp(10.5px,1.2vw,12px);line-height:1.3}
+.sctl{display:flex;align-items:center;gap:10px;min-width:0}
+.sctl input[type=range]{flex:1;min-width:0;margin:0;accent-color:#ffd08a}
+.sval{min-width:3.6em;text-align:right;color:#ffd08a;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sdep{padding-left:12px;border-left:2px solid rgba(255,208,138,.25);margin-left:2px}
+.stog{cursor:pointer;grid-template-columns:minmax(0,1fr) auto}
+.switch{appearance:none;-webkit-appearance:none;width:40px;height:22px;border-radius:11px;background:rgba(255,255,255,.18);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch:checked{background:#e98a24}.switch:checked::after{transform:translateX(18px)}
+.seg{flex-wrap:wrap;gap:4px}
+.seg button{font:inherit;font-size:clamp(11px,1.3vw,13px);padding:4px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#e8ebf3;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#ffd08a;border-color:#ffd08a;color:#1d1105;font-weight:700}
+.seg button:focus-visible,.switch:focus-visible,.sctl input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sitem.off{opacity:.38}
+.seg button:disabled{cursor:default}
+@media (max-width:560px){.sitem{grid-template-columns:1fr}.stog{grid-template-columns:minmax(0,1fr) auto}}
 .sel .wgrid{display:grid;grid-template-columns:repeat(var(--cols,7),34px);grid-auto-rows:34px;gap:3px;margin:0 0 8px}
 .sel .wgrid button{width:34px;height:34px;min-width:0;padding:2px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .sel .wgrid button img{width:100%;height:100%;image-rendering:pixelated;display:block}
@@ -110,6 +139,13 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
 /* Ohjeen osiot. */
 .weap h3{margin:10px 0 2px;font-size:1em;color:#ffd08a}
 .weap p{margin:0}
+.ver{margin:10px 0 0;font-size:12px;color:#7f879b;letter-spacing:.03em}
+.clog{text-align:left;max-width:680px;margin:0 auto 14px;max-height:56vh;overflow:auto;padding-right:4px}
+.clog section{border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(18,22,34,.82);padding:9px 14px 6px;margin:0 0 10px}
+.clog h3{margin:0 0 4px;font-size:clamp(14px,1.7vw,16px);color:#ffd08a;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.clog .cdate{color:#8f98ad;font-size:.8em;font-weight:400;white-space:nowrap}
+.clog ul{margin:0;padding-left:18px;color:#d3d8e4;font-size:clamp(12px,1.4vw,14px);line-height:1.45}
+.clog li{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -133,6 +169,7 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
         <div class="code" id="ovCode" hidden></div>
         <div class="sel" id="ovSel" hidden></div>
         <pre class="cred" id="ovCred" hidden></pre>
+        <div class="clog" id="ovLog" hidden></div>
         <div class="join" id="ovJoin" hidden><input id="codeIn" maxlength="6" placeholder="KOODI" autocomplete="off" spellcheck="false" aria-label="Pelin koodi"><button type="button" class="b" id="joinGo">Liity</button></div>
         <div class="setg" id="ovSet" hidden></div>
         <div id="ovHelp" hidden>
@@ -157,16 +194,17 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
             <h3>Maasto</h3>
             <p><b>Räjähde</b> (asemien ytimet, muoviräjähde) hajoaa osumasta sirpaleiksi, jotka räjäyttävät lisää räjähdettä. Alustat räjähtävät, kun niitä ammutaan hetken; kotialustat kestävät paljon. Jää sulaa tulessa.</p>
             <h3>Lentäjä</h3>
-            <p>Lentäjä hyppää ulos tuhoutuneesta aluksesta (tai uloshyppynäppäimellä, jolloin alus jää tyhjäksi). Ylös tarkoittaa työntönäppäintä (W, I tai ↑) ja alas omaa näppäintään (S, K tai ↓); aluksessa alas on lisäase. Kävele sivunäppäimillä ja hyppää ylös-näppäimellä (suunnan kanssa vinosti). Ylös ja alas yhtä aikaa heittää köyden liikesuuntaan. Köydessä sivunäppäimet keinuttavat, ylös kiipeää, alas laskee ja ylös+alas irrottaa. Alas avaa laskuvarjon, kun olet pudonnut hetken. Kaiva alas-näppäimellä: yksin suoraan alas, suunnan kanssa sivulle (jos edessä on seinä) tai vinosti alas. Lisäase kaivaa ylös, suunnan kanssa vinosti ylös. Vedessä ylös nostaa ja alas sukeltaa, mutta ilma loppuu pinnan alla. Lentäjän kuolema antaa vastustajalle pisteen. Jos molemmat ovat lentäjinä eivätkä pääse liikkumaan, myrsky pyyhkii heidät noin 20 sekunnissa, eikä kumpikaan saa pistettä. Seiso kaksi sekuntia alustalla, niin saat uuden aluksen, tai nouse tyhjään alukseen.</p>
+            <p>Lentäjä hyppää ulos tuhoutuneesta aluksesta (tai uloshyppynäppäimellä, jolloin alus jää tyhjäksi). Ylös tarkoittaa työntönäppäintä (W, I tai ↑) ja alas omaa näppäintään (S, K tai ↓); aluksessa alas on lisäase. Kävele sivunäppäimillä ja hyppää ylös-näppäimellä (suunnan kanssa vinosti). Ylös ja alas yhtä aikaa heittää köyden liikesuuntaan. Köydessä sivunäppäimet keinuttavat, ylös kiipeää, alas laskee ja ylös+alas irrottaa. Alas avaa laskuvarjon, kun olet pudonnut hetken. Kaiva alas-näppäimellä: yksin suoraan alas, suunnan kanssa sivulle (jos edessä on seinä) tai vinosti alas. Lisäase kaivaa ylös, suunnan kanssa vinosti ylös. Vedessä ylös nostaa ja alas sukeltaa, mutta ilma loppuu pinnan alla. Pisteen saa vasta, kun vastustajan lentäjä kuolee; pelkkä aluksen tuhoaminen ei vielä riitä. Jos molemmat ovat lentäjinä eivätkä pääse liikkumaan, myrsky pyyhkii heidät noin 20 sekunnissa, eikä kumpikaan saa pistettä. Seiso kaksi sekuntia alustalla, niin saat uuden aluksen, tai nouse tyhjään alukseen.</p>
             <h3>Tykkitornit ja H-wingit</h3>
             <p>Asetuksista voi lisätä kenttiin tykkitorneja (viisi tyyppiä: tykit, kranaatit, maasta nouseva ohjussiilo ja hitaasti tähtäävä hiukkassäde) ja tekoälyn ohjaamia H-wing-vartijoita. Ne ampuvat kumpaakin pelaajaa; H-wingit ampuvat myös lentäjää, tornit eivät. Varjotanssijan varjot hämäävät myös niitä. Tornit ja H-wingit voi ampua alas.</p>
             <h3>Tietokonevastustaja</h3>
-            <p>Valikon kohdasta Pelaa tietokonetta vastaan pelaat yksin punaista tietokonetta vastaan koko ruudulla. Voit käyttää kumpia tahansa näppäimiä. Tietokone valitsee oman aseensa, etsii sinut luolasta, käy huollossa alustalla ja jatkaa lentäjänä, jos sen alus tuhoutuu. Vaikeustason voi valita asetuksista.</p>
+            <p>Valikon kohdasta Pelaa tietokonetta vastaan pelaat yksin punaista tietokonetta vastaan koko ruudulla. Voit käyttää kumpia tahansa näppäimiä. Tietokone valitsee oman aseensa (osaa käyttää kaikkia), etsii sinut luolasta, käy huollossa alustalla ja jatkaa lentäjänä, jos sen alus tuhoutuu. Tietokoneen taitotason (helppo, normaali, vaikea) voi valita asetuksista.</p>
             <h3>Kentät</h3>
             <p>Satunnainen luola tai alkuperäiset kentät Simo Siiriän V-Wingistä (1995–1997). Luolalentely ei ole alkuperäinen V-Wing eikä tekijän hyväksymä; ks. Tekijät.</p>
           </div>
         </div>
         <div class="btns" id="ovBtns"></div>
+        <p class="ver" id="ovVer" hidden></p>
       </div>
     </div>
   </div>
@@ -195,18 +233,23 @@ const PW=1,PR=2,PS=3,PSM=4,PN=5,PST=6,PE=7,PX=8;
 /* Räjähdesirpaleet (V-Wingin Plastic Explosives): n sirpaletta solua kohden (kuin perusaseen ammuksia: speed, life),
    budget = sirpaleita enintään ruutua kohden, maxLive = enintään ilmassa kerralla (sen jälkeen solut räjähtävät
    ilman sirpaleita ja sytyttävät suoraan viereiset), fuse + 0..fuseR = viereisen solun sytytyslanka ruutuina. */
-const XP={n:8,speed:230,life:1.6,budget:240,maxLive:1500,fuse:3,fuseR:6};
+/* Luoti: pääaseen, lentäjän, tykkitornien ja H-wingien ammus sekä räjähdysten sirpaleet ovat samaa luotia (käyttäjän toive):
+   sama painovoimakerroin, elinaika ja vahinko. Ammuttu luoti lähtee sp:n vauhdilla (+ ampujan nopeus), sirpaleet hitaammin
+   (SHARD_SP), joten ne jäävät helposti kiertämään gravitaatiolähteitä. Räjähtävän maaston sirpaleet (PX) ovat samoja luoteja
+   hiukkasina, jotta ketjureaktion suuri määrä ei kuormita verkkoa. */
+const BULLET={sp:230,life:5,g:0.35,dmg:7},SHARD_SP=[70,160];
+const XP={n:5,budget:240,maxLive:1500,fuse:3,fuseR:6};
 /* G = maailman painovoima (ammukset, partikkelit). Alus pienennettiin ja kevennettiin käyttäjän pyynnöstä:
    SHIP_G=40 ja THRUST=132 (aiemmin 45 ja 125). */
 const SHIP_G=40;
 const G=45,THRUST=132,LIMP=72,TURN=3.8,MAXV=230,WIN=5,MAXP=6000,VH=190;
 /* Gravitaatiomiina (GM) ja gravitaatiotykin ammus (GG): voimakkuus, pehmennyssäde, vaikutussäde, kesto sekunteina. */
-const GM_S=700,GM_SC=10,GM_R=90,GM_LIFE=25;
-const GG_S=650,GG_SC=8,GG_R=60,GG_LIFE=180;
+const GM_S=700,GM_SC=10,GM_R=90,GM_LIFE=25,GM_THROW=200,GM_SAFE=1.5;
+const GG_S=650,GG_SC=8,GG_R=60,GG_LIFE=300,GG_V=25;
 /* Pelin säädöt (asetusvalikko muuttaa näitä, oletukset settings.js:ssä). dmg = alusten ottaman vahingon kerroin, win = pisteitä voittoon,
    critP = kriittisten osumien todennäköisyyden kerroin, crash = törmäysvahingon kerroin, padHp = alustojen kestävyyden kerroin,
-   g, thrust, turn, maxv = aluksen fysiikka. */
-const SET={dmg:0.6,win:5,critP:1,crash:1,padHp:1,g:40,thrust:132,turn:3.8,maxv:230,tCount:0,tArm:2,tHp:1,hCount:0,hHp:100,hWep:1,bot:2};
+   g, thrust, turn, maxv = aluksen fysiikka; critOn, tOn, hOn = päällä/pois (0/1). */
+const SET={dmg:0.6,win:5,critOn:1,critP:1,crash:1,padHp:1,g:40,thrust:132,turn:3.8,maxv:230,tOn:0,tCount:12,tArm:2,tHp:1,hOn:0,hCount:3,hHp:100,hWep:1,bot:2};
 const FONT='"Chakra Petch",system-ui,sans-serif';
 const PREFIX='luolalentely-v1-';
 
@@ -242,14 +285,16 @@ const C_SPK1=rgb(255,236,160),C_SPK2=rgb(240,120,40),C_EX1=rgb(255,214,120),C_EX
 const C_GREN=rgb(206,196,96),C_MEGA=rgb(170,176,188),C_MEGAD=rgb(60,64,72),C_MISS=rgb(150,156,166),C_MINE=rgb(255,70,60),C_MINED=rgb(120,30,30),C_MINEU=rgb(120,120,128);
 
 /* Alus 11 × 9 (keula oikealla). */
-const SPR_W=11,SPR_H=9;
-const SPR_ROWS=["kka........","adbaa......",".adbbaa....","gadbbbbcaa.","ggdbbbbceea","gadbbbbcaa.",".adbbaa....","adbaa......","kka........"];
+/* Alus 9 × 7 (pienennetty käyttäjän pyynnöstä, jotta se mahtuu alkuperäisten kenttien tunneleihin, esim. kuolemantähden sisään). */
+const SPR_W=9,SPR_H=7;
+const SPR_ROWS=["kk.......","adbaa....","gadbbbca.","ggdbbbcee","gadbbbca.","adbaa....","kk......."];
 const SPAL=[{a:'#141a22',d:'#33475a',b:'#527390',c:'#86a9bf',e:'#d9b955',g:'#5f5a55',k:'#6fb6d2'},
             {a:'#1f120e',d:'#5a2c22',b:'#8f4d3b',c:'#bf8466',e:'#86c6cc',g:'#5f5a55',k:'#d9705f'},
             {a:'#18191c',d:'#3a3d42',b:'#5c6066',c:'#8a8f96',e:'#4a4f55',g:'#4a4744',k:'#7a7f86'}];   // 2 = tyhjä alus
 const SPR=SPAL.map(P=>{const a=new Uint32Array(SPR_W*SPR_H);SPR_ROWS.forEach((r,y)=>{for(let x=0;x<SPR_W;x++){const ch=r[x];if(ch!=='.')a[y*SPR_W+x]=hex(P[ch]);}});return a;});
 /* Lentäjä 3 × 5: h pää, c puku (pelaajan väri), l jalat. Kaksi kävelykuvaa. */
-const PILOT_ROWS=[[".h.","ccc",".c.",".l.","l.l"],[".h.","ccc",".c.",".l.",".l."]];
+/* Lentäjä 3 × 3: pää, vartalo, jalat (kävely vaihtaa jalkoja). Mahtuu 3 solun korkuisiin tunneleihin. */
+const PILOT_ROWS=[[".h.","ccc","l.l"],[".h.","ccc",".l."]];
 const C_SKIN=rgb(236,200,160),C_LEG=rgb(56,58,70),C_ROPE=rgb(196,176,132),C_CHUTE=rgb(232,232,224),C_CHUTE2=rgb(200,90,70);
 
 /* ===== sprite-data.js ===== */
@@ -323,31 +368,54 @@ function msg(t,d){game.msgText=t;game.msgT=d||2.2;if(net.mode==='host')net.send(
 
 /* ===== settings.js ===== */
 /* Pelin asetukset: säätimet, oletukset ja tallennus selaimeen. Arvot ovat config.js:n SET-oliossa, jota peli lukee.
-   Verkkopelissä käytetään pelin luojan asetuksia (init-viestin kenttä set); liittyjän omat palautetaan pelin jälkeen. */
+   Verkkopelissä käytetään pelin luojan asetuksia (init-viestin kenttä set); liittyjän omat palautetaan pelin jälkeen.
+   Asetusvalikko näyttää ne ryhminä (SETTING_GROUPS). Kohteen tyyppi:
+     range  liukusäädin (lo, hi, st, fmt näyttää arvon)
+     check  valintaruutu, arvo 0/1
+     radio  vaihtoehdot painikkeina (opts; arvo lo + valinnan indeksi)
+   tab: välilehti, jolla ryhmä näkyy; hint: lyhyt selitys nimen alla.
+   dep: avain, jonka valintaruudun on oltava päällä, jotta säädin vaikuttaa (muuten se näkyy himmeänä). */
 
-/* [avain, nimi, min, max, askel, muotoilu]. Muotoilu näyttää arvon säätimen vieressä. */
 const pct=v=>Math.round(v*100)+' %';
-const SETTING_DEFS=[
-  ['dmg','Vahinko aluksiin',0.2,1.5,0.05,pct],
-  ['win','Pisteitä voittoon',1,20,1,v=>String(v)],
-  ['critP','Kriittiset osumat',0,3,0.25,v=>v===0?'pois':pct(v)],
-  ['crash','Törmäysvahinko',0,2,0.1,pct],
-  ['padHp','Alustojen kestävyys',0.25,4,0.25,pct],
-  ['g','Painovoima',15,80,1,v=>String(v)],
-  ['thrust','Työntövoima',70,220,2,v=>String(v)],
-  ['turn','Kääntönopeus',1.5,7,0.1,v=>v.toFixed(1)],
-  ['maxv','Huippunopeus',120,400,5,v=>String(v)],
-  ['tCount','Tykkitorneja',0,40,1,v=>v?String(v):'ei'],
-  ['tArm','Tornien aseistus',0,4,1,v=>['heikko','kevyt','normaali','vahva','tappava'][v]],
-  ['tHp','Tornien panssari',0.25,4,0.25,pct],
-  ['hCount','H-wingejä',0,8,1,v=>v?String(v):'ei'],
-  ['hHp','H-wingien panssari',33,190,1,v=>String(v)],
-  ['hWep','H-wingien aseistus',0,2,1,v=>['heikko','normaali','hyvä'][v]],
-  ['bot','Tietokoneen taso',1,3,1,v=>['','helppo','normaali','vaikea'][v]]];
-const SET_DEF={dmg:0.6,win:WIN,critP:1,crash:1,padHp:1,g:SHIP_G,thrust:THRUST,turn:TURN,maxv:MAXV,tCount:0,tArm:2,tHp:1,hCount:0,hHp:100,hWep:1,bot:2};
+const num=v=>String(v);
+const SETTING_GROUPS=[
+  {tab:'Ottelu',title:'Ottelu',desc:'Pisteet ja se, kuinka kestäviä alukset ja alustat ovat.',items:[
+    {k:'win',name:'Pisteitä voittoon',hint:'Kuinka monta pistettä voittoon tarvitaan.',lo:1,hi:20,st:1,fmt:num},
+    {k:'dmg',name:'Osumien vahinko',hint:'Ammusten ja räjähdysten vahinko aluksiin.',lo:0.2,hi:1.5,st:0.05,fmt:pct},
+    {k:'crash',name:'Törmäysvahinko',hint:'Vahinko, kun alus osuu maahan tai toiseen alukseen.',lo:0,hi:2,st:0.1,fmt:v=>v===0?'ei':pct(v)},
+    {k:'padHp',name:'Alustojen kestävyys',hint:'Kuinka paljon tulta laskeutumisalusta kestää ennen räjähtämistä.',lo:0.25,hi:4,st:0.25,fmt:pct},
+    {k:'critOn',name:'Kriittiset osumat',hint:'Runkoon osuminen voi rikkoa moottorin, ohjauksen tai aseita.',type:'check'},
+    {k:'critP',name:'Vaurioiden yleisyys',hint:'Kuinka herkästi järjestelmät rikkoutuvat.',lo:0.25,hi:3,st:0.25,fmt:pct,dep:'critOn'}]},
+  {tab:'Lentäminen',title:'Lentäminen',desc:'Aluksen tuntuma. Oletukset sopivat useimmille.',items:[
+    {k:'g',name:'Painovoima',hint:'Kuinka voimakkaasti alus putoaa.',lo:15,hi:80,st:1,fmt:num},
+    {k:'thrust',name:'Työntövoima',hint:'Moottorin teho.',lo:70,hi:220,st:2,fmt:num},
+    {k:'turn',name:'Kääntönopeus',hint:'Kuinka nopeasti alus kääntyy.',lo:1.5,hi:7,st:0.1,fmt:v=>v.toFixed(1)},
+    {k:'maxv',name:'Huippunopeus',hint:'Suurin lentonopeus.',lo:120,hi:400,st:5,fmt:num}]},
+  {tab:'Viholliset',title:'Tykkitornit',desc:'Maahan ja kattoon sijoitettuja tykkejä, jotka ampuvat kumpaakin pelaajaa.',items:[
+    {k:'tOn',name:'Tykkitornit käytössä',type:'check'},
+    {k:'tCount',name:'Määrä',hint:'Tornien määrä kentässä.',lo:1,hi:40,st:1,fmt:num,dep:'tOn'},
+    {k:'tArm',name:'Aseistus',hint:'Mitä tykkityyppejä kenttään tulee.',type:'radio',lo:0,opts:['heikko','kevyt','normaali','vahva','tappava'],dep:'tOn'},
+    {k:'tHp',name:'Panssari',hint:'Kuinka paljon osumia torni kestää.',lo:0.25,hi:4,st:0.25,fmt:pct,dep:'tOn'}]},
+  {tab:'Viholliset',title:'H-wingit',desc:'Tekoälyn ohjaamia vihollisaluksia, jotka hyökkäävät kumpaakin pelaajaa vastaan.',items:[
+    {k:'hOn',name:'H-wingit käytössä',type:'check'},
+    {k:'hCount',name:'Määrä',hint:'Yhtä aikaa lentävien H-wingien määrä.',lo:1,hi:8,st:1,fmt:num,dep:'hOn'},
+    {k:'hWep',name:'Aseistus',hint:'Hyvä aseistus lisää kranaatinheittimen.',type:'radio',lo:0,opts:['heikko','normaali','hyvä'],dep:'hOn'},
+    {k:'hHp',name:'Panssari',hint:'Oma aluksesi vastaa arvoa 144.',lo:33,hi:190,st:1,fmt:num,dep:'hOn'}]},
+  {tab:'Tietokone',title:'Tietokonevastustaja',desc:'Koskee vain valikon peliä Pelaa tietokonetta vastaan.',items:[
+    {k:'bot',name:'Taitotaso',hint:'Tähtäyksen tarkkuus, reaktionopeus ja väistely.',type:'radio',lo:1,opts:['helppo','normaali','vaikea']}]}];
+/* Kaikki asetukset yhtenä listana: [avain, nimi, min, max] tallennusta ja verkkoa varten. */
+const SETTING_DEFS=SETTING_GROUPS.flatMap(g=>g.items).map(it=>{
+  const hi=it.type==='check'?1:it.type==='radio'?it.lo+it.opts.length-1:it.hi,lo=it.type==='check'?0:it.lo;return [it.k,it.name,lo,hi];});
+const SET_DEF={dmg:0.6,win:WIN,critOn:1,critP:1,crash:1,padHp:1,g:SHIP_G,thrust:THRUST,turn:TURN,maxv:MAXV,
+  tOn:0,tCount:12,tArm:2,tHp:1,hOn:0,hCount:3,hHp:100,hWep:1,bot:2};
 const KEY='luolalentely-set';
 function loadSettings(){Object.assign(SET,SET_DEF);
-  try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');for(const [k,,lo,hi] of SETTING_DEFS)if(typeof v[k]==='number')SET[k]=Math.max(lo,Math.min(hi,v[k]));}catch(e){}}
+  try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');
+    /* Vanha tallennus: määrä 0 tarkoitti pois päältä, kriittisten kerroin 0 samoin. */
+    if(v.tOn===undefined&&typeof v.tCount==='number'){v.tOn=v.tCount>0?1:0;if(!v.tCount)delete v.tCount;}
+    if(v.hOn===undefined&&typeof v.hCount==='number'){v.hOn=v.hCount>0?1:0;if(!v.hCount)delete v.hCount;}
+    if(v.critOn===undefined&&v.critP===0){v.critOn=0;delete v.critP;}
+    for(const [k,,lo,hi] of SETTING_DEFS)if(typeof v[k]==='number')SET[k]=Math.max(lo,Math.min(hi,v[k]));}catch(e){}}
 function saveSettings(){try{const o={};for(const [k] of SETTING_DEFS)o[k]=SET[k];localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
 function resetSettings(){Object.assign(SET,SET_DEF);saveSettings();}
 /* Verkkopeli: pelin luojan asetukset liittyjälle (vain tunnetut avaimet ja rajoissa). */
@@ -473,21 +541,25 @@ function xshardCount(){return nPX;}
 function spawnP(t,x,y,vx,vy,life,c,o){if(parts.length>=MAXP)return;if(t===PX)nPX++;parts.push({t,x,y,vx,vy,life,c:c|0,o:o|0});}
 /* Napalm tarttuu ja vesisuihku tönii. Ampujaan osuu vasta, kun partikkeli on ehtinyt irtautua. Vain isäntä päättää. */
 function hitShips(p){
-  for(const s of ships){if(!s.alive)continue;const dx=s.x-p.x,dy=s.y-p.y;if(dx*dx+dy*dy>30)continue;
+  for(const s of ships){if(!s.alive)continue;const dx=s.x-p.x,dy=s.y-p.y;if(dx*dx+dy*dy>(p.t===PN?45:30))continue;
     if(s.id===p.o-1&&p.life>8.75)continue;
-    if(p.t===PN){s.napalm=Math.min(8,s.napalm+0.7);s.napalmBy=p.o>0?ships[p.o-1]:null;return true;}
+    if(p.t===PN){s.napalm=Math.min(15,s.napalm+1.2);s.napalmBy=p.o>0?ships[p.o-1]:null;return true;}
     kick(s,p.vx*0.035,p.vy*0.035);
     const tq=(dx*p.vy-dy*p.vx)>0?-1:1;spin(s,tq*0.035);return true;}
   /* H-wingit ja tornit: napalm tarttuu, vesisuihku tönii H-wingiä. */
   for(const e of enemies){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y;if(dx*dx+dy*dy>30)continue;
-    if(p.t===PN)burnEnemy(e,0.7);else kickEnemy(e,p.vx*0.035,p.vy*0.035);return true;}
+    if(p.t===PN)burnEnemy(e,1.2);else kickEnemy(e,p.vx*0.035,p.vy*0.035);return true;}
   return false;}
 function settle(p,type){let i=(p.y|0)*W+(p.x|0);
   if(grid[i]!==EMPTY){if(grid[i-W]===EMPTY)i-=W;else if(grid[i-1]===EMPTY)i-=1;else if(grid[i+1]===EMPTY)i+=1;else return;}
-  grid[i]=type;shade[i]=p.c;aux[i]=0;wakeI(i);}
+  /* Jäähän tai lumeen osuva vesi jäätyy kiinni (vesitykillä voi kasvattaa jäätä). */
+  if(type===WATER&&(grid[i+W]===ICE||grid[i-1]===ICE||grid[i+1]===ICE||grid[i-W]===ICE))type=ICE;
+  grid[i]=type;shade[i]=type===ICE?(R()*255|0):p.c;aux[i]=0;wakeI(i);}
 /* Räjähdesirpale on kuin perusaseen ammus (sama nopeus, painovoima, kantama ja vahinko), mutta partikkeli:
    molemmat koneet liikuttavat sirpaleita itse, ja vain isäntä päättää osumat aluksiin. */
-const XSHARD_DMG=7;
+const XSHARD_DMG=BULLET.dmg;
+/* Pintaan tarttuneen napalmin paloaika (s). */
+const NAPALM_STICK=7;
 function shardShip(x,y){for(const s of ships){if(!s.alive)continue;const dx=s.x-x,dy=s.y-y,r2=s.mode==='pilot'?12:30;
   if(dx*dx+dy*dy<r2){s.hurt(XSHARD_DMG,null);for(let k=0;k<3;k++)spawnP(PS,x,y,(R()-0.5)*90,(R()-0.5)*90,0.2+R()*0.3);return true;}}
   for(const e of enemies){if(e.dead)continue;if((e.x-x)**2+(e.y-y)**2<30){hurtEnemy(e,XSHARD_DMG);return true;}}
@@ -498,7 +570,14 @@ function updParts(dt){let live=0;
     p.life-=dt;
     if(t===PSM||t===PST){p.vy-=16*dt;p.vx*=0.985;p.vy*=0.985;if(p.life<=0)dead=true;}
     else if(t===PE){p.vx*=0.93;p.vy*=0.93;if(p.life<=0)dead=true;}
-    else if(t===PX){p.vy+=G*0.35*dt;if(p.life<=0)dead=true;}
+    else if(t===PX){p.vy+=G*BULLET.g*dt;if(attractors.length&&orbit(p,dt,PROJ_PULL)){p.orb=(p.orb||0)+dt;if(p.orb<ORBIT_MAX)p.life+=dt;}if(p.life<=0)dead=true;}
+    else if(t===PN&&p.stuck){
+      /* Tahmea napalm: tarttuu pintaan ja palaa siinä; sytyttää ympäristöä ja siihen osuvan aluksen, vesi sammuttaa. */
+      const ci=(p.y|0)*W+(p.x|0);if(p.life<=0||grid[ci]===WATER)dead=true;
+      else{if(R()<0.35)spawnP(PE,p.x+(R()-0.5)*2,p.y-1,(R()-0.5)*8,-14-R()*14,0.25,0,-1);
+        if(R()<0.25*dt&&p.o>=0)igniteAt(p);
+        if(p.o>=0&&net.mode!=='guest')hitShips(p);}
+      if(dead){parts[k]=parts[parts.length-1];parts.pop();}continue;}
     else{p.vy+=G*dt;
       if(attractors.length){attract(p.x,p.y,true,null);
         if(AX||AY){p.vx+=AX*dt;p.vy+=AY*dt;p.vx*=0.985;p.vy*=0.985;}}
@@ -515,7 +594,10 @@ function updParts(dt){let live=0;
         if(t===PX){if(g===WATER||g===FIRE){p.x=nx;p.y=ny;continue;}carve(nx,ny,1.6);dead=true;break;}
         if(t===PW){if(g===FIRE){grid[ci]=EMPTY;aux[ci]=0;wakeI(ci);spawnP(PST,nx,ny,0,-10,1.2);}else settle(p,WATER);dead=true;break;}
         if(t===PR){settle(p,RUBBLE);dead=true;break;}
-        if(t===PN){if(g===WATER)spawnP(PST,p.x,p.y,0,-12,1.2);else if(g===EXPL){if(!aux[ci]){aux[ci]=3;wakeI(ci);}}else igniteAt(p);dead=true;break;}
+        if(t===PN){if(g===WATER){spawnP(PST,p.x,p.y,0,-12,1.2);dead=true;break;}
+          if(g===EXPL&&!aux[ci]){aux[ci]=3;wakeI(ci);}else if(R()<0.3)igniteAt(p);
+          /* Tarttuu pintaan (jää viimeiseen vapaaseen kohtaan) ja palaa NAPALM_STICK s. */
+          p.stuck=true;p.vx=0;p.vy=0;p.life=NAPALM_STICK*(0.7+R()*0.6);break;}
         if(t===PS&&(g===PLANT||g===WOOD)&&R()<0.15){grid[ci]=FIRE;aux[ci]=130+R()*90|0;wakeI(ci);dead=true;break;}
         if(g===WATER||g===FIRE){p.x=nx;p.y=ny;continue;}
         dead=true;break;}}
@@ -530,6 +612,9 @@ function updParts(dt){let live=0;
 
 /* attract() kirjoittaa tuloksensa näihin. */
 let AX=0,AY=0;
+/* Ammuksiin ja sirpaleisiin veto vaikuttaa voimakkaammin kuin aluksiin, jotta nopeiden luotien kaartuminen näkyy
+   (VWING.DOC: Grav-Gun vaikuttaa kaikkiin ammuksiin). */
+const PROJ_PULL=10;
 const attractors=[];
 function buildAttractors(){attractors.length=0;
   for(const p of projs){
@@ -541,7 +626,7 @@ function buildAttractors(){attractors.length=0;
 function attract(x,y,swirl,ship){AX=0;AY=0;
   for(let k=0;k<attractors.length;k++){const p=attractors[k];
     const gm=p.type==='gmine';
-    if(!gm&&ship&&p.owner===ship)continue;
+    if(ship&&p.owner===ship&&(!gm||p.age<GM_SAFE))continue;
     const dx=p.x-x,dy=p.y-y,d2=dx*dx+dy*dy,Rr=gm?GM_R:GG_R;
     if(d2>Rr*Rr||d2<0.0001)continue;
     const d=Math.sqrt(d2),sc=gm?GM_SC:GG_SC;
@@ -549,6 +634,23 @@ function attract(x,y,swirl,ship){AX=0;AY=0;
     AX+=dx/d*f;AY+=dy/d*f;
     if(swirl){const s=gm?0.45:0.6;AX+=-dy/d*f*s;AY+=dx/d*f*s;}}
 }
+/* Kiertorata: kentässä oleva sirpale tai luoti vedetään sisäänpäin omalle etäisyydelleen (arvotaan kiinni jäädessä
+   ORB_R0..ORB_R1), ja se kiertää lähdettä etäisyyden mukaisella nopeudella. Säteittäinen nopeus vaimenee kohti omaa
+   etäisyyttä ja kiertonopeus kohti tavoitetta, joten pilvi asettuu eri etäisyyksille eikä mikään lennä ulos. Kun lähde
+   sammuu, kappale jatkaa tangentin suuntaan. Palauttaa true, jos kohde on kentässä (silloin sen elinaika ei kulu). */
+const ORBIT_MAX=25,ORB_R0=8,ORB_R1=55;
+function orbit(p,dt,k){
+  let n=null,nd=1e9;for(const q of attractors){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<nd){nd=d;n=q;}}
+  if(!n||n.str<0.3||nd>(n.type==='gmine'?GM_R:GG_R)*0.95){attract(p.x,p.y,false,null);p.vx+=AX*dt*k;p.vy+=AY*dt*k;p.orR=0;return false;}
+  const d=Math.max(nd,0.5),rx=(p.x-n.x)/d,ry=(p.y-n.y)/d;
+  let vr=rx*p.vx+ry*p.vy,vt=-ry*p.vx+rx*p.vy;
+  if(!p.orR){const R1=Math.min(ORB_R1,(n.type==='gmine'?GM_R:GG_R)*0.6);p.orR=ORB_R0+R()*(R1-ORB_R0);p.orD=vt>=0?1:-1;}
+  /* Kantava liike lähteen mukana (gravitaatiotykin ammus kulkee). */
+  const nvx=n.vx||0,nvy=n.vy||0;vr-=rx*nvx+ry*nvy;vt-=-ry*nvx+rx*nvy;
+  const wantVr=Math.max(-160,Math.min(160,-(d-p.orR)*3)),wantVt=p.orD*Math.min(150,30+p.orR*1.6);
+  const kr=Math.min(1,5*dt),kt=Math.min(1,3*dt);vr+=(wantVr-vr)*kr;vt+=(wantVt-vt)*kt;
+  p.vx=rx*vr-ry*vt+nvx;p.vy=ry*vr+rx*vt+nvy;
+  return true;}
 /* Gravitaatiotykin ammus imee irtonaista vettä ja soraa mukaansa. */
 function suck(p,Rr,prob){
   const x0=Math.max(2,(p.x-Rr)|0),x1=Math.min(W-3,(p.x+Rr)|0),y0=Math.max(2,(p.y-Rr)|0),y1=Math.min(H-3,(p.y+Rr)|0),r2=Rr*Rr;
@@ -631,7 +733,7 @@ function updExpl(i,x,y){
   const pw=xpow[i];grid[i]=EMPTY;aux[i]=0;xpow[i]=0;coat[i]=0;
   const n=shardBudget>=XP.n&&xshardCount()<XP.maxLive?XP.n:0;
   if(n){shardBudget-=n;
-    for(let k=0;k<n;k++){const a=(k+R())*6.283/n,sp=XP.speed*(0.9+R()*0.2);spawnP(PX,x+0.5,y+0.5,Math.cos(a)*sp,Math.sin(a)*sp,XP.life*(0.6+R()*0.4));}}
+    for(let k=0;k<n;k++){const a=(k+R())*6.283/n,sp=SHARD_SP[0]+R()*(SHARD_SP[1]-SHARD_SP[0]);spawnP(PX,x+0.5,y+0.5,Math.cos(a)*sp,Math.sin(a)*sp,BULLET.life*(0.6+R()*0.4));}}
   else for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const j=i+dy*W+dx;if(grid[j]===EXPL&&!aux[j]){aux[j]=XP.fuse+(R()*XP.fuseR|0);stamp[j]=simFrame;}}
   if(pw&&R()<0.25)carve(x+0.5,y+0.5,1.5+pw*1.5);
   if(R()<0.05)spawnP(PS,x+0.5,y+0.5,(R()-0.5)*120,(R()-0.5)*120,0.2+R()*0.3);
@@ -744,6 +846,37 @@ function genInner(){
       const h=1+(R()*3|0);for(let k=1;k<=h;k++){const j=i-k*W;if(grid[j]!==EMPTY)break;grid[j]=PLANT;shade[j]=R()*255|0;}}}
 }
 
+/* Testikenttä (käyttäjän toive, kenttä −2): melko tyhjä tila, lattia, neljä alustaa ja näytteet kaikista maastotyypeistä
+   lattialla: kivi, tuhoutumaton, metalli, puu, jää, räjähde (voimakas ydin), sora, kasvit, vesiallas, lentäjän 3 solun
+   tunneli ja aluksen 8 solun tunneli. Ei satunnaisuutta, joten verkkopelin liittyjä rakentaa saman kentän. */
+const TEST_LEVEL=-2;
+function genTestLevel(){setWorldSize(WMAX,HMAX);fgCol.fill(0);flow.fill(0);
+  grid.fill(0);aux.fill(0);stamp.fill(0);
+  const sh=i=>((i*2654435761)>>>24)&255;
+  const set=(x,y,t)=>{if(x<2||y<2||x>=W-2||y>=H-2)return;const i=y*W+x;grid[i]=t;aux[i]=0;shade[i]=t===WATER?140+(sh(i)%115):sh(i);};
+  const rect=(x0,y0,x1,y1,t)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)set(x,y,t);};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,t=y/H;bgCol[i]=rgb(10+t*8|0,12+t*5|0,26+t*14|0);
+    if(x<2||y<2||x>=W-2||y>=H-2){grid[i]=HARD;shade[i]=sh(i);}}
+  const FL=H-70;rect(2,FL,W-3,H-3,ROCK);
+  /* Alustat: kotialustat lattialla, kaksi korotetulla tasanteella. */
+  const pad=(x,y,home)=>{rect(x-13,y+8,x+13,y+13,ROCK);for(let xx=x-12;xx<=x+12;xx++)for(let yy=y+5;yy<=y+7;yy++){const i=yy*W+xx;grid[i]=BASE;
+    shade[i]=(xx<=x-10||xx>=x+10)?(home?255:200):(yy===y+5?128:0);}return {x,y,home};};
+  bases[0].x=90;bases[0].y=FL-8;bases[1].x=W-90;bases[1].y=FL-8;
+  setPads([pad(90,FL-8,true),pad(W-90,FL-8,true),pad(430,430,false),pad(850,430,false)]);
+  /* Maastonäytteet lattialla (60 × 40), välissä tilaa. */
+  const kinds=[ROCK,HARD,METAL,WOOD,ICE,EXPL];
+  kinds.forEach((t,k)=>{const x0=200+k*95;rect(x0,FL-40,x0+60,FL-1,t);
+    if(t===EXPL)for(let y=FL-28;y<=FL-12;y++)for(let x=x0+18;x<=x0+42;x++)xpow[y*W+x]=2;});
+  /* Sora (kasa), kasvit (pensaikko), vesiallas lattiassa. */
+  for(let k=0;k<=30;k++)for(let y=FL-1-Math.min(k,30-k)*0.8;y<FL;y++)set(800+k*2,y|0,RUBBLE),set(801+k*2,y|0,RUBBLE);
+  for(let x=880;x<=960;x++){const h=3+((x*7)%5);for(let y=FL-h;y<FL;y++)set(x,y,PLANT);}
+  rect(990,FL,1110,FL+28,WATER);
+  /* Tunnelit: lentäjälle 3 solun korkuinen (vaaka ja vino) kivilohkossa, alukselle 8 solun korkuinen. */
+  rect(300,200,420,240,ROCK);rect(300,219,420,221,EMPTY);
+  for(let x=300;x<=420;x++){const y=208+((x-300)*0.45|0);for(let d=0;d<3;d++)set(x,y+d,EMPTY);}
+  rect(700,180,880,230,ROCK);rect(700,202,880,209,EMPTY);
+  setMmDirty(true);}
+
 /* ===== levels-data.js ===== */
 /* Generoitu: python3 tools/import_levels.py – älä muokkaa käsin.
    Alkuperäisen V-Wingin kentät LEVEL1-10.LEV (base64) ja vapautusilmoitus VWingFreeware.txt.
@@ -789,10 +922,14 @@ function levelCount(){return LEVEL_FILES.length;}
 function levelName(k){return decode(k).name;}
 
 /* Kentät, joissa kokonainen kappale on räjähdettä: väri-indeksit lo–hi kuuluvat kappaleeseen, jos ne ovat yhteydessä
-   räjähteeseen (40–45). Old Spacestationin kuolemantähti (runko 73–83): sisäosa (shell-osuuden sisäpuolella) on räjähdettä
-   ja ydin (core) voimakkaampaa; ulkokuori on syvältä tavallista maata, suonetkin, joten räjähdys ei ala pinnasta helposti.
-   Samanväriset erilliset pikkukappaleet jäävät kiveksi. */
-const EXPL_BODY={6:{lo:73,hi:83,shell:0.62,core:[0.22,0.4]}};
+   räjähteeseen (40–45). Old Spacestationin kuolemantähti (runko 73–83): lähes koko kappale on räjähdettä; vain pinnasta
+   shellPx solun kerros (myös tunnelin seinät) on tavallista maata, joten räjähdys ei ala pinnasta. Syvimmät osat ovat
+   voimakkaampaa räjähdettä. Samanväriset erilliset pikkukappaleet jäävät kiveksi. */
+const EXPL_BODY={6:{lo:73,hi:83,shellPx:4,core:[0.78,0.6],tunnel:true}};
+/* Tunnelin pää (kuolemantähden sisään johtavan tunnelin sisin kohta): räjähdettä TUN_R säteellä ja kanava (leveys
+   2·TUN_CH) ytimeen asti, jotta tunnelin päähän ampuminen käynnistää ketjureaktion (käyttäjän toive). Testit lukevat. */
+const TUN_R=7,TUN_CH=4;
+const tunnelEnd=[0,0];
 function explosiveBody(k,pix){const b=EXPL_BODY[k];if(!b)return;const q=new Int32Array(N),inB=new Uint8Array(N);let qh=0,qt=0;
   const body=j=>{const p=pix[j];return (p>=b.lo&&p<=b.hi)||(p>=40&&p<=45);};
   /* Kappaleet räjähteestä alkaen; vain suurin (kuolemantähti) käsitellään. */
@@ -804,9 +941,27 @@ function explosiveBody(k,pix){const b=EXPL_BODY[k];if(!b)return;const q=new Int3
   let sx=0,sy=0;for(let k2=0;k2<qt;k2++){sx+=q[k2]%W;sy+=(q[k2]/W)|0;}const cx=sx/qt,cy=sy/qt;
   const ds=new Float32Array(qt);for(let k2=0;k2<qt;k2++){const c=q[k2];ds[k2]=Math.hypot(c%W-cx,((c/W)|0)-cy);}
   const sorted=ds.slice().sort(),R0=sorted[Math.floor(qt*0.98)];
-  for(let k2=0;k2<qt;k2++){const c=q[k2],d=ds[k2]/R0;
-    if(d>b.shell){grid[c]=ROCK;xpow[c]=0;continue;}
-    grid[c]=EXPL;xpow[c]=d<b.core[0]?2:d<b.core[1]?1:0;}}
+  /* Syvyys pinnasta (askelina kappaleen sisään, myös tunnelin seinistä): ulkokuori shellPx solua on tavallista maata,
+     kaikki sen sisällä räjähdettä; syvimmät osat (core, osuus suurimmasta syvyydestä) voimakkaampaa. */
+  const dep=new Int32Array(qt),idx=new Int32Array(N).fill(-1);for(let k2=0;k2<qt;k2++)idx[q[k2]]=k2;
+  const bq=new Int32Array(qt);let bh=0,bt=0;
+  for(let k2=0;k2<qt;k2++){const c=q[k2];let edge=false;for(const j of [c-1,c+1,c-W,c+W])if(j<0||j>=N||idx[j]<0){edge=true;break;}
+    if(edge){dep[k2]=1;bq[bt++]=k2;}}
+  while(bh<bt){const k2=bq[bh++],c=q[k2];for(const j of [c-1,c+1,c-W,c+W]){if(j<0||j>=N)continue;const m=idx[j];if(m<0||dep[m])continue;dep[m]=dep[k2]+1;bq[bt++]=m;}}
+  let maxD=1;for(let k2=0;k2<qt;k2++)if(dep[k2]>maxD)maxD=dep[k2];
+  for(let k2=0;k2<qt;k2++){const c=q[k2],dd=dep[k2];
+    if(dd<=b.shellPx){grid[c]=ROCK;xpow[c]=0;continue;}
+    grid[c]=EXPL;const f=dd/maxD;xpow[c]=f>b.core[0]?2:f>b.core[1]?1:0;}
+  if(!b.tunnel)return;
+  /* Sisin tyhjä solu kappaleen vieressä = tunnelin pää. */
+  let ex=-1,ey=0,bd=1e9;
+  for(let k2=0;k2<qt;k2++){const c=q[k2];for(const j of [c-1,c+1,c-W,c+W]){if(j<0||j>=N||inB[j]||grid[j]!==EMPTY)continue;
+    const d=Math.hypot(j%W-cx,((j/W)|0)-cy);if(d<bd){bd=d;ex=j%W;ey=(j/W)|0;}}}
+  if(ex<0||bd>=R0)return;tunnelEnd[0]=ex;tunnelEnd[1]=ey;
+  const ux=(cx-ex)/(bd||1),uy=(cy-ey)/(bd||1),len=b.shellPx*3;
+  for(let k2=0;k2<qt;k2++){const c=q[k2];if(grid[c]===EXPL)continue;const px=c%W-ex,py=((c/W)|0)-ey;
+    const t=Math.max(0,Math.min(len,px*ux+py*uy)),dd=Math.hypot(px-ux*t,py-uy*t);
+    if(Math.hypot(px,py)<TUN_R||dd<TUN_CH){grid[c]=EXPL;xpow[c]=0;}}}
 
 function materialOf(p){
   if(p<=15||(p>=20&&p<=30))return EMPTY;
@@ -854,7 +1009,7 @@ function loadOriginal(k){
   actNext.fill(0);setMmDirty(true);}
 
 /* level: -1 = luotu luola siemenestä, 0–9 = alkuperäinen kenttä. */
-function buildLevel(level,seed){xpow.fill(0);coat.fill(0);resetPads();if(level>=0)loadOriginal(level);else genLevel(seed);}
+function buildLevel(level,seed){xpow.fill(0);coat.fill(0);resetPads();if(level>=0)loadOriginal(level);else if(level===TEST_LEVEL)genTestLevel();else genLevel(seed);}
 
 /* ===== explosions.js ===== */
 /* Räjähdykset, tönäisyt ja napalmipurkaus. Isäntä lähettää nämä liittyjälle tapahtumina. */
@@ -942,9 +1097,10 @@ function napalmBurst(x,y,owner){if(net.mode==='host')net.send({t:'n',x:Math.roun
   const o=net.mode==='guest'?-1:owner?owner.id+1:0;
   for(let k=0;k<60;k++){const a=R()*6.283,sp=20+R()*140;spawnP(PN,x,y,Math.cos(a)*sp,Math.sin(a)*sp-30,9,0,o);}}
 /* Sirpaleet lentävät kuin perusaseen ammukset ja tekevät saman verran vahinkoa. Vain isäntä luo niitä. */
-function spawnShards(x,y,n,owner,spMin,spMax){
-  for(let k=0;k<n;k++){const a=R()*6.283,sp=spMin+R()*(spMax-spMin);
-    projs.push({type:'shard',owner,age:0,str:0,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});}}
+/* Räjähdyksen sirpaleet ovat tavallisia luoteja (BULLET), jotka lähtevät hitaammin (SHARD_SP) kaikkiin suuntiin. */
+function spawnShards(x,y,n,owner){
+  for(let k=0;k<n;k++){const a=(k+R())*6.283/n,sp=SHARD_SP[0]+R()*(SHARD_SP[1]-SHARD_SP[0]);
+    projs.push({type:'bullet',owner,age:0,str:0,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});}}
 
 /* ===== enemies.js ===== */
 /* Tietokonevastustajat (VWING.DOC, Gun Turrets ja H-wings), valinnaisia asetuksista (oletuksena pois).
@@ -959,7 +1115,7 @@ const enemies=[];
    torni ei ammu), napalm polttaa, vesisuihku ja muut työnnöt tönivät H-wingiä. */
 const E_FREEZE=6,E_BURN_DMG=6;
 function freezeEnemy(e){if(!e.dead){e.frozen=E_FREEZE;e.charge=0;}}
-function burnEnemy(e,t){if(!e.dead)e.napalm=Math.min(8,(e.napalm||0)+t);}
+function burnEnemy(e,t){if(!e.dead)e.napalm=Math.min(15,(e.napalm||0)+t);}
 function kickEnemy(e,dvx,dvy){if(e.k===1&&!e.dead){e.vx+=dvx;e.vy+=dvy;}}
 /* Lähin elossa oleva H-wing (ohjukset, miinat ja tähtäys hakeutuvat niihin kuten vastustajan alukseen). */
 function nearestHwing(x,y,range){let best=null,bd=range;for(const e of enemies){if(e.k!==1||e.dead)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;best=e;}}return best;}
@@ -982,7 +1138,7 @@ function placeHwing(e){for(let k=0;k<400;k++){const x=20+R()*(W-40),y=20+R()*(H-
 /* Luo tornit ja H-wingit kentälle asetusten mukaan (isäntä / paikallinen peli). */
 function spawnEnemies(){enemies.length=0;if(net.mode==='guest')return;
   const kinds=TURRET_SETS[Math.max(0,Math.min(4,SET.tArm|0))];
-  for(let n=0,tries=0;n<(SET.tCount|0)&&tries<4000;tries++){
+  for(let n=0,tries=0;n<(SET.tOn?SET.tCount|0:0)&&tries<4000;tries++){
     let x=8+R()*(W-16)|0,y=8+R()*(H-16)|0;if(solidAt(x,y))continue;
     /* Haetaan satunnaisesta avoimesta kohdasta suoraan alas lattia tai ylös katto. */
     const ceil=R()<0.3,dir=ceil?-1:1;let k=0;while(k<300&&!solidAt(x,y+dir)){y+=dir;k++;}if(k>=300)continue;
@@ -991,7 +1147,7 @@ function spawnEnemies(){enemies.length=0;if(net.mode==='guest')return;
     if(y<6||y>H-6||!farFrom(x,y,bases,100)||!farFrom(x,y,pads,50)||!farFrom(x,y,enemies,30))continue;
     const type=kinds[(R()*kinds.length)|0],max=T_HP*SET.tHp*(type===5?1.5:1);
     enemies.push({k:0,type,x:x+0.5,y:y+0.5,dir,a:-Math.PI/2*dir,hp:max,max,cool:R()*2,up:0,charge:0,flash:0});n++;}
-  for(let n=0;n<(SET.hCount|0);n++){const max=SET.hHp/144*100,e={k:1,type:SET.hWep|0,x:0,y:0,vx:0,vy:0,a:0,hp:max,max,cool:R(),gcool:2,wander:null,wt:0,dead:0,flash:0};
+  for(let n=0;n<(SET.hOn?SET.hCount|0:0);n++){const max=SET.hHp/144*100,e={k:1,type:SET.hWep|0,x:0,y:0,vx:0,vy:0,a:0,hp:max,max,cool:R(),gcool:2,wander:null,wt:0,dead:0,flash:0};
     if(placeHwing(e))enemies.push(e);}}
 
 /* Osuma: kohde pisteen lähellä (r = ammuksen säde). onlyShips: vain H-wingit (aavetykki). */
@@ -999,7 +1155,7 @@ function enemyAt(x,y,r,onlyShips){for(const e of enemies){if(e.dead||(onlyShips&
 function hurtEnemy(e,d){if(e.dead||net.mode==='guest')return;e.hp-=d;e.flash=0.08;if(e.hp>0)return;
   /* Merkitään tuhoutuneeksi ennen räjähdystä (räjähdys vahingoittaa muita kohteita). */
   if(e.k)e.dead=25;else{const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);}
-  explode(e.x,e.y,e.k?8:6,30,null);for(let k=0;k<6;k++)spawnP(PE,e.x,e.y,(R()-0.5)*80,(R()-0.5)*80,0.4);}
+  explode(e.x,e.y,e.k?8:6,30,null);spawnShards(e.x,e.y,e.k?6:5,null);for(let k=0;k<6;k++)spawnP(PE,e.x,e.y,(R()-0.5)*80,(R()-0.5)*80,0.4);}
 /* Räjähdyksen vahinko kohteisiin (explode kutsuu). */
 function explodeEnemies(x,y,r,dmg){if(dmg<=0||!enemies.length||net.mode==='guest')return;const RR=r*1.7+4;
   for(const e of enemies.slice()){if(e.dead)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<RR)hurtEnemy(e,dmg*(1-d/RR));}}
@@ -1047,7 +1203,7 @@ function updTurret(e,dt){const [range,rate,cd]=TT[e.type];e.cool-=dt;
   if(e.type===5){if(err<0.08)e.charge+=dt;else e.charge=Math.max(0,e.charge-dt);if(e.charge>=1.2&&e.cool<=0){e.charge=0;e.cool=cd;particleBeam(e);}return;}
   if(err<0.15&&e.cool<=0){e.cool=cd*(0.8+R()*0.4);const c=Math.cos(e.a),s=Math.sin(e.a);
     if(e.type===3){shoot('grenade',bx+c*5,by+s*5,e.a,sp);sfx.whoom('grenade',bx,by);}
-    else{shoot('ebullet',bx+c*5,by+s*5,e.a,sp);sfx.shot(2,bx,by);}}}
+    else{shoot('bullet',bx+c*5,by+s*5,e.a,sp);sfx.shot(2,bx,by);}}}
 
 /* Jäätynyt H-wing putoaa ja jää maahan, kunnes sulaa. */
 function frozenFall(e,dt){e.vy+=G*dt;e.vx*=0.99;
@@ -1059,7 +1215,7 @@ function updHwing(e,dt){e.cool-=dt;e.gcool-=dt;e.wt-=dt;
     dvx=(ux*want-uy*str)*HW_MAXV;dvy=(uy*want+ux*str)*HW_MAXV;
     const err=turnTo(e,Math.atan2(dy,dx),5,dt);
     if(err<0.15&&d<230&&e.cool<=0){e.cool=e.type===0?0.7:0.3;const c=Math.cos(e.a),s=Math.sin(e.a);
-      for(const side of [-3,3])shoot('ebullet',e.x+c*5-s*side,e.y+s*5+c*side,e.a+(R()-0.5)*0.04,250);sfx.shot(2,e.x,e.y);}
+      for(const side of [-3,3])shoot('bullet',e.x+c*5-s*side,e.y+s*5+c*side,e.a+(R()-0.5)*0.04,250);sfx.shot(2,e.x,e.y);}
     if(e.type===2&&e.gcool<=0&&d<200){e.gcool=2.5;shoot('grenade',e.x+Math.cos(e.a)*6,e.y+Math.sin(e.a)*6,e.a,230);sfx.whoom('grenade',e.x,e.y);}}
   else{/* Partio: satunnainen avoin kohde lähellä. */
     if(!e.wander||e.wt<=0||Math.hypot(e.wander[0]-e.x,e.wander[1]-e.y)<12){e.wt=4;for(let k=0;k<20;k++){const x=e.x+(R()-0.5)*300,y=e.y+(R()-0.5)*200;if(openSpot(x,y,6)){e.wander=[x,y];break;}}}
@@ -1122,7 +1278,7 @@ function addCrit(s,k){if(!s.crit)clearCrits(s);
 /* Vahinko panssariin (hp laski alle ARMOR_HP:n): mahdollinen kriittinen osuma. Ei tuhoavalla osumalla. Vain isäntä. */
 function armorHit(s,before,after){if(net.mode==='guest'||s.mode!=='ship'||after<=0)return;
   const d=Math.min(before,ARMOR_HP)-Math.max(after,0);if(d<=0)return;
-  if(R()<d*CRIT_P*SET.critP)addCrit(s);}
+  if(SET.critOn&&R()<d*CRIT_P*SET.critP)addCrit(s);}
 
 /* Korjaa yhden vauriotason (alusta, korjausrobotti). */
 function repairOne(s){if(!hasCrits(s))return false;const ks=[];for(let k=0;k<CR_N;k++)if(s.crit[k])ks.push(k);
@@ -1173,7 +1329,9 @@ const WEAPONS=[
   {id:'nullify',name:'Inertian kumoaja',max:9,cd:1,desc:'Purkaus pysäyttää kaiken liikkeen ympäriltä: ammukset, alukset ja hiukkaset. Sen jälkeen painovoima vetää taas.'},
   {id:'spin',name:'Kuolonpyörijä',max:12,cd:0.5,desc:'Plasmakilpi kymmeneksi sekunniksi: valtava vauhti, alus pyörii hurjasti, maahan osuminen ei vahingoita ja osuma vastustajaan vahingoittaa sitä.'},
 ];
-const ZAP_R=50,ZAP_CONE=0.55;
+const ZAP_R=50,ZAP_CONE=0.55,ZAP_WATER_R=160,ZAP_WATER_K=4;
+/* Osuuko sähköpiiskan kartio veteen (tai onko keula vedessä)? */
+function zapWater(s){const c=Math.cos(s.a),n=Math.sin(s.a);for(let r=4;r<=ZAP_R;r+=6)for(const da of [-0.4,0,0.4]){const a=s.a+da;if(inWater(s.x+Math.cos(a)*r,s.y+Math.sin(a)*r))return true;}return inWater(s.x+c*6,s.y+n*6);}
 
 function inWater(x,y){const cx=Math.floor(x),cy=Math.floor(y);return cx>=0&&cy>=0&&cx<W&&cy<H&&grid[cy*W+cx]===WATER;}
 
@@ -1197,7 +1355,8 @@ function fireAux(s,wp){
     case 'plastic':projs.push({...o,type:'plastic',x:s.x+c*7,y:s.y+sn*7,vx:s.vx+c*190,vy:s.vy+sn*190});break;
     case 'disrupt':
       for(let k=-2;k<=2;k++){const a=s.a+k*0.14+(R()-0.5)*0.05;projs.push({...o,type:'pulse',x:s.x+c*6,y:s.y+sn*6,vx:Math.cos(a)*PULSE_SP,vy:Math.sin(a)*PULSE_SP});}break;
-    case 'gmine':projs.push({...o,type:'gmine',x:s.x-c*7,y:s.y-sn*7,vx:0,vy:0});break;
+    /* Gravitaatiomiina liukuu pudotettaessa pienen matkan aluksen taakse ja pysähtyy (ettei pudottaja jää kiinni). */
+    case 'gmine':projs.push({...o,type:'gmine',x:s.x-c*8,y:s.y-sn*8,vx:-c*GM_THROW+s.vx*0.3,vy:-sn*GM_THROW+s.vy*0.3});break;
     case 'worm':{
       /* Ensimmäinen pää jää odottamaan, toinen yhdistää parin (k = pari*2 + pää). */
       let id;if(s.wormPend!=null){id=s.wormPend;s.wormPend=null;projs.push({...o,type:'worm',x:s.x,y:s.y,vx:0,vy:0,k:id*2+1});}
@@ -1226,7 +1385,7 @@ function fireAux(s,wp){
       projs.push({...o,type:'lmine',x:rx,y:gy+0.5,vx:0,vy:0});break;}
     case 'grav':
       for(let k=projs.length-1;k>=0;k--)if(projs[k].type==='grav'&&projs[k].owner===s){projs[k]=projs[projs.length-1];projs.pop();}
-      projs.push({...o,type:'grav',x:s.x-c*8,y:s.y-sn*8,vx:-c*45,vy:-sn*45});break;
+      projs.push({...o,type:'grav',x:s.x-c*8,y:s.y-sn*8,vx:-c*GG_V,vy:-sn*GG_V});break;
   }
   return true;}
 
@@ -1236,7 +1395,7 @@ function hasRemote(s,id){return projs.some(p=>p.type===id&&p.owner===s);}
 function detonateRemote(s,id){
   for(let k=0;k<projs.length;k++){const p=projs[k];if(p.type===id&&p.owner===s){if(id==='fireb')fireBlast(p);else landmineBlast(p);projs[k]=projs[projs.length-1];projs.pop();return true;}}
   return false;}
-function landmineBlast(p){explode(p.x,p.y-1,7,110,p.owner);spawnShards(p.x,p.y-2,10,p.owner,150,260);}
+function landmineBlast(p){explode(p.x,p.y-1,7,110,p.owner);spawnShards(p.x,p.y-2,6,p.owner);}
 function fireBlast(p){sfx.play('fire',{x:p.x,y:p.y,vol:0.8});explode(p.x,p.y,5,15,p.owner);napalmBurst(p.x,p.y,p.owner);}
 
 /* Jatkuvat aseet yhden askeleen ajan. cosmetic=true: vain koristepartikkelit (liittyjän pää). */
@@ -1256,13 +1415,15 @@ function auxContinuous(s,id,dt,cosmetic){
     if(inWater(s.x,s.y)){if(R()<0.3)spawnP(PST,s.x-c*6,s.y-sn*6,-c*20,-sn*20-8,0.8,0,o);}
     else if(R()<0.55)spawnP(PN,s.x-c*7,s.y-sn*7,s.vx*0.2-c*40+(R()-0.5)*20,s.vy*0.2-sn*40+(R()-0.5)*20,9,0,o);}
   else if(id==='target'||id==='ghost'||id==='remote'){}
-  else if(id==='agshield'){if(!cosmetic)antigravPush(s,dt);}
+  else if(id==='agshield'){if(!cosmetic)antigravPush(s,dt);agshieldParts(s,dt);}
   else if(id==='droid'){
     if(R()<0.4)spawnP(PS,s.x+(R()-0.5)*10,s.y+(R()-0.5)*8,(R()-0.5)*20,(R()-0.5)*20,0.15+R()*0.15);
     if(cosmetic)return;
     s.hp=Math.min(100,s.hp+DROID_HP*dt);}
   else if(id==='zapper'){
     if(R()<0.5)spawnP(PS,nx+c*R()*ZAP_R,ny+sn*R()*ZAP_R,(R()-0.5)*80,(R()-0.5)*80,0.15+R()*0.2);
+    /* Vedessä kipinöitä pitkin vettä (näkyy molemmilla koneilla). */
+    if(zapWater(s))for(let k=0;k<3;k++){const a=R()*6.283,r=R()*ZAP_WATER_R,x=s.x+Math.cos(a)*r,y=s.y+Math.sin(a)*r;if(inWater(x,y))spawnP(PS,x,y,(R()-0.5)*60,(R()-0.5)*60,0.15,0,-1);}
     if(cosmetic)return;
     for(const t of ships){if(t===s||!t.alive)continue;
       const dx=t.x-s.x,dy=t.y-s.y,d=Math.hypot(dx,dy);if(d>ZAP_R+4)continue;
@@ -1270,6 +1431,9 @@ function auxContinuous(s,id,dt,cosmetic){
       if(Math.abs(da)<ZAP_CONE||d<8)t.hurt(85*dt,s);}
     for(const e of enemies){if(e.dead)continue;const dx=e.x-s.x,dy=e.y-s.y,d=Math.hypot(dx,dy);if(d>ZAP_R+4)continue;
       let da=Math.atan2(dy,dx)-s.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)<ZAP_CONE||d<8)hurtEnemy(e,85*dt);}
+    /* Veteen ammuttuna isku moninkertaistuu ja johtuu vedessä: kaikki vedessä olevat ZAP_WATER_R:n säteellä (ei ampuja). */
+    if(zapWater(s))for(const t of ships){if(t===s||!t.alive||!inWater(t.x,t.y))continue;if(Math.hypot(t.x-s.x,t.y-s.y)<ZAP_WATER_R)t.hurt(85*ZAP_WATER_K*dt,s);}
+    if(zapWater(s))for(const e of enemies){if(e.dead||!inWater(e.x,e.y))continue;if(Math.hypot(e.x-s.x,e.y-s.y)<ZAP_WATER_R)hurtEnemy(e,85*ZAP_WATER_K*dt);}
     for(let k=0;k<4;k++){const a=s.a+(R()-0.5)*2*ZAP_CONE,r=R()*ZAP_R,x=(s.x+Math.cos(a)*r)|0,y=(s.y+Math.sin(a)*r)|0;
       if(x<2||y<2||x>W-3||y>H-3)continue;const i=y*W+x;
       if((grid[i]===PLANT||grid[i]===WOOD)&&R()<0.3){grid[i]=FIRE;aux[i]=120+R()*80|0;wakeI(i);}
@@ -1280,8 +1444,10 @@ function auxContinuous(s,id,dt,cosmetic){
    tuhoutuvan maaston räjähteeksi. Muoto on ellipsi, jonka syvyys kasvaa osuman jyrkkyyden ja pituus liikesuunnassa
    osuman loivuuden mukaan; maan pinnan yläpuolelle massaa ei jää. Isäntä päättää ja lähettää viestin pl; liittyjä ajaa
    saman päällystyksen, jotta tietää, mitkä solut piirretään muoviräjähteenä (lohkot kertovat vain materiaalin). */
-const PLASTIC_D=[5,9],PLASTIC_L=[5,11];
-function coatable(t){return t===ROCK||t===RUBBLE||t===WOOD||t===PLANT;}
+const PLASTIC_D=[7,12],PLASTIC_L=[7,15];
+/* Uusi pallo jo päällystettyyn kohtaan kasvattaa aluetta: kerroin 1 + päällystettyjä soluja lähellä / PLASTIC_STACK (enintään 2,5). */
+const PLASTIC_STACK=80;
+function coatable(t){return t===ROCK||t===RUBBLE||t===WOOD||t===PLANT||t===ICE;}
 function plasticBlob(x,y,vx,vy){
   if(net.mode==='host')net.send({t:'pl',x:Math.round(x*10)/10,y:Math.round(y*10)/10,vx:Math.round(vx),vy:Math.round(vy)});
   const sp=Math.hypot(vx,vy)||1,ux=vx/sp,uy=vy/sp;
@@ -1292,12 +1458,14 @@ function plasticBlob(x,y,vx,vy){
   let l=Math.hypot(nx,ny);if(l<1e-6){nx=-ux;ny=-uy;}else{nx/=l;ny/=l;}
   const ix=-nx,iy=-ny,cosA=Math.max(0,ux*ix+uy*iy),sinA=Math.sqrt(Math.max(0,1-cosA*cosA));
   let tx=ux-(ux*ix+uy*iy)*ix,ty=uy-(ux*ix+uy*iy)*iy;l=Math.hypot(tx,ty);if(l<1e-6){tx=-iy;ty=ix;}else{tx/=l;ty/=l;}
-  const D=PLASTIC_D[0]+PLASTIC_D[1]*cosA,L=PLASTIC_L[0]+PLASTIC_L[1]*sinA;
+  let near=0;for(let dy=-10;dy<=10;dy++)for(let dx=-10;dx<=10;dx++){const cx=Math.floor(x+dx),cy=Math.floor(y+dy);if(cx>=0&&cy>=0&&cx<W&&cy<H&&coat[cy*W+cx]&&grid[cy*W+cx]===EXPL)near++;}
+  const grow=1+Math.min(1.5,near/PLASTIC_STACK);
+  const D=(PLASTIC_D[0]+PLASTIC_D[1]*cosA)*grow,L=(PLASTIC_L[0]+PLASTIC_L[1]*sinA)*grow;
   const ox=x+ix*D*0.4+tx*L*0.5*sinA,oy=y+iy*D*0.4+ty*L*0.5*sinA,rr=Math.ceil(Math.max(D,L))+2;
   const x0=Math.max(2,Math.floor(ox-rr)),x1=Math.min(W-3,Math.ceil(ox+rr)),y0=Math.max(2,Math.floor(oy-rr)),y1=Math.min(H-3,Math.ceil(oy+rr));
   for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++){const px=cx+0.5-ox,py=cy+0.5-oy,a=px*ix+py*iy,b=px*tx+py*ty;
     if((a/D)**2+(b/L)**2>1)continue;
-    if((cx+0.5-x)*ix+(cy+0.5-y)*iy<-1)continue;      // ei pinnan yläpuolelle
+    if((cx+0.5-x)*ix+(cy+0.5-y)*iy<-1-(grow-1)*4)continue;      // ei pinnan yläpuolelle (kasvanut kasa saa pullistua hieman)
     const i=cy*W+cx;if(!coatable(grid[i]))continue;grid[i]=EXPL;aux[i]=0;coat[i]=1;}
   wakeRect(x0,y0,x1,y1);setMmDirty(true);
   for(let k=0;k<6;k++)spawnP(PS,x,y,(R()-0.5)*60+nx*30,(R()-0.5)*60+ny*30,0.2+R()*0.2);}
@@ -1338,7 +1506,13 @@ function clayMound(x,y){const r=CLAY_R,r2=r*r,x0=Math.max(2,Math.floor(x-r)),x1=
 /* Lumipallo: vesi jäätyy, tuli sammuu ja pinnoille kertyy paksu lumikerros (jäätä), keskellä paksuimmillaan SNOW_TH solua.
    Vain isäntä (liittyjä saa lohkot). */
 const SNOW_R=16,SNOW_TH=6;
-function freezeArea(x,y){const r=SNOW_R,r2=r*r,x0=Math.max(2,Math.floor(x-r)),x1=Math.min(W-3,Math.ceil(x+r)),y0=Math.max(2,Math.floor(y-r)),y1=Math.min(H-3,Math.ceil(y+r));
+function freezeArea(x,y){
+  /* Vedessä olevat alukset ja lentäjät jäävät jään sisään vangiksi (vesi jäätyy niiden ympärille). */
+  for(const s of ships)if(s.alive&&(s.mode==='ship'||s.mode==='pilot')&&Math.hypot(s.x-x,s.y-y)<SNOW_R&&inWater(s.x,s.y))s.encased=true;
+  /* Ilmassa oleva vesi (vesitykin suihku) jäätyy paikalleen. */
+  for(let k=parts.length-1;k>=0;k--){const p=parts[k];if(p.t!==PW||(p.x-x)**2+(p.y-y)**2>SNOW_R*SNOW_R)continue;
+    const i=(p.y|0)*W+(p.x|0);if(grid[i]===EMPTY){grid[i]=ICE;shade[i]=R()*255|0;wakeI(i);}parts[k]=parts[parts.length-1];parts.pop();}
+  const r=SNOW_R,r2=r*r,x0=Math.max(2,Math.floor(x-r)),x1=Math.min(W-3,Math.ceil(x+r)),y0=Math.max(2,Math.floor(y-r)),y1=Math.min(H-3,Math.ceil(y+r));
   const solid=t=>t!==EMPTY&&t!==WATER&&t!==FIRE;
   for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++){const dx=cx+0.5-x,dy=cy+0.5-y,d2=dx*dx+dy*dy;if(d2>r2)continue;const i=cy*W+cx,t=grid[i];
     if(t===WATER){grid[i]=ICE;shade[i]=R()*255|0;}
@@ -1395,11 +1569,16 @@ function nullify(x,y){
 const AG_R=48,AG_IN=9,AG_ACC=700;
 function antigravPush(s,dt){
   for(const o of ships){if(o===s||!o.alive)continue;const dx=o.x-s.x,dy=o.y-s.y,d=Math.hypot(dx,dy);if(d>=AG_R||d<AG_IN)continue;
-    const f=AG_ACC*(1-d/AG_R)*dt;kick(o,dx/d*f,dy/d*f);o.dartT=0;}
+    /* Maassa olevaa työnnetään myös ylöspäin, jotta se irtoaa maasta (maakosketus pysäyttäisi pelkän sivuttaistyönnön). */
+    const f=AG_ACC*(1-d/AG_R)*dt,grounded=o.mode==='pilot'?o.pst===0:o.hullHit(o.x,o.y+2,o.a);
+    kick(o,dx/d*f,dy/d*f-(grounded?f*0.8:0));o.dartT=0;}
   for(const e of enemies){if(e.k!==1||e.dead)continue;const dx=e.x-s.x,dy=e.y-s.y,d=Math.hypot(dx,dy);if(d>=AG_R||d<AG_IN)continue;
     const f=AG_ACC*(1-d/AG_R)*dt;kickEnemy(e,dx/d*f,dy/d*f);}
   for(const p of projs){if(p.type==='worm'||p.type==='shadow'||p.type==='lmine'||p.type==='gmine')continue;const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(d>=AG_R||d<AG_IN)continue;
     const f=AG_ACC*1.5*(1-d/AG_R)*dt;p.vx+=dx/d*f;p.vy+=dy/d*f;}}
+/* Kilpi työntää myös räjähdesirpaleita ja lentävää napalmia (hiukkasia ajetaan molemmilla koneilla). */
+function agshieldParts(s,dt){for(const p of parts){if((p.t!==PX&&p.t!==PN)||p.stuck)continue;const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy);if(d>=AG_R||d<1)continue;
+  const f=AG_ACC*1.5*(1-d/AG_R)*dt;p.vx+=dx/d*f;p.vy+=dy/d*f;}}
 /* Madonreikä: pään läpi lentävä alus siirtyy parin toiseen päähän (vain alukset). Ohjaava kone siirtää omansa;
    vastustajan alus ottaa WORM_DMG vahinkoa (liittyjän oma alus ilmoittaa sen crash-viestillä). */
 let wormSeq=0,shadowSeq=0;
@@ -1419,14 +1598,16 @@ function shadowSwap(s){const own=projs.filter(p=>p.type==='shadow'&&p.owner===s)
   for(let k=0;k<8;k++)spawnP(PS,s.x,s.y,(Math.random()-0.5)*50,(Math.random()-0.5)*50,0.25);return p;}
 /* Reittipisteohjus: s.wps = merkityt pisteet; ohjus lentää ne käänteisessä järjestyksessä. */
 const WP_MAX=12,WMIS_SP=210,WMIS_LIFE=25;
+/* Reittipisteohjus tippuu aluksen alle (WMIS_DROP s) ja kääntyy sitten suoraan kohti ensimmäistä pistettä. */
+const WMIS_DROP=0.25;
 function launchWaypoint(s){const wps=s.wps.slice().reverse(),c=Math.cos(s.a),sn=Math.sin(s.a);
-  projs.push({type:'wmis',owner:s,age:0,str:0,x:s.x+c*6,y:s.y+sn*6,vx:s.vx+c*80,vy:s.vy+sn*80,wp:wps,hx:c,hy:sn});s.wps=[];}
+  projs.push({type:'wmis',owner:s,age:0,str:0,x:s.x,y:s.y+3,vx:s.vx*0.3,vy:s.vy*0.3+30,wp:wps,hx:c,hy:sn});s.wps=[];}
 /* Kauko-ohjaus: kantama. */
 const RC_R=90;
 
 /* ===== pilot.js ===== */
 /* Lentäjä (V-Wingin pilot). Hyppää ulos tuhoutuneesta aluksesta tai vapaaehtoisesti (jolloin alus jää tyhjäksi).
-   Pelaajaolio on sama Ship-olio, jonka mode on 'pilot'; x,y on lentäjän keskikohta (vartalo y-2..y+2).
+   Pelaajaolio on sama Ship-olio, jonka mode on 'pilot'; x,y on lentäjän keskikohta (vartalo y-1..y+1, jalat y+2; 3 × 3 solua, mahtuu 3 solun tunneleihin).
    Ohjaus (kuusi näppäintä: ylös = aluksen työntö, alas = oma näppäin, lisäase):
      maassa   vasen/oikea kävely; ylös hyppy (suunnan kanssa vinoon); kävely maassa irrottaa köyden
      köysi    ylös+alas heittää köyden liikesuuntaan; köydessä vasen/oikea keinuu, ylös kiipeää, alas laskee, ylös+alas irrottaa
@@ -1438,6 +1619,8 @@ const RC_R=90;
    Sora ei pysäytä lentäjää (isäntä siirtää sen pois), ja maastoon juuttunut lentäjä nostetaan vapaaseen kohtaan.
    pilotPhysics ajetaan sillä koneella, joka ohjaa lentäjää (liittyjä omalleen), pilotCombat isännällä. */
 
+/* Gravitaatiomiinan ja -tykin ydin sekä muiden erikoisaseiden kosketussäde, joihin lentäjä kuolee. */
+const GM_KILL=5,P_TOUCH=3.5;
 const P_HP=10,AIR=10,ROPE_MAX=100,BASE_WAIT=2,P_FIRE_CD=0.5;
 /* Hyppy odottaa JUMP_DELAY s, ettei ylös+alas (köysi) hyppää; laskuvarjo aukeaa vasta CHUTE_AFTER s putoamisen jälkeen. */
 const JUMP_DELAY=0.06,CHUTE_AFTER=0.25;
@@ -1448,21 +1631,22 @@ function cellAt(x,y){const cx=Math.floor(x),cy=Math.floor(y);if(cx<0||cy<0||cx>=
 function solidP(x,y){const t=cellAt(x,y);return t===ROCK||t===HARD||t===BASE||t===METAL||t===EXPL||t===RUBBLE||t===WOOD||t===ICE;}
 /* Vartalon törmäys: sora ei pysäytä (lentäjä kahlaa sen läpi), mutta sen päällä voi seistä. */
 function solidB(x,y){const t=cellAt(x,y);return t!==RUBBLE&&solidP(x,y);}
-function bodyHit(x,y){return solidB(x,y-2)||solidB(x,y)||solidB(x,y+2);}
-function onGround(s){return solidP(s.x,s.y+3);}
+function bodyHit(x,y){return solidB(x,y-1)||solidB(x,y)||solidB(x,y+1);}
+/* Maassa: jalkojen alla (kolmen solun leveydeltä, ettei yksittäinen reikä tee lentäjästä ilmassa olevaa). */
+function onGround(s){return solidP(s.x,s.y+2)||solidP(s.x-1,s.y+2)||solidP(s.x+1,s.y+2);}
 /* Onko suunnassa d (−1/1) maata lähellä (kaivetaan, ei hypätä). */
-function wallDir(s,d){for(const k of [2,3,5]){const x=s.x+d*k;if(solidB(x,s.y-2)||solidB(x,s.y)||solidB(x,s.y+2))return true;}return false;}
+function wallDir(s,d){for(const k of [2,3,5]){const x=s.x+d*k;if(solidB(x,s.y-1)||solidB(x,s.y)||solidB(x,s.y+1))return true;}return false;}
 /* Maastoon juuttunut lentäjä (esim. maasto muuttui tai alus oli ahtaassa paikassa) siirretään lähimpään vapaaseen kohtaan. */
 const FREE_OFS=[];for(let r=1;r<=8;r++){FREE_OFS.push([0,-r]);for(let d=1;d<=r;d++)FREE_OFS.push([-d,-r],[d,-r]);FREE_OFS.push([-r,0],[r,0],[0,r]);}
 function unstick(s){if(!bodyHit(s.x,s.y))return;
   for(const [dx,dy] of FREE_OFS){if(!bodyHit(s.x+dx,s.y+dy)){s.x+=dx;s.y+=dy;return;}}}
-function headUnder(s){return cellAt(s.x,s.y-2)===WATER;}
+function headUnder(s){return cellAt(s.x,s.y-1)===WATER;}
 
 /* ---------- tilanvaihdot ---------- */
 function eject(s,voluntary){
   if(voluntary){hulks.push({x:s.x,y:s.y,a:s.a,vx:s.vx,vy:s.vy,hp:s.hp,fuel:s.fuel,weapon:s.weapon,ammo:s.ammo,crit:s.crit.slice(),from:s.id,age:0});while(hulks.length>4)hulks.shift();}
   clearCrits(s);
-  s.mode='pilot';s.hp=P_HP;s.air=AIR;s.rope=null;s.pst=PS_AIR;s.face=Math.cos(s.a)<0?-1:1;
+  s.mode='pilot';s.encased=false;s.hp=P_HP;s.air=AIR;s.rope=null;s.pst=PS_AIR;s.face=Math.cos(s.a)<0?-1:1;
   s.vx*=0.3;s.vy=Math.min(s.vy*0.3,0)-70;
   for(const dy of [-4,-2,0,2,-6,4]){if(!bodyHit(s.x,s.y+dy)){s.y+=dy;break;}}
   s.inv=Math.max(s.inv,0.6);s.napalm=0;s.auxOn=false;s.thrusting=false;s.baseT=0;s.pPrevUp=true;s.pPrevBoth=true;s.pPrevDn=true;s.jumpT=0;s.life++;}
@@ -1478,7 +1662,9 @@ function moveP(s,dt,grounded){let impact=0;
       if(!bodyHit(nx,s.y))s.x=nx;
       else if(grounded&&!bodyHit(nx,s.y-1)){s.x=nx;s.y-=1;}
       else if(grounded&&!bodyHit(nx,s.y-2)){s.x=nx;s.y-=2;}
-      else if(grounded&&!bodyHit(nx,s.y-3)){s.x=nx;s.y-=3;}
+      /* Askelma alas (matala tunneli alamäkeen: pää osuisi kattoon ennen kuin painovoima ehtii pudottaa). */
+      else if(grounded&&!bodyHit(nx,s.y+1)){s.x=nx;s.y+=1;}
+      else if(grounded&&!bodyHit(nx,s.y+2)){s.x=nx;s.y+=2;}
       else{s.vx=0;sx=0;}}
     if(sy){const ny=s.y+sy;
       if(!bodyHit(s.x,ny))s.y=ny;
@@ -1491,11 +1677,13 @@ function updHook(s,dt){const r=s.rope;
     r.x=nx;r.y=ny;}
   if(Math.hypot(s.x-r.x,s.y-r.y)>ROPE_MAX)s.rope=null;}
 function throwRope(s,dir){const a=dir<0?-2.36:dir>0?-0.785:-1.5708;
-  s.rope={x:s.x,y:s.y-2,vx:Math.cos(a)*ROPE_SP,vy:Math.sin(a)*ROPE_SP,att:false,len:0};}
+  s.rope={x:s.x,y:s.y-1,vx:Math.cos(a)*ROPE_SP,vy:Math.sin(a)*ROPE_SP,att:false,len:0};}
 
 function pilotPhysics(s,dt){const I=s.inp,up=!!I.thrust,dn=!!I.down,both=up&&dn;
   const dir=(I.right?1:0)-(I.left?1:0),edgeUp=up&&!s.pPrevUp,edgeBoth=both&&!s.pPrevBoth,edgeDn=dn&&!s.pPrevDn;
   s.pPrevUp=up;s.pPrevBoth=both;s.pPrevDn=dn;
+  /* Jään sisään jäänyt lentäjä ei liiku; se kaivautuu ulos (kaivu toimii jäässä). */
+  if(s.encased){if(bodyHit(s.x,s.y)){s.vx=0;s.vy=0;s.pst=PS_GROUND;return;}s.encased=false;}
   unstick(s);
   if(s.rope&&s.rope.att&&!solidP(s.rope.x,s.rope.y))s.rope=null;
   if(s.rope&&!s.rope.att)updHook(s,dt);
@@ -1528,10 +1716,11 @@ function pilotPhysics(s,dt){const I=s.inp,up=!!I.thrust,dn=!!I.down,both=up&&dn;
     s.pDigC=digC;
     if(digDn){s.face=dir;
       /* Vinosti alas edetään, kun seuraavan sarakkeen lattia on kaivettu (portaikko alas). */
-      s.vx=s.comboWall?dir*PWALK*0.5:(!solidP(s.x+dir,s.y+3)?dir*PWALK*0.5:0);}
+      s.vx=s.comboWall?dir*PWALK*0.5:(!solidP(s.x+dir,s.y+2)?dir*PWALK*0.5:0);}
     else if(digUp){s.face=dir;s.vx=dir*PWALK*0.5;}
     else if((dn&&!up)||I.special){s.vx=0;}                              // kaivaa alas tai ylös
-    else if(!s.jumpT){s.vx=dir*PWALK;if(dir)s.face=dir;}
+    else if(!s.jumpT){/* Jäällä liukasta: vauhti muuttuu hitaasti. */
+      if(cellAt(s.x,s.y+2)===ICE)s.vx+=(dir*PWALK-s.vx)*Math.min(1,1.2*dt);else s.vx=dir*PWALK;if(dir)s.face=dir;}
     s.vy+=P_GRAV*dt;}
   else{s.pDigC=0;s.jumpT=0;
     if(att){s.pst=PS_ROPE;s.chute=false;
@@ -1557,42 +1746,53 @@ function pilotPhysics(s,dt){const I=s.inp,up=!!I.thrust,dn=!!I.down,both=up&&dn;
 /* ---------- isännän päätökset ---------- */
 function lineClear(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.ceil(d/2);
   for(let k=1;k<n;k++){const t=k/n;if(solidP(x0+(x1-x0)*t,y0+(y1-y0)*t))return false;}return true;}
-/* Kaivaa suuntaan (d = −1/0/1 vaaka, v = −1/0/1 pysty; vartalo y-2..y+2, lattia y+3):
+/* Kaivaa suuntaan (d = −1/0/1 vaaka, v = −1/0/1 pysty; vartalo y-1..y+1, lattia y+2):
    sivulle vartalon korkuinen tunneli, alas jalkojen alta, ylös pään yltä. Vinosti kaivetaan 45° portaikko: edessä
    oleva sarake k on vartalon (ja pään yläpuolisen solun) korkuinen ja k solua ylempänä tai alempana, joten lentäjä
    nousee tai laskee askel kerrallaan.
    Kaivaminen etenee tasaisesti: joka kerta poistetaan lentäjää lähin kaivettava solu (DIG_RATE solua sekunnissa). */
-const DIG_RATE=60,DIAG_N=6;
-const digOk=t=>t===ROCK||t===RUBBLE||t===PLANT||t===WOOD||t===ICE;
+const DIG_RATE=45,DIAG_N=6;
+/* Lentäjä voi kaivaa kaiken maaston (ettei jää jumiin): räjähde poistuu sytyttämättä, metalli, alustat ja tuhoutumaton
+   maasto (koristeet, järvien reunat) ovat hitaampia (DIG_HARD solua yhden tavallisen ajassa). Maailman reuna ei kaivaudu. */
+const DIG_HARD=3;
+const digOk=t=>t===ROCK||t===RUBBLE||t===PLANT||t===WOOD||t===ICE||t===EXPL||t===METAL||t===HARD||t===BASE;
+const digCost=t=>t===METAL||t===HARD||t===BASE?DIG_HARD:1;
 function dig(s,dt,d,v){let x0,x1,y0,y1;const px=Math.floor(s.x),py=Math.floor(s.y),diag=d&&v;
-  if(diag){x0=d>0?px+1:px-DIAG_N;x1=d>0?px+DIAG_N:px-1;y0=v<0?py-3-DIAG_N:py-3;y1=v<0?py+1:py+2+DIAG_N;}
+  if(diag){x0=d>0?px+1:px-DIAG_N;x1=d>0?px+DIAG_N:px-1;y0=v<0?py-2-DIAG_N:py-2;y1=v<0?py+1:py+1+DIAG_N;}
   else{if(d){x0=d>0?s.x+1:s.x-5;x1=x0+4;}else{x0=s.x-2;x1=s.x+2;}
-    if(v>0){y0=s.y+3;y1=s.y+4;}else if(v<0){y0=s.y-6;y1=s.y-3;}else{y0=s.y-3;y1=s.y+2;}}
+    if(v>0){y0=s.y+2;y1=s.y+3;}else if(v<0){y0=s.y-4;y1=s.y-2;}else{y0=s.y-2;y1=s.y+1;}}
   x0=Math.max(2,Math.floor(x0));x1=Math.min(W-3,Math.floor(x1));y0=Math.max(2,Math.floor(y0));y1=Math.min(H-3,Math.floor(y1));
-  /* Vinossa vain portaikon sarakkeet: sarake k = |x − px|, rivit (py−3 .. py+2) siirrettynä k ylös tai alas. */
-  const inShape=(x,y)=>{if(!diag)return true;const k=Math.abs(x-px),c=py+v*k;return y>=c-3&&y<=c+2;};
+  /* Vinossa vain portaikon sarakkeet: sarake k = |x − px|, rivit (py−2 .. py+1) siirrettynä k ylös tai alas. */
+  const inShape=(x,y)=>{if(!diag)return true;const k=Math.abs(x-px),c=py+v*k;return y>=c-2&&y<=c+1;};
   s.digAcc=(s.digAcc||0)+DIG_RATE*(diag?2:1)*dt;let any=false;
   while(s.digAcc>=1){let best=-1,bd=1e9;
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!digOk(grid[y*W+x])||!inShape(x,y))continue;
       const dd=(x+0.5-s.x)**2+(y+0.5-s.y)**2;if(dd<bd){bd=dd;best=y*W+x;}}
     if(best<0){s.digAcc=0;break;}
-    s.digAcc-=1;if(R()<0.15)spawnP(PR,best%W+0.5,(best/W|0)+0.5,-(d||0)*20+(R()-0.5)*20,-30,9,shade[best]);grid[best]=0;aux[best]=0;any=true;}
+    if(s.digAcc<digCost(grid[best]))break;
+    s.digAcc-=digCost(grid[best]);if(R()<0.15)spawnP(PR,best%W+0.5,(best/W|0)+0.5,-(d||0)*20+(R()-0.5)*20,-30,9,shade[best]);grid[best]=0;aux[best]=0;any=true;}
   if(any)wakeRect(x0,y0,x1,y1);}
 
 function pilotCombat(s,dt){const I=s.inp,dir=(I.right?1:0)-(I.left?1:0);
   const headW=headUnder(s);
   if(headW){s.air-=dt;if(s.air<=0){s.air=0;s.hurt(100,s.lastHitT>0?s.lastHit:null);if(!s.alive)return;}}
   else s.air=Math.min(AIR,s.air+3*dt);
-  const t0=cellAt(s.x,s.y),t1=cellAt(s.x,s.y+2),t2=cellAt(s.x,s.y-2);
+  const t0=cellAt(s.x,s.y),t1=cellAt(s.x,s.y+1),t2=cellAt(s.x,s.y-1);
   if(t0===FIRE||t1===FIRE||t2===FIRE){s.hurt(25*dt,s.lastHitT>0?s.lastHit:null);if(!s.alive)return;}
+  /* Kosketus mihin tahansa erikoisaseen kappaleeseen tappaa lentäjän heti (gravitaatiomiinassa ja -tykissä ydin GM_KILL).
+     Tavalliset luodit ja haulit tekevät tavallisen vahingon; varjotanssijan varjo on pelkkä harhakuva. */
+  for(const p of projs){if(p.type==='bullet'||p.type==='pellet'||p.type==='shadow')continue;
+    const r=p.type==='gmine'||p.type==='grav'?GM_KILL:P_TOUCH;if(Math.hypot(p.x-s.x,p.y-s.y)>=r)continue;
+    if((p.type==='gmine'||p.type==='grav')&&!(p.str>0.3))continue;
+    s.inv=0;s.hurt(999,p.owner&&p.owner!==s?p.owner:(s.lastHitT>0?s.lastHit:null));return;}
   if(s.napalm>0){
-    if(cellAt(s.x,s.y)===WATER){s.napalm=0;spawnP(PST,s.x,s.y-2,0,-14,1.2);}
+    if(cellAt(s.x,s.y)===WATER){s.napalm=0;spawnP(PST,s.x,s.y-1,0,-14,1.2);}
     else{s.napalm-=dt;s.hurt(4*dt,s.napalmBy||(s.lastHitT>0?s.lastHit:null));if(!s.alive)return;}}
   if(I.fire&&s.cool<=0&&!headW){s.cool=P_FIRE_CD;
     const o=ships[1-s.id];let ax=dir||s.face,ay=0;
     if(o&&o.alive&&Math.hypot(o.x-s.x,o.y-s.y)<140&&lineClear(s.x,s.y-1,o.x,o.y)){const dx=o.x-s.x,dy=o.y-s.y,d=Math.hypot(dx,dy)||1;ax=dx/d;ay=dy/d;}
     else if(dir)s.face=dir;
-    projs.push({type:'bullet',owner:s,age:0,str:0,x:s.x+ax*3,y:s.y-1+ay*3,vx:s.vx+ax*230,vy:s.vy+ay*230});sfx.shot(s.id,s.x,s.y);}
+    projs.push({type:'bullet',owner:s,age:0,str:0,x:s.x+ax*3,y:s.y-1+ay*3,vx:s.vx+ax*BULLET.sp,vy:s.vy+ay*BULLET.sp});sfx.shot(s.id,s.x,s.y);}
   /* Kaivu (isäntä): alas yksin suoraan alas, alas+suunta sivulle tai vinosti alas (seinä painalluksen alussa ratkaisee),
      lisäase yksin ylös, lisäase+suunta vinosti ylös. */
   const dn=!!I.down&&!I.thrust,dc=dn&&dir?1:I.special&&!I.down&&dir?2:0;
@@ -1601,10 +1801,10 @@ function pilotCombat(s,dt){const I=s.inp,dir=(I.right?1:0)-(I.left?1:0);
     if(dn){if(!dir)dig(s,dt,0,1);else if(s.digWall)dig(s,dt,dir,0);else dig(s,dt,dir,1);}
     else if(I.special&&!I.down)dig(s,dt,dir,-1);}
   /* Sora vartalon kohdalla siirtyy pois (vartalon törmäys ei huomioi soraa). */
-  for(let dy=-2;dy<=1;dy++){const cx=Math.floor(s.x),cy=Math.floor(s.y+dy);if(cx<2||cy<2||cx>W-3||cy>H-3)continue;const i=cy*W+cx;
+  for(let dy=-1;dy<=1;dy++){const cx=Math.floor(s.x),cy=Math.floor(s.y+dy);if(cx<2||cy<2||cx>W-3||cy>H-3)continue;const i=cy*W+cx;
     if(grid[i]===RUBBLE){spawnP(PR,cx+0.5,cy+0.5,(R()-0.5)*30,-25,9,shade[i]);grid[i]=0;wakeRect(cx,cy,cx,cy);}}
-  if(s.pst===PS_GROUND&&cellAt(s.x,s.y+3)===BASE){s.baseT+=dt;
-    if(s.baseT>=BASE_WAIT){const w=s.chosen;becomeShip(s,s.x,s.y-3,-Math.PI/2,{hp:100,fuel:100,weapon:w,ammo:WEAPONS[w].max});return;}}
+  if(s.pst===PS_GROUND&&cellAt(s.x,s.y+2)===BASE){s.baseT+=dt;
+    if(s.baseT>=BASE_WAIT){const w=s.chosen;becomeShip(s,s.x,s.y-2,-Math.PI/2,{hp:100,fuel:100,weapon:w,ammo:WEAPONS[w].max});return;}}
   else s.baseT=0;
   for(let k=0;k<hulks.length;k++){const h=hulks[k];if(h.from===s.id&&h.age<1.5)continue;if(Math.hypot(h.x-s.x,h.y-s.y)<8){hulks.splice(k,1);becomeShip(s,h.x,h.y,h.a,h);return;}}
 }
@@ -1625,10 +1825,16 @@ const DEFS=[
   {name:'Sininen',all:'Siniselle',col:'#6fb6d2',bcol:rgb(190,230,245),keys:{thrust:['KeyW'],left:['KeyA'],right:['KeyD'],fire:['Space'],special:['KeyQ'],down:['KeyS'],eject:['KeyE']}},
   {name:'Punainen',all:'Punaiselle',col:'#d9705f',bcol:rgb(250,200,180),keys:{thrust:['KeyI','ArrowUp'],left:['KeyJ','ArrowLeft'],right:['KeyL','ArrowRight'],fire:['Semicolon','Enter'],special:['KeyP','ControlRight'],down:['KeyK','ArrowDown'],eject:['KeyO']}}];
 const K0=DEFS[0].keys,K1=DEFS[1].keys,KALL={};for(const a in K0)KALL[a]=[...K0[a],...K1[a]];
+/* Napalm: palaa aluksessa enintään NAPALM_MAX s (vesi sammuttaa), vahinko sekunnissa. */
+const NAPALM_MAX=15,NAPALM_DMG=11;
+/* Maassa jäätynyt alus pysyy jäässä vähintään FROZEN_MIN s (maan kosketus sulattaa vasta sen jälkeen). */
+const FROZEN_MIN=2.5;
 /* Kilven palautuminen: odotus ja nopeus (kuntoa sekunnissa). */
 const SHIELD_WAIT=3,SHIELD_REGEN=8;
-const HULL=[[4,0],[-3.8,2.6],[-3.8,-2.6],[-3.8,0],[0,0],[-1,1.8],[-1,-1.8],[2,0.9],[2,-0.9]];
+/* Törmäysalue (aluksen koordinaateissa, keula +x): noin 6 × 3,8 solua. */
+const HULL=[[3,0],[-2.8,1.9],[-2.8,-1.9],[-2.8,0],[0,0],[-0.8,1.3],[-0.8,-1.3],[1.5,0.7],[1.5,-0.7]];
 function solidShip(x,y){const cx=Math.floor(x),cy=Math.floor(y);if(cx<0||cy<0||cx>=W||cy>=H)return true;const t=grid[cy*W+cx];return t===ROCK||t===HARD||t===BASE||t===METAL||t===EXPL||t===WOOD||t===ICE;}
+function iceNear(x,y){const cx=Math.floor(x),cy=Math.floor(y);let n=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const X=cx+dx,Y=cy+dy;if(X>=0&&Y>=0&&X<W&&Y<H&&grid[Y*W+X]===ICE)n++;}return n>=3;}
 function cellSolid(x,y){const cx=Math.floor(x),cy=Math.floor(y);if(cx<0||cy<0||cx>=W||cy>=H)return true;const t=grid[cy*W+cx];return t===ROCK||t===HARD||t===RUBBLE||t===BASE||t===PLANT||t===METAL||t===EXPL||t===WOOD||t===ICE;}
 function normalAt(x,y){let nx=0,ny=0;for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){if(dx*dx+dy*dy>16)continue;if(solidShip(x+dx,y+dy)){nx-=dx;ny-=dy;}}const l=Math.hypot(nx,ny);return l>0?[nx/l,ny/l]:[0,-1];}
 function localNormal(x,y,r){let nx=0,ny=0;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(dx*dx+dy*dy>r*r)continue;if(solidShip(x+dx,y+dy)){nx-=dx;ny-=dy;}}return [nx,ny];}
@@ -1643,27 +1849,27 @@ class Ship{
   /* Alas-näppäin on aluksessa lisäase (lentäjällä oma toimintonsa). */
   shipKeys(){if(this.mode!=='pilot'&&this.inp.down&&!this.inp.special)this.inp={...this.inp,special:true};}
   /* Uusi alus kotialustalle. chosen = ennen peliä valittu ase (tyhjästä aluksesta saatu ase on vain sen aluksen). */
-  spawn(){const b=bases[this.id];this.mode='ship';this.weapon=this.chosen;this.rope=null;this.air=AIR;this.pst=PS_AIR;this.baseT=0;this.face=1;this.x=b.x;this.y=b.y-2;this.vx=0;this.vy=0;this.a=-Math.PI/2;this.hp=100;this.fuel=100;
+  spawn(){const b=bases[this.id];this.mode='ship';this.encased=false;this.frozenAge=0;this.weapon=this.chosen;this.rope=null;this.air=AIR;this.pst=PS_AIR;this.baseT=0;this.face=1;this.x=b.x;this.y=b.y-2;this.vx=0;this.vy=0;this.a=-Math.PI/2;this.hp=100;this.fuel=100;
     this.ammo=WEAPONS[this.weapon].max;this.napalm=0;this.napalmBy=null;this.prevSpecial=false;this.auxOn=false;this.alive=true;this.inv=1.5;this.cool=0;this.scool=0;this.reload=0;this.lastHit=null;this.lastHitT=0;this.onBase=false;this.thrusting=false;this.flash=0;this.frozen=0;this.dartT=0;this.spinT=0;this.spinHitT=0;this.wps=[];this.wormPend=null;this.wormCd=0;this.rcT=-1;this.ctrlBy=-1;this.ci=-1;this.breakN=0;clearCrits(this);this.life++;
     views[this.id].snap=true;}
   hullHit(x,y,a){const c=Math.cos(a),s=Math.sin(a);for(const h of HULL){if(solidShip(x+h[0]*c-h[1]*s,y+h[0]*s+h[1]*c))return true;}return false;}
   hullCells(fn){const c=Math.cos(this.a),s=Math.sin(this.a);for(const h of HULL){const cx=Math.floor(this.x+h[0]*c-h[1]*s),cy=Math.floor(this.y+h[0]*s+h[1]*c);if(cx>=1&&cy>=1&&cx<W-1&&cy<H-1)fn(cy*W+cx,cx,cy);}}
   hurt(a,by){if(!this.alive||this.inv>0||a<=0)return;this.dmgT=0;if(this.mode!=='pilot')a*=SET.dmg;const before=this.hp;this.hp-=a;if(by&&by!==this){this.lastHit=by;this.lastHitT=3;}this.flash=0.1;
     armorHit(this,before,this.hp);if(this.hp<=0)this.die();}
-  /* Alus tuhoutuu: piste vastustajalle ja lentäjä hyppää ulos. Jos heittoistuin on rikki, alus jää romuksi (mode 'wreck'),
+  /* Alus tuhoutuu: lentäjä hyppää ulos (ei pistettä). Jos heittoistuin on rikki, alus jää romuksi (mode 'wreck'),
      jonka sisältä lentäjän on murtauduttava ulos (BREAK_N painallusta). Lentäjä kuolee (myös romun sisällä):
-     toinen piste ja uusi alus kotialustalle. */
+     piste vastustajalle ja uusi alus kotialustalle. */
   die(){if(!this.alive)return;this.rcBreak();this.alive=false;const o=ships[1-this.id];
     const byEnemy=this.lastHitT>0&&this.lastHit===o;
     if(this.mode==='wreck'){o.score++;this.respawn=2.2;msg(byEnemy?`Romu ammuttiin – piste ${o.all}!`:`${this.name} lentäjä kuoli romun mukana – piste ${o.all}`,2.2);
       explode(this.x,this.y,9,30,this);if(o.score>=SET.win&&!game.winner){game.winner=o;game.winT=1.8;}return;}
-    o.score++;
-    if(this.mode==='pilot'){this.respawn=2.2;this.rope=null;
+    /* Piste tulee vasta lentäjän kuolemasta (käyttäjän toive); aluksen tuhoutuminen ei anna pistettä. */
+    if(this.mode==='pilot'){o.score++;this.respawn=2.2;this.rope=null;
       msg(byEnemy?`Lentäjä ammuttiin – piste ${o.all}!`:`${this.name} lentäjä kuoli – piste ${o.all}`,2.2);
       for(let k=0;k<8;k++)spawnP(PR,this.x,this.y,(Math.random()-0.5)*60,-30-Math.random()*40,9,40);sfx.play('argh',{x:this.x,y:this.y});}
     else{
-      msg(byEnemy?`Piste ${o.all}!`:`${this.name} tuhoutui – piste ${o.all}`,2.2);
-      explode(this.x,this.y,9,30,this);
+      msg(byEnemy?`${this.name} ammuttiin alas – lentäjä hyppäsi ulos`:`${this.name} tuhoutui – lentäjä hyppäsi ulos`,2.2);
+      explode(this.x,this.y,9,30,this);spawnShards(this.x,this.y,6,null);
       this.alive=true;
       if(crit(this,CR_EJECT)){this.mode='wreck';this.hp=25;this.breakN=0;this.thrusting=false;this.auxOn=false;this.inv=0.6;this.life++;
         msg(`${this.name}: heittoistuin jumissa – murtaudu ulos lisäaseella!`,2.4);}
@@ -1685,6 +1891,8 @@ class Ship{
     if(this.mode==='ship')this.checkBase();this.combat(dt);if(!this.alive)return;this.cosmetics();}
   physics(dt){if(this.mode==='pilot'){pilotPhysics(this,dt);return;}
     if(this.dartT>0){this.dartPhysics(dt);return;}
+    /* Jään sisään jäänyt alus ei liiku, ennen kuin jää sen ympäriltä on rikottu (aseet toimivat). */
+    if(this.encased){if(this.hullHit(this.x,this.y,this.a)){this.vx=0;this.vy=0;this.thrusting=false;return;}this.encased=false;}
     const wreck=this.mode==='wreck',I=wreck||this.frozen>0?NOINP:this.inp;
     /* Aavealus: lisäase pohjassa ja energiaa jäljellä, alus kulkee maan läpi. */
     this.ghost=WEAPONS[this.weapon].id==='ghost'&&this.inp.special&&this.ammo>0&&!crit(this,CR_AUX)&&!wreck&&!(this.frozen>0);
@@ -1737,7 +1945,7 @@ class Ship{
       if(!this.hullHit(x,y,this.a)){this.x=x;this.y=y;return;}}}
   checkBase(){this.onBase=false;
     if(Math.hypot(this.vx,this.vy)<30){
-      for(let dy=3;dy<=8;dy++)for(let dx=-5;dx<=5;dx++){const bx=Math.floor(this.x+dx),by=Math.floor(this.y+dy);
+      for(let dy=2;dy<=7;dy++)for(let dx=-4;dx<=4;dx++){const bx=Math.floor(this.x+dx),by=Math.floor(this.y+dy);
         if(bx>=0&&by>=0&&bx<W&&by<H&&grid[by*W+bx]===BASE){this.onBase=true;return;}}}}
   combat(dt){if(this.mode==='pilot'){pilotCombat(this,dt);return;}const I=this.inp;
     if(this.mode==='wreck'){const e=(I.special||I.eject)&&!this.prevSpecial;this.prevSpecial=I.special||I.eject;
@@ -1748,7 +1956,7 @@ class Ship{
     const wet=inWater(this.x,this.y);
     if(this.napalm>0){
       if(wet){this.napalm=0;for(let k=0;k<6;k++)spawnP(PST,this.x+(Math.random()-0.5)*8,this.y-2,(Math.random()-0.5)*12,-14,1.2);}
-      else{this.napalm-=dt;this.hurt(14*dt,this.napalmBy||(this.lastHitT>0?this.lastHit:null));if(!this.alive)return;}}
+      else{this.napalm-=dt;this.hurt(NAPALM_DMG*dt,this.napalmBy||(this.lastHitT>0?this.lastHit:null));if(!this.alive)return;}}
     const wp=WEAPONS[this.weapon];
     if(wp.id==='water'&&wet)this.ammo=Math.min(wp.max,this.ammo+60*dt);
     /* Moottorin ydin: työntö vahingoittaa. Ruuma: lisäaseen ammukset valuvat ulos. */
@@ -1762,8 +1970,8 @@ class Ship{
       if(wp.cont)this.ammo=Math.min(wp.max,this.ammo+35*dt);
       else{this.reload+=dt;if(this.reload>Math.max(0.25,6/wp.max)){this.reload=0;if(this.ammo<wp.max)this.ammo++;}}}
     /* Jäätynyt alus: ei aseita; jää rikkoutuu, kun alus koskettaa maata. */
-    if(this.frozen>0){this.frozen-=dt;this.auxOn=false;
-      const touch=this.hullHit(this.x,this.y+1.5,this.a)||this.hullHit(this.x+1.5,this.y,this.a)||this.hullHit(this.x-1.5,this.y,this.a)||this.hullHit(this.x,this.y-1.5,this.a);
+    if(this.frozen>0){this.frozen-=dt;this.auxOn=false;this.frozenAge=(this.frozenAge||0)+dt;
+      const touch=this.frozenAge>FROZEN_MIN&&(this.hullHit(this.x,this.y+1.5,this.a)||this.hullHit(this.x+1.5,this.y,this.a)||this.hullHit(this.x-1.5,this.y,this.a)||this.hullHit(this.x,this.y-1.5,this.a));
       if(touch||this.frozen<=0){this.frozen=0;for(let k=0;k<10;k++)spawnP(PST,this.x+(R()-0.5)*8,this.y+(R()-0.5)*6,(R()-0.5)*40,-10-R()*20,0.8);}
       else return;}
     /* Laukaisujärjestelmä: aseet laukeavat itsestään purskeina. */
@@ -1774,7 +1982,7 @@ class Ship{
     if(wp.id==='target'&&special&&this.ammo>0&&!crit(this,CR_AUX)){let best=null,bd=1e9;
       for(const o of ships){if(o===this||!o.alive||o.mode!=='ship')continue;const d=Math.hypot(o.x-this.x,o.y-this.y);if(d<bd){bd=d;best=o;}}
       {const h=nearestHwing(this.x,this.y,bd);if(h){best=h;bd=Math.hypot(h.x-this.x,h.y-this.y);}}
-      if(best){const t=bd/230;aim=Math.atan2(best.y+best.vy*t-this.y,best.x+best.vx*t-this.x);}else aim=this.a+Math.PI;}
+      if(best){const t=bd/BULLET.sp;aim=Math.atan2(best.y+best.vy*t-this.y,best.x+best.vx*t-this.x);}else aim=this.a+Math.PI;}
     if(crit(this,CR_FIRE)){this.autoT-=dt;if(this.autoT<=0){this.autoOn=!this.autoOn;this.autoT=this.autoOn?0.3+R()*0.9:0.6+R()*2;}if(this.autoOn){fire=true;special=special||R()<0.5;}}
     const c=Math.cos(this.a),s=Math.sin(this.a);
     const prevFire=this.prevFire;this.prevFire=fire;
@@ -1782,8 +1990,8 @@ class Ship{
       /* Pääase: jumittaa ja hajottaa. */
       if(g&&R()<0.2*g){this.cool=0.25+0.15*g;spawnP(PS,this.x+c*6,this.y+s*6,(R()-0.5)*60,(R()-0.5)*60,0.2);}
       else{const a=(aim!==null?aim:this.a)+(g?(R()-0.5)*0.12*g:0),cc=Math.cos(a),ss=Math.sin(a);
-        projs.push({type:'bullet',owner:this,age:0,str:0,x:this.x+c*6,y:this.y+s*6,vx:this.vx+cc*230,vy:this.vy+ss*230});sfx.shot(this.id,this.x,this.y);}}
-    const edge=special&&!this.prevSpecial;this.prevSpecial=special;this.auxOn=false;
+        projs.push({type:'bullet',owner:this,age:0,str:0,x:this.x+cc*6,y:this.y+ss*6,vx:this.vx+cc*BULLET.sp,vy:this.vy+ss*BULLET.sp});sfx.shot(this.id,this.x,this.y);}}
+    const edge=special&&!this.prevSpecial;this.prevSpecial=special;this.auxOn=false;if(!special)this.holdAux=false;
     /* Varjotanssija: molemmat kääntönäppäimet yhtä aikaa vaihtavat paikkaa varjon kanssa (ohjaava kone tekee sen). */
     const lr=I.left&&I.right;if(wp.id==='shadow'&&lr&&!this.prevLR&&!this.remote)shadowSwap(this);this.prevLR=lr;
     if(crit(this,CR_AUX)){}
@@ -1795,14 +2003,15 @@ class Ship{
       else if(edge&&this.ammo>0){for(const o of ships){if(o===this||!o.alive||o.mode!=='ship'||Math.hypot(o.x-this.x,o.y-this.y)>RC_R)continue;
         this.rcT=o.id;this.rcLife=o.life;o.ctrlBy=this.id;o.dartT=0;msg(`${this.name} ohjaa vastustajan alusta!`,1.6);break;}}}
     else if(wp.cont){if(special&&this.ammo>0){this.ammo=Math.max(0,this.ammo-wp.drain*dt);this.auxOn=true;auxContinuous(this,wp.id,dt,false);}}
-    else if(REMOTE.has(wp.id)&&hasRemote(this,wp.id)){if(edge)detonateRemote(this,wp.id);}
+    /* Erikseen räjäytettävä (palopommi, maamiina): painallus räjäyttää; uusi laukaus vasta, kun nappi on päästetty irti. */
+    else if(REMOTE.has(wp.id)&&hasRemote(this,wp.id)){if(edge){detonateRemote(this,wp.id);this.holdAux=true;}}
     else if(MOTION.has(wp.id)&&(this.remote||this.dartT>0||this.spinT>0)){}
     else if(wp.id==='wayp'){
       /* Lisäase merkitsee reittipisteen; pääase ja lisäase yhtä aikaa laukaisee ohjuksen. Ohjuksen lentäessä ei kumpaakaan. */
       const fe=fire&&!prevFire,inAir=projs.some(p=>p.type==='wmis'&&p.owner===this);
       if(!inAir&&((edge&&fire)||(fe&&special))){if(this.ammo>0){launchWaypoint(this);this.ammo--;sfx.whoom('missile',this.x,this.y);}}
       else if(!inAir&&edge&&this.wps.length<WP_MAX)this.wps.push([Math.round(this.x),Math.round(this.y)]);}
-    else if(special&&this.scool<=0&&this.ammo>0&&fireAux(this,wp)){this.ammo--;this.scool=wp.cd;sfx.whoom(wp.id,this.x,this.y);}}
+    else if(special&&this.scool<=0&&this.ammo>0&&!this.holdAux&&fireAux(this,wp)){this.ammo--;this.scool=wp.cd;sfx.whoom(wp.id,this.x,this.y);}}
   cosmetics(){if(!this.alive)return;
     if(this.mode==='pilot'){if(this.napalm>0&&Math.random()<0.5)spawnP(PE,this.x+(Math.random()-0.5)*4,this.y-1,(Math.random()-0.5)*8,-20,0.15);return;}
     const c=Math.cos(this.a),s=Math.sin(this.a);
@@ -1821,6 +2030,13 @@ class Ship{
       const nx=this.x+this.vx*dt/steps,ny=this.y+this.vy*dt/steps;
       if(!this.hullHit(nx,ny,this.a)){this.x=nx;this.y=ny;continue;}
       const n=contactNormal(nx,ny,this.a)||normalAt(nx,ny),vn=this.vx*n[0]+this.vy*n[1];
+      /* Jää ja lumi: pintaa vastaan oleva nopeus poistuu, ja alus liukuu pinnan suuntaisesti ilman kitkaa. */
+      if(iceNear(nx-n[0]*4,ny-n[1]*4)){
+        if(vn<0){const imp=-vn;this.vx-=vn*n[0];this.vy-=vn*n[1];if(imp>50&&!(this.spinT>0)&&SET.crash>0)this.crash((imp-50)*0.5*SET.crash);}
+        const left=steps-k,sx=this.x+this.vx*dt/steps,sy=this.y+this.vy*dt/steps;
+        if(!this.hullHit(sx,sy,this.a)){this.x=sx;this.y=sy;continue;}
+        const lx=sx+n[0]*0.6,ly=sy+n[1]*0.6;if(!this.hullHit(lx,ly,this.a)){this.x=lx;this.y=ly;continue;}
+        this.x+=n[0]*0.3;this.y+=n[1]*0.3;break;}
       if(vn<0){const imp=-vn,bounce=imp>18?0.3:0;
         this.vx-=(1+bounce)*vn*n[0];this.vy-=(1+bounce)*vn*n[1];
         const tx=-n[1],ty=n[0],vt=this.vx*tx+this.vy*ty;this.vx-=vt*0.1*tx;this.vy-=vt*0.1*ty;
@@ -1852,13 +2068,13 @@ function ramEnemies(a){if(!a.alive||a.mode!=='ship'||!(a.dartT>0||a.spinT>0)||!e
     if(a.spinT>0&&a.spinHitT<=0){a.spinHitT=SPIN_CD;const dd=Math.hypot(e.x-a.x,e.y-a.y)||1;hurtEnemy(e,SPIN_DMG);kickEnemy(e,(e.x-a.x)/dd*160,(e.y-a.y)/dd*160);return;}}}
 function shipsCollide(){ramEnemies(ships[0]);ramEnemies(ships[1]);const a=ships[0],b=ships[1];if(!a.alive||!b.alive)return;
   if(a.mode==='ship')ramHits(a,b);if(b.mode==='ship')ramHits(b,a);if(!a.alive||!b.alive)return;
-  if(a.mode!==b.mode){const sh=a.mode==='ship'?a:b,pl=sh===a?b:a;if(Math.hypot(sh.x-pl.x,sh.y-pl.y)<5)pl.hurt(100,sh);return;}
+  if(a.mode!==b.mode){const sh=a.mode==='ship'?a:b,pl=sh===a?b:a;if(Math.hypot(sh.x-pl.x,sh.y-pl.y)<4)pl.hurt(100,sh);return;}
   if(a.mode==='pilot')return;
   const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=8||d===0)return;
   const nx=dx/d,ny=dy/d,rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
   if(rv<0){const j=-(1.4)*rv/2;kick(a,-nx*j,-ny*j);kick(b,nx*j,ny*j);if(-rv>40){a.hurt((-rv-40)*0.4,b);b.hurt((-rv-40)*0.4,a);}}
   const push=(8-d)/2;a.x-=nx*push;a.y-=ny*push;b.x+=nx*push;b.y+=ny*push;}
-function shipAt(x,y,r,owner,age){for(const s of ships){if(!s.alive)continue;if(s===owner&&age<0.25)continue;const dx=s.x-x,dy=s.y-y,rr=s.mode==='pilot'?Math.min(r,3.5):r;if(dx*dx+dy*dy<rr*rr)return s;}return null;}
+function shipAt(x,y,r,owner,age){for(const s of ships){if(!s.alive)continue;if(s===owner&&age<0.25)continue;const dx=s.x-x,dy=s.y-y,rr=s.mode==='pilot'?Math.min(r,2.5):r-1;if(dx*dx+dy*dy<rr*rr)return s;}return null;}
 
 /* ===== projectiles.js ===== */
 /* Ammukset. Isäntä (ja paikallinen peli) päättää osumat updProjs-funktiossa; liittyjä vain liikuttaa niitä
@@ -1870,8 +2086,11 @@ function shipAt(x,y,r,owner,age){for(const s of ships){if(!s.alive)continue;if(s
 const PULSE_DMG=1,PULSE_CRIT=0.25;
 
 /* Painovoimakerroin ja elinaika ballistisille ammuksille. */
-const BALLISTIC={ebullet:[0.35,1.6],sonic:[1,15],clay:[0.7,8],snow:[0.4,3],plastic:[0.6,10],bullet:[0.35,1.6],pellet:[0.35,0.45],shard:[0.5,0.9],grenade:[0.6,8],mega:[1,12]};
+const BALLISTIC={sonic:[1,15],clay:[0.7,8],snow:[0.4,3],plastic:[0.6,10],bullet:[BULLET.g,BULLET.life],pellet:[0.35,0.45],grenade:[0.6,8],mega:[1,12]};
 const MINE_ARM=1.2;
+const ORBITERS=new Set(['bullet','pellet']);
+/* Jakautuva miina: räjähdys [säde, vahinko, sirpaleet] ja magnetismi (kantama, kiihtyvyys, huippunopeus). */
+const DM_BLAST=[6,40,6],DM_MAG_R=60,DM_MAG_ACC=70,DM_MAG_V=45;
 const MINE_LIFE=150,MISSILE_DROP=0.45,MISSILE_LIFE=30;
 /* Magneettimiina: aktivoituu MM_ARM s:n kuluttua, hakeutuu MM_R:n sisällä olevaan alukseen. Jakautuva miina: elinaika DM_LIFE. */
 const MM_ARM=1,MM_R=65,MM_ACC=170,MM_MAXV=150,DM_LIFE=120;
@@ -1883,21 +2102,21 @@ function impact(p,ship){
   if(t==='pulse'){const st=Math.max(0,1-p.age/PULSE_LIFE);
     if(ship){ship.hurt(PULSE_DMG*st,p.owner);if(ship.mode==='ship'&&R()<PULSE_CRIT*st)addCrit(ship);for(let k=0;k<4;k++)spawnP(PS,p.x,p.y,(R()-0.5)*80,(R()-0.5)*80,0.15+R()*0.2);}
     else spawnP(PS,p.x,p.y,(R()-0.5)*30,(R()-0.5)*30,0.12);}
-  else if(t==='bullet'||t==='pellet'||t==='shard'||t==='ebullet'){
-    if(ship){ship.hurt(t==='pellet'?6:7,p.owner);for(let k=0;k<4;k++)spawnP(PS,p.x,p.y,(R()-0.5)*90,(R()-0.5)*90,0.2+R()*0.3);}
+  else if(t==='bullet'||t==='pellet'){
+    if(ship){ship.hurt(t==='pellet'?6:BULLET.dmg,p.owner);for(let k=0;k<4;k++)spawnP(PS,p.x,p.y,(R()-0.5)*90,(R()-0.5)*90,0.2+R()*0.3);}
     else explode(p.x,p.y,1.6,0,p.owner,true);}
-  else if(t==='grenade'){explode(p.x,p.y,9,45,p.owner);spawnShards(p.x,p.y,6,p.owner,120,200);}
-  else if(t==='mega'){if(ship)ship.hurt(999,p.owner);explode(p.x,p.y,30,110,p.owner);spawnShards(p.x,p.y,30,p.owner,140,280);}
+  else if(t==='grenade'){explode(p.x,p.y,9,45,p.owner);spawnShards(p.x,p.y,4,p.owner);}
+  else if(t==='mega'){if(ship)ship.hurt(999,p.owner);explode(p.x,p.y,30,110,p.owner);spawnShards(p.x,p.y,12,p.owner);}
   else if(t==='missile')explode(p.x,p.y,8,55,p.owner);
-  else if(t==='wmis'){explode(p.x,p.y,12,80,p.owner);spawnShards(p.x,p.y,8,p.owner,130,230);}
+  else if(t==='wmis'){explode(p.x,p.y,12,80,p.owner);spawnShards(p.x,p.y,5,p.owner);}
   else if(t==='fireb')fireBlast(p);
   else if(t==='plastic'){if(ship)ship.hurt(5,p.owner);else plasticBlob(p.x,p.y,p.vx,p.vy);}
   else if(t==='sonic')sonicBlast(p.x,p.y,p.owner);
   else if(t==='clay'){if(ship)ship.hurt(3,p.owner);clayMound(p.x,p.y);}
-  else if(t==='snow'){if(ship){if(ship.mode==='ship'){ship.frozen=FROZEN_MAX;}else ship.hurt(4,p.owner);}freezeArea(p.x,p.y);}
+  else if(t==='snow'){if(ship){if(ship.mode==='ship'){ship.frozen=FROZEN_MAX;ship.frozenAge=0;}else{ship.inv=0;ship.hurt(999,p.owner);}}freezeArea(p.x,p.y);}
 }
 /* Jakautuva miina räjähtää sirpaleiksi (häirittynä). */
-function popDmine(p){explode(p.x,p.y,4,25,p.owner);spawnShards(p.x,p.y,5,p.owner,150,230);}
+function popDmine(p){explode(p.x,p.y,DM_BLAST[0],DM_BLAST[1],p.owner);spawnShards(p.x,p.y,DM_BLAST[2],p.owner);}
 /* Lähin elossa oleva vihollisalus (ohjus seuraa vain aluksia). */
 function nearestEnemy(p){let best=null,bd=1e9;
   for(const s of ships){if(!s.alive||s===p.owner||s.mode!=='ship')continue;const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<bd){bd=d;best=s;}}
@@ -1916,15 +2135,22 @@ function steerMissile(p,dt){
 
 /* Reittipisteohjus: kääntyy kohti seuraavaa pistettä ja kiihdyttää; pisteiden jälkeen suoraan. */
 function steerWaypoint(p,dt){
+  /* Pudotus: ensin vain painovoima; sitten suoraan kohti ensimmäistä pistettä hitaasta vauhdista. */
+  if(p.age<WMIS_DROP){p.vy+=G*dt;return;}
   if(p.wp.length){const [tx,ty]=p.wp[0];if(Math.hypot(tx-p.x,ty-p.y)<8)p.wp.shift();}
-  let ang=Math.atan2(p.vy,p.vx);
-  if(p.wp.length){const [tx,ty]=p.wp[0];let da=Math.atan2(ty-p.y,tx-p.x)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));ang+=Math.max(-5*dt,Math.min(5*dt,da));}
-  const sp=Math.min(WMIS_SP,Math.hypot(p.vx,p.vy)+300*dt);p.vx=Math.cos(ang)*sp;p.vy=Math.sin(ang)*sp;
+  let ang=Math.atan2(p.vy,p.vx),sp0=Math.hypot(p.vx,p.vy);
+  if(!p.aimed){p.aimed=1;sp0=40;if(p.wp.length){const [tx,ty]=p.wp[0];ang=Math.atan2(ty-p.y,tx-p.x);}else ang=Math.atan2(p.hy,p.hx);}
+  /* Hitaana kääntyy jyrkemmin, joten reittiä seurataan ilman leveitä kaaria. */
+  const rate=5+9*Math.max(0,1-sp0/WMIS_SP);
+  if(p.wp.length){const [tx,ty]=p.wp[0];let da=Math.atan2(ty-p.y,tx-p.x)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));ang+=Math.max(-rate*dt,Math.min(rate*dt,da));}
+  const sp=Math.min(WMIS_SP,sp0+300*dt);p.vx=Math.cos(ang)*sp;p.vy=Math.sin(ang)*sp;
   if(R()<0.5)spawnP(PE,p.x-Math.cos(ang)*3,p.y-Math.sin(ang)*3,-Math.cos(ang)*40,-Math.sin(ang)*40,0.12);}
 function updProjs(dt){
   const dms=[];for(const p of projs)if(p.type==='dmine')dms.push(p);let nDm=dms.length;
   for(let k=projs.length-1;k>=0;k--){const p=projs[k];p.age+=dt;let dead=false;const t=p.type;
-    if(t==='gmine'){if(p.age>=GM_LIFE)dead=true;}
+    if(t==='gmine'){if(p.age>=GM_LIFE)dead=true;
+      else if(p.vx||p.vy){const dr=Math.pow(0.01,dt);p.vx*=dr;p.vy*=dr;const nx=p.x+p.vx*dt,ny=p.y+p.vy*dt;
+        if(cellSolid(nx,ny)||Math.hypot(p.vx,p.vy)<3){p.vx=0;p.vy=0;}else{p.x=nx;p.y=ny;}}}
     else if(t==='lmine'){}
     else if(t==='worm'){if(p.age>=WORM_LIFE)dead=true;}
     else if(t==='shadow'){
@@ -1939,7 +2165,7 @@ function updProjs(dt){
       if(p.age>WRAITH_LIFE||p.x<1||p.y<1||p.x>=W-1||p.y>=H-1)dead=true;}
     else if(t==='mmine'){
       if(p.age>=MINE_LIFE)dead=true;
-      else{const wet=inWater(p.x,p.y),dr=Math.pow(0.15,dt);p.vx*=dr;p.vy*=dr;
+      else{const wet=inWater(p.x,p.y),dr=Math.pow(0.15,dt);p.vx*=dr;p.vy*=dr;if(attractors.length){attract(p.x,p.y,false,null);p.vx+=AX*dt;p.vy+=AY*dt;}
         if(p.age>=MM_ARM&&!wet){let best=null,bd=MM_R;for(const s of ships){if(!s.alive)continue;const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<bd){bd=d;best=s;}}
           {const h=nearestHwing(p.x,p.y,bd);if(h){best=h;bd=Math.hypot(h.x-p.x,h.y-p.y);}}
           if(best){if(bd<9){explode(p.x,p.y,10,60,p.owner);dead=true;}
@@ -1952,6 +2178,10 @@ function updProjs(dt){
       else{let hit=!!nearestHwing(p.x,p.y,7);for(const s of ships)if(s.alive&&Math.hypot(s.x-p.x,s.y-p.y)<6){hit=true;break;}
         if(hit){popDmine(p);dead=true;}
         else{p.vx+=(R()-0.5)*60*dt;p.vy+=(R()-0.5)*60*dt;const dr=Math.pow(0.4,dt);p.vx*=dr;p.vy*=dr;
+          /* Heikko magnetismi: hakeutuu hitaasti ohi kulkevaan alukseen (pudottaja turvassa hetken). */
+          {let best=null,bd=DM_MAG_R;for(const s of ships){if(!s.alive||s.mode!=='ship'||(s===p.owner&&p.age<2))continue;const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<bd){bd=d;best=s;}}
+            const h=nearestHwing(p.x,p.y,bd);if(h){best=h;bd=Math.hypot(h.x-p.x,h.y-p.y);}
+            if(best){p.vx+=(best.x-p.x)/bd*DM_MAG_ACC*dt;p.vy+=(best.y-p.y)/bd*DM_MAG_ACC*dt;const v=Math.hypot(p.vx,p.vy);if(v>DM_MAG_V){p.vx*=DM_MAG_V/v;p.vy*=DM_MAG_V/v;}}}if(attractors.length){attract(p.x,p.y,false,null);p.vx+=AX*dt;p.vy+=AY*dt;}
           const nx=p.x+p.vx*dt,ny=p.y+p.vy*dt;if(cellSolid(nx,ny)){p.vx*=-0.5;p.vy*=-0.5;}else{p.x=nx;p.y=ny;}
           p.div-=dt;if(p.div<=0){p.div=DM_DIV*(0.8+R()*0.4);
             if(nDm<DM_CAP){const a=R()*6.283,cx=p.x+Math.cos(a)*4,cy=p.y+Math.sin(a)*4;
@@ -1968,19 +2198,23 @@ function updProjs(dt){
       if(wm)steerWaypoint(p,dt);
       else if(ms&&p.age>MISSILE_DROP)steerMissile(p,dt);
       else if(!fb&&!pu)p.vy+=G*(ms?1:BALLISTIC[t][0])*dt;
-      if(!fb&&!pu&&!wm&&attractors.length){attract(p.x,p.y,false,null);p.vx+=AX*dt;p.vy+=AY*dt;}
+      /* Gravitaatiomiinat ja -tykki vetävät kaikkia ammuksia (myös palopommia, pulsseja ja ohjuksia). Luodit, haulit ja
+         sirpaleet jäävät kiertämään lähdettä (elinaika ei kulu kentässä, enintään ORBIT_MAX s). */
+      if(attractors.length){
+        if(ORBITERS.has(t)){if(orbit(p,dt,PROJ_PULL)){p.orb=(p.orb||0)+dt;if(p.orb<ORBIT_MAX)p.age-=dt;}}
+        else{attract(p.x,p.y,false,null);p.vx+=AX*dt*PROJ_PULL;p.vy+=AY*dt*PROJ_PULL;}}
       const n=Math.max(1,Math.ceil(Math.max(Math.abs(p.vx),Math.abs(p.vy))*dt));
       for(let s=0;s<n&&!dead;s++){p.x+=p.vx*dt/n;p.y+=p.vy*dt/n;
         if(p.x<1||p.y<1||p.x>=W-1||p.y>=H-1){dead=true;break;}
         if(fb&&inWater(p.x,p.y)){dead=true;for(let j=0;j<5;j++)spawnP(PST,p.x,p.y,(R()-0.5)*14,-14,1.2);break;}
         if(t==='snow'&&inWater(p.x,p.y)){impact(p,null);dead=true;break;}
         /* Luodit ja sirpaleet häiritsevät jakautuvia miinoja. */
-        if(dms.length&&(t==='bullet'||t==='pellet'||t==='shard')){let d=null;for(const m of dms)if(!m.pop&&Math.abs(m.x-p.x)<2.5&&Math.abs(m.y-p.y)<2.5){d=m;break;}
+        if(dms.length&&(t==='bullet'||t==='pellet')){let d=null;for(const m of dms)if(!m.pop&&Math.abs(m.x-p.x)<2.5&&Math.abs(m.y-p.y)<2.5){d=m;break;}
           if(d){d.pop=true;dead=true;break;}}
         /* Ohjus ja reittipisteohjus eivät osu ampujaansa (pudotettu ohjus jäisi muuten nopean aluksen alle). */
-        const hs=shipAt(p.x,p.y,t==='bullet'||t==='pellet'||t==='shard'?5:6,p.owner,ms||wm?0:p.age);
+        const hs=shipAt(p.x,p.y,t==='bullet'||t==='pellet'?5:6,p.owner,ms||wm?0:p.age);
         /* Tykkitornit ja H-wingit (vihollisten omat ammukset eivät osu niihin). */
-        if(!hs&&!p.en&&enemies.length){const e=enemyAt(p.x,p.y,1);if(e){const dmg=t==='bullet'||t==='shard'?7:t==='pellet'?6:t==='pulse'?2:0;if(dmg)hurtEnemy(e,dmg);if(t==='snow')freezeEnemy(e);impact(p,null);dead=true;break;}}
+        if(!hs&&!p.en&&enemies.length){const e=enemyAt(p.x,p.y,1);if(e){const dmg=t==='bullet'?BULLET.dmg:t==='pellet'?6:t==='pulse'?2:0;if(dmg)hurtEnemy(e,dmg);if(t==='snow')freezeEnemy(e);impact(p,null);dead=true;break;}}
         if(hs||cellSolid(p.x,p.y)){impact(p,hs);dead=true;}}
       if(!dead){
         if(pu){if(p.age>PULSE_LIFE)dead=true;}
@@ -1997,7 +2231,8 @@ function guestProjs(dt){
     if(t==='mmine'||t==='dmine'||t==='wraith'||t==='shadow'||t==='wmis'){p.x+=p.vx*dt;p.y+=p.vy*dt;continue;}
     if(t==='grav'){p.x+=p.vx*dt;p.y+=p.vy*dt;suck(p,40,0.2);continue;}
     const straight=t==='fireb'||t==='pulse'||(t==='missile'&&p.age>MISSILE_DROP);
-    if(!straight){p.vy+=G*(t==='missile'?1:BALLISTIC[t][0])*dt;if(attractors.length){attract(p.x,p.y,false,null);p.vx+=AX*dt;p.vy+=AY*dt;}}
+    if(!straight)p.vy+=G*(t==='missile'?1:BALLISTIC[t][0])*dt;
+    if(attractors.length){attract(p.x,p.y,false,null);p.vx+=AX*dt*PROJ_PULL;p.vy+=AY*dt*PROJ_PULL;}
     else if(t==='missile'&&R()<0.5)spawnP(PSM,p.x,p.y,(R()-0.5)*6,-4,0.8+R()*0.8);
     p.x+=p.vx*dt;p.y+=p.vy*dt;if(cellSolid(p.x,p.y))dead=true;
     if(dead){projs[k]=projs[projs.length-1];projs.pop();}}
@@ -2038,7 +2273,7 @@ function navBand(k){const bh=Math.ceil(NH/NSL)*NB,y0=k*bh,y1=Math.min(H,y0+bh);i
   nDist.set(D.subarray((y0-ys)*W,(y1-ys)*W),y0*W);
   for(let by=y0/NB;by<Math.ceil(y1/NB);by++)for(let bx=0;bx<NW;bx++){let best=-1,bi=0,wet=0;
     for(let y=by*NB;y<Math.min(H,by*NB+NB);y++)for(let x=bx*NB;x<Math.min(W,bx*NB+NB);x++){const i=y*W+x;if(nDist[i]>best){best=nDist[i];bi=i;}if(grid[i]===WATER)wet=1;}
-    const b=by*NW+bx;nWet[b]=wet;nPt[b]=bi;nPass[b]=best>=24?2:best>=12?1:0;}}
+    const b=by*NW+bx;nWet[b]=wet;nPt[b]=bi;nPass[b]=best>=24?2:best>=10?1:0;}}
 function buildNav(){navAlloc();for(let k=0;k<NSL;k++)navBand(k);navSlice=-1;navAge=0;}
 /* Kerran askeleessa: koko kartta heti, jos sitä ei ole tai kentän koko muuttui; muuten kaista kerrallaan 1,5 s:n välein. */
 function navStep(dt){if(!nDist||NW!==Math.ceil(W/NB)||NH!==Math.ceil(H/NB)||navAge>=99){buildNav();return;}
@@ -2078,23 +2313,30 @@ function findPath(sx,sy,tx,ty){const s=nodeNear(sx,sy),t=nodeNear(tx,ty);if(s<0|
   const out=[];for(let i=t;i>=0;i=aCame[i]){const c=nPt[i];out.push([c%W+0.5,((c/W)|0)+0.5]);}out.reverse();return out;}
 
 /* ---------- tila ja vaikeustaso ---------- */
-/* noise: tähtäysvirhe (rad), react: viive ennen ampumista, vmax: matkanopeus, tol: ampumiskynnyksen kerroin, burst: tauot sarjoissa. */
-const LEVELS=[null,{noise:0.13,react:0.8,vmax:115,tol:1.7,burst:0.5},{noise:0.05,react:0.4,vmax:145,tol:1.1,burst:0.8},{noise:0.018,react:0.15,vmax:175,tol:0.8,burst:1}];
+/* noise: tähtäysvirhe (rad), react: viive ennen ampumista, vmax: matkanopeus, tol: ampumiskynnyksen kerroin, burst: tauot sarjoissa,
+   dodge: ammusten väistö, strafe: sivuttaisliike taistelussa (solua/s), repo: osuus ajasta, jonka botti käyttää siirtymiseen ampumisen välissä. */
+const LEVELS=[null,{noise:0.13,react:0.8,vmax:115,tol:1.7,burst:0.5,dodge:0.25,strafe:0,repo:0},{noise:0.05,react:0.4,vmax:145,tol:1.1,burst:0.8,dodge:0.7,strafe:55,repo:0.3},{noise:0.018,react:0.15,vmax:175,tol:0.8,burst:1,dodge:1,strafe:80,repo:0.4}];
 /* Aseet, joita botti osaa käyttää; valitsee näistä satunnaisesti. */
-const BOT_WEAPONS=['grenade','missile','mega','shotgun','target','fireb','zapper','wraith','mine','dmine','mmine','gmine','disrupt','dart','plastic','clay','snow','droid','water','laser','napalm','nullify','spin','burner'];
+const BOT_WEAPONS=['grenade','missile','mega','shotgun','target','fireb','zapper','wraith','mine','dmine','mmine','gmine','disrupt','dart','plastic','clay','snow','droid','water','laser','napalm','nullify','spin','burner',
+  'wayp','sonic','lmine','grav','agshield','worm','ghost','remote','shadow'];
 function botPickWeapon(){const ok=WEAPONS.map((w,i)=>BOT_WEAPONS.includes(w.id)?i:-1).filter(i=>i>=0);return ok[(Math.random()*ok.length)|0];}
 
 let B=null;const BS=[null,null];
 function resetBot(){for(const k of [0,1])BS[k]=newBotState();B=BS[1];navAge=99;}
 function newBotState(){return {path:null,pi:0,pathT:0,goal:null,mode:'hunt',pad:null,padT:0,acc:0,seeT:0,noise:0,noiseT:0,lastX:0,lastY:0,stuckT:0,escape:0,escA:0,
-  prio:0,burstT:0,spec:false,pilotX:0,pilotT:0,digT:0,life:-1};}
+  prio:0,burstT:0,ropeLen:1e9,ropeT:0,lostT:99,rcT:0,swapT:0,strafeT:0,strafeD:1,cyc:0,spec:false,pilotX:0,pilotT:0,digT:0,life:-1};}
 function botState(id){return BS[id===undefined?1:id];}
 
 const bWrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const botNoIn=()=>({thrust:false,left:false,right:false,fire:false,special:false,down:false,eject:false});
 
-function botTurn(s,I,want,dt){const da=bWrap(want-s.a),st=SET.turn*dt*0.6;if(da>st)I.right=true;else if(da<-st)I.left=true;return Math.abs(da);}
-function thrustPow(s){return s.fuel>0?SET.thrust:SET.thrust*LIMP/THRUST;}
+/* Kääntö kohti kulmaa. Rikkinäinen kääntösuutin: käännytään toista kautta (pitkä kierto), pienet erot hyväksytään. */
+function botTurn(s,I,want,dt){const da=bWrap(want-s.a),st=SET.turn*dt*0.6;
+  if(da>st){if(crit(s,CR_TR)){if(!crit(s,CR_TL)&&da>0.12)I.left=true;}else I.right=true;}
+  else if(da<-st){if(crit(s,CR_TL)){if(!crit(s,CR_TR)&&da<-0.12)I.right=true;}else I.left=true;}
+  return Math.abs(da);}
+function engineK(s){return Math.max(0.35,1-0.22*crit(s,CR_ENG));}
+function thrustPow(s){return (s.fuel>0?SET.thrust:SET.thrust*LIMP/THRUST)*engineK(s);}
 /* Kiihtyvyystoive (ax, ay, ilman painovoimaa) → käännös ja työntö. Työntöä ei suunnata alas, ellei ole kiire (urgent). */
 function steer(s,I,ax,ay,dt,urgent){let tx=ax,ty=ay-SET.g;if(!urgent&&ty>-SET.g*0.15)ty=-SET.g*0.15;
   const want=Math.atan2(ty,tx),mag=Math.hypot(tx,ty),err=botTurn(s,I,want,dt);
@@ -2119,6 +2361,22 @@ function freeDist(s){const v=Math.hypot(s.vx,s.vy);if(v<1)return 999;const ux=s.
 /* Jarrutus, jos vauhti on liian kova edessä olevaan seinään nähden. */
 function brakeAcc(s){const v=Math.hypot(s.vx,s.vy);if(v<30)return [0,0];const lim=vAllowed(freeDist(s)-6);if(v<=lim)return [0,0];
   const k=Math.min(4,(v-lim)/v*6);return [-s.vx*k,-s.vy*k];}
+/* Ammusten väistö: jokaiselle lähestyvälle vieraalle ammukselle lähin ohitusetäisyys seuraavan 0,7 s aikana; jos se on
+   alle osumasäteen, kiihdytetään poispäin ohituskohdasta. Miinat ja vetävät miinat: työntö poispäin. Botti ei näe
+   tavallista miinaa kauempaa kuin vastustajakaan (40 solua) eikä maamiinaa lainkaan. */
+const BLAST=new Set(['grenade','missile','wmis','mega','fireb','plastic','clay','sonic']);
+const DODGE_T=new Set(['bullet','pellet','pulse','wraith','snow',...BLAST]);
+function threatAcc(s,k){let ax=0,ay=0;if(k<=0)return [0,0,0];
+  for(const p of projs){if(p.owner===s)continue;const rx=p.x-s.x,ry=p.y-s.y,d2=rx*rx+ry*ry;if(d2>200*200)continue;
+    const t=p.type;
+    if(DODGE_T.has(t)){const vx=(p.vx||0)-s.vx,vy=(p.vy||0)-s.vy,v2=vx*vx+vy*vy;if(v2<1)continue;
+      const tc=-(rx*vx+ry*vy)/v2;if(tc<=0||tc>0.7)continue;
+      const mx=rx+vx*tc,my=ry+vy*tc,miss=Math.hypot(mx,my),R=BLAST.has(t)?16:8;if(miss>=R)continue;
+      let ux=-mx,uy=-my,l=Math.hypot(ux,uy);if(l<0.5){ux=-vy;uy=vx;l=Math.hypot(ux,uy);}
+      const w=260*(1-miss/R)*(1-tc/0.7)*k;ax+=ux/l*w;ay+=uy/l*w;continue;}
+    const R=t==='mine'?(d2<40*40?30:0):t==='mmine'?55:t==='dmine'?28:t==='gmine'?75:t==='grav'?60:0;
+    if(R&&d2<R*R){const d=Math.sqrt(d2)||1,w=160*(1-d/R)*Math.max(0.4,k);ax-=rx/d*w;ay-=ry/d*w;}}
+  return [ax,ay,Math.hypot(ax,ay)];}
 /* Törmääkö nykyisellä vauhdilla pian? */
 function danger(s){if(Math.hypot(s.vx,s.vy)<35)return false;for(const t of [0.12,0.25,0.4]){const x=s.x+s.vx*t,y=s.y+s.vy*t+0.5*SET.g*t*t;if(solidAtB(x,y)||solidAtB(x+3,y)||solidAtB(x-3,y)||solidAtB(x,y+3)||solidAtB(x,y-3))return true;}return false;}
 
@@ -2144,6 +2402,11 @@ function pickTarget(s){const o=ships[1-s.id];let best=null,bd=1e9;
   for(const e of enemies){if(e.dead)continue;const d=Math.hypot(e.x-s.x,e.y-s.y);if(d<160&&d*1.3<bd&&sightLine(s.x,s.y,e.x,e.y)){best=e;bd=d*1.3;}}
   return best;}
 
+/* Lähin vesi (märkä ruutu, johon mahtuu) enintään r:n päässä: [x, y] tai null. */
+function nearestWater(s,r){const bx=Math.floor(s.x/NB),by=Math.floor(s.y/NB),R=Math.ceil(r/NB);let best=null,bd=1e9;
+  for(let y=Math.max(0,by-R);y<=Math.min(NH-1,by+R);y++)for(let x=Math.max(0,bx-R);x<=Math.min(NW-1,bx+R);x++){const i=y*NW+x;if(!nWet[i]||!nPass[i])continue;
+    const c=nPt[i],px=c%W,py=(c/W)|0;if(grid[c]!==WATER)continue;const d=(px-s.x)**2+(py-s.y)**2;if(d<bd){bd=d;best=[px+0.5,py+0.5];}}
+  return best;}
 /* Lähin ehjä alusta (kotialusta kelpaa aina). */
 function padIntact(p){for(let dy=-2;dy<=6;dy++)for(let dx=-6;dx<=6;dx+=3){const x=Math.floor(p.x+dx),y=Math.floor(p.y+dy);if(x>=0&&y>=0&&x<W&&y<H&&grid[y*W+x]===BASE)return true;}return false;}
 function nearestPad(s){let best=null,bd=1e9;for(const p of pads){if(!padIntact(p))continue;const d=Math.hypot(p.x-s.x,p.y-s.y);if(d<bd){bd=d;best=p;}}return best;}
@@ -2152,15 +2415,27 @@ function nearestPad(s){let best=null,bd=1e9;for(const p of pads){if(!padIntact(p
 function botInput(s,dt){if(!BS[s.id])resetBot();B=BS[s.id];const I=botNoIn();
   if(s.id===1||game.bot!==2)navStep(dt);
   if(!s.alive)return I;
-  if(B.life!==s.life){B.life=s.life;B.path=null;B.mode='hunt';B.pad=null;B.escape=0;B.stuckT=0;}
+  if(B.life!==s.life){B.life=s.life;B.dig=null;B.path=null;B.mode='hunt';B.pad=null;B.escape=0;B.stuckT=0;}
   if(s.mode==='wreck'){B.spec=!B.spec;I.special=B.spec;return I;}
   if(s.mode==='pilot')return pilotBot(s,I,dt);
   return shipBot(s,I,dt);}
 
+/* Alus: ydinkäyttäytyminen (shipCore) ja sen päälle erikoisaseiden käyttö (extraWeapons). Kauko-ohjauksessa botin
+   näppäimet ohjaavat vastustajan alusta (applyRemoteControl), joten silloin ajetaan remoteDrive. */
 function shipBot(s,I,dt){const L=LEVELS[Math.max(1,Math.min(3,SET.bot|0))],wp=WEAPONS[s.weapon];
+  if(s.rcT>=0&&wp.id==='remote')return remoteDrive(s,I,dt);
+  shipCore(s,I,dt);
+  if(s.ammo>0&&!crit(s,CR_AUX)&&!(s.frozen>0))extraWeapons(s,I,dt,L,wp);
+  return I;}
+function shipCore(s,I,dt){const L=LEVELS[Math.max(1,Math.min(3,SET.bot|0))],wp=WEAPONS[s.weapon];
   if(s.frozen>0)return I;
   /* Huollon tarve. */
-  const low=s.hp<45||s.fuel<20||(!wp.cont&&s.ammo<=0);
+  /* Vakavat vauriot (kääntö, ydin, moottori 2+, yhteensä 3+) vievät korjaukseen kuten vähäinen kunto. */
+  const cs=s.crit?s.crit.reduce((a,b)=>a+b,0):0;
+  const low=s.hp<45||s.fuel<20||(!wp.cont&&s.ammo<=0)||crit(s,CR_TL)||crit(s,CR_TR)||crit(s,CR_CORE)||crit(s,CR_ENG)>=2||cs>=3;
+  /* Napalm: lähin vesi sammuttaa (jos sellainen on lähellä). */
+  if(s.napalm>0){const w=nearestWater(s,260);if(w){plan(s,w[0],w[1],dt,false);let A=followPath(s,L.vmax*engineK(s),false)||seekAcc(s,w[0],w[1],L.vmax,false);
+      const [rx,ry]=repel(s),[bx,by]=brakeAcc(s);steer(s,I,A[0]+rx+bx,A[1]+ry+by,dt,false);B.mode='hunt';return I;}}
   if(B.mode==='hunt'&&low){B.mode='service';B.pad=nearestPad(s);B.padT=0;B.path=null;}
   if(B.mode==='service'&&(!B.pad||!padIntact(B.pad))){B.pad=nearestPad(s);if(!B.pad)B.mode='hunt';}
   const t=pickTarget(s),td=t?Math.hypot(t.x-s.x,t.y-s.y):1e9,see=t&&td<280&&sightLine(s.x,s.y-1,t.x,t.y);
@@ -2172,15 +2447,18 @@ function shipBot(s,I,dt){const L=LEVELS[Math.max(1,Math.min(3,SET.bot|0))],wp=WE
   if(B.mode==='service')return serviceBot(s,I,dt,L,t,see,td);
   /* Taistelu näköyhteydellä. */
   if(t&&see)return fight(s,I,dt,L,t,td,wp);
+  /* Aavealus: kiertoreitti paljon suoraa matkaa pidempi → suoraan kallion läpi (myös maan sisällä jatketaan). */
+  if(wp.id==='ghost'&&t&&s.ammo>25&&!crit(s,CR_AUX)){const inRock=solidAtB(s.x,s.y);
+    if(inRock||(td<260&&(!B.path||B.path.length*NB>td*2.2))){I.special=true;const A=seekAcc(s,t.x,t.y,110,false);steer(s,I,A[0],A[1],dt,false);return I;}}
   /* Hyökkäys: reitti kohteen luo. */
   B.prio=0;
   if(t){plan(s,t.x,t.y-(t.mode==='pilot'?8:0),dt,false);}
   else{const p=nearestPad(s);if(p)plan(s,p.x,p.y-20,dt,false);}
-  let A=followPath(s,L.vmax,false);
+  let A=followPath(s,L.vmax*engineK(s),false);
   if(!A){/* Ei reittiä: suoraan kohti ja ammutaan tietä auki. */
     if(t){const a=Math.atan2(t.y-s.y,t.x-s.x),err=botTurn(s,I,a,dt);I.fire=err<0.2;const [rx,ry]=repel(s);if(err<0.3)pulse(s,I,SET.g*1.2+Math.max(0,ry));}
     return I;}
-  const [rx,ry]=repel(s),[bx,by]=brakeAcc(s);A[0]+=rx+bx;A[1]+=ry+by;
+  const [rx,ry]=repel(s),[bx,by]=brakeAcc(s),[tx,ty]=threatAcc(s,L.dodge);A[0]+=rx+bx+tx;A[1]+=ry+by+ty;
   if(danger(s)){A[0]-=s.vx*1.5;A[1]-=s.vy*1.5;}
   steer(s,I,A[0],A[1],dt,false);
   useBurner(s,I,wp);
@@ -2189,18 +2467,27 @@ function shipBot(s,I,dt){const L=LEVELS[Math.max(1,Math.min(3,SET.bot|0))],wp=WE
 /* Taistelu: tähtää ennakoiden ja ampuu; lentää pitääkseen etäisyyden. Jos putoaminen tai seinä uhkaa, lento menee edelle. */
 function fight(s,I,dt,L,t,td,wp){const pil=t.mode==='pilot',isShip=t.mode==='ship';
   const spin=s.spinT>0,ram=spin||wp.id==='zapper'||wp.id==='napalm';
-  const D0=ram?(spin?0:30):pil?55:t.k===0?120:105;
+  const close=wp.id==='remote'||wp.id==='sonic'||wp.id==='agshield';
+  const D0=ram?(spin?0:30):pil?55:close?55:t.k===0?120:105;
   const ux=(t.x-s.x)/(td||1),uy=(t.y-s.y)/(td||1);
   /* Haluttu nopeus: etäisyyden säätö kohteen suuntaan, lentäjää kohti mieluummin yläpuolelta. */
   let vr=Math.max(-90,Math.min(spin?220:90,(td-D0)*1.3));
+  if(pil)return crushPilot(s,I,dt,L,t,td);
   /* Perääntyminen vain, jos takana on tilaa. */
   if(vr<0&&passAt(s.x-ux*20,s.y-uy*20)<2)vr=0;let vdx=ux*vr,vdy=uy*vr;if(pil){vdy-=Math.max(0,s.y-(t.y-35))*1.0;}
-  const [rx,ry]=repel(s),[bx,by]=brakeAcc(s);let ax=(vdx-s.vx)*2+rx+bx,ay=(vdy-s.vy)*2+ry+by;
-  const dang=danger(s);
+  /* Sivuttaisliike kohteeseen nähden (vaikeampi osua); suunta vaihtuu satunnaisesti tai seinän edessä. */
+  B.strafeT-=dt;if(B.strafeT<=0){B.strafeT=1.2+Math.random()*1.6;B.strafeD=Math.random()<0.5?-1:1;}
+  /* Uhattuna: kohde osoittaa bottiin päin tai bottiin on osunut äskettäin. */
+  const threat=(t.a!==undefined&&t.mode!=='pilot'&&Math.abs(bWrap(t.a-Math.atan2(s.y-t.y,s.x-t.x)))<0.6)||(s.dmgT||9)<2;
+  if(L.strafe&&!pil&&!ram&&threat){if(passAt(s.x-uy*B.strafeD*28,s.y+ux*B.strafeD*28)<2)B.strafeD=-B.strafeD;vdx-=uy*L.strafe*B.strafeD;vdy+=ux*L.strafe*B.strafeD;}
+  const [rx,ry]=repel(s),[bx,by]=brakeAcc(s),[tx,ty,tm]=threatAcc(s,L.dodge);let ax=(vdx-s.vx)*2+rx+bx+tx,ay=(vdy-s.vy)*2+ry+by+ty;
+  const dang=danger(s);if(tm>60)B.prio=Math.max(B.prio,0.2);
   B.noiseT-=dt;if(B.noiseT<=0){B.noiseT=0.3+Math.random()*0.5;B.noise=(Math.random()-0.5)*2*L.noise;}
-  const bsp=230,aim=leadAim(s,t,bsp,0.35)+B.noise;
+  const bsp=BULLET.sp,aim=leadAim(s,t,bsp,0.35)+B.noise;
   const T=[ax,ay-SET.g],Tm=Math.hypot(T[0],T[1]),pw=thrustPow(s);
   if(dang||Tm>pw*0.95||s.vy>70)B.prio=0.25;
+  /* Jaksottainen siirtyminen: osa ajasta lennetään (sivuttaisliike syntyy), loput tähdätään. */
+  B.cyc=(B.cyc||0)+dt;if(L.repo&&threat&&(B.cyc%1.6)<1.6*L.repo&&!spin)B.prio=Math.max(B.prio,dt*1.5);
   if(B.prio>0||spin){B.prio-=dt;if(spin){const a=Math.atan2(t.y-s.y,t.x-s.x);botTurn(s,I,a,dt);pulse(s,I,pw);}else steer(s,I,ax,ay,dt,dang);
     if(Math.abs(bWrap(aim-s.a))<0.06*L.tol&&B.seeT>L.react&&td<240)I.fire=true;}
   else{const err=botTurn(s,I,aim,dt),h=[Math.cos(s.a),Math.sin(s.a)],proj=(h[0]*T[0]+h[1]*T[1]);
@@ -2213,6 +2500,14 @@ function fight(s,I,dt,L,t,td,wp){const pil=t.mode==='pilot',isShip=t.mode==='shi
   if(wp.id==='droid'&&s.hp<60&&s.ammo>10)I.special=true;
   return I;}
 
+/* Lentäjä: lennetään sen päälle (alus jyrää lentäjän) ensin yläpuolelle, sitten alas; samalla ammutaan, jos tähtäys osuu.
+   Työntöä ei suunnata alas, joten lennetään lentotilassa koko ajan. */
+function crushPilot(s,I,dt,L,t,td){const dx=t.x-s.x,px=t.x,py=Math.abs(dx)>7?t.y-16:t.y;
+  const ex=px-s.x,ey=py-s.y,d=Math.hypot(ex,ey)||1,sp=Math.min(75,d*1.6);
+  const [rx,ry]=repel(s),[bx,by]=brakeAcc(s),near=Math.abs(dx)<7;
+  steer(s,I,(ex/d*sp-s.vx)*2.2+(near?0:rx)+bx,(ey/d*sp-s.vy)*2.2+(near?0:ry)+by,dt,false);
+  const aim=leadAim(s,t,BULLET.sp,0.35)+B.noise;if(Math.abs(bWrap(aim-s.a))<0.08*L.tol&&B.seeT>L.react)I.fire=true;
+  return I;}
 /* Lisäaseiden käyttö: kertalaukaisuaseet painalluksina (reunalla), jatkuvat pohjassa. */
 function press(I){B.spec=!B.spec;if(B.spec)I.special=true;}
 function special(s,I,dt,wp,t,td,err,aim,L){if(s.ammo<=0||B.seeT<L.react)return;const id=wp.id,isShip=t.mode==='ship'||t.k===1,dx=t.x-s.x,dy=t.y-s.y;
@@ -2233,17 +2528,57 @@ function special(s,I,dt,wp,t,td,err,aim,L){if(s.ammo<=0||B.seeT<L.react)return;c
     case 'zapper':if(err<0.5&&td<42)I.special=true;break;
     case 'napalm':if(err<0.4&&td<85)I.special=true;break;
     case 'water':if(err<0.3&&td<120)I.special=true;break;}}
+/* ---------- erikoisaseet, joiden käyttö riippuu tilanteesta (vaihe 2B) ---------- */
+const own=(s,type)=>projs.filter(p=>p.type===type&&p.owner===s);
+function extraWeapons(s,I,dt,L,wp){const id=wp.id,t=pickTarget(s),td=t?Math.hypot(t.x-s.x,t.y-s.y):1e9,see=B.seeT>0;
+  if(see)B.lostT=0;else B.lostT+=dt;
+  const opp=ships[1-s.id],oppShip=opp&&opp.alive&&opp.mode==='ship'?opp:null;
+  switch(id){
+    /* Reittipisteohjus: piste taistelupaikalle, lisää pisteitä vetäydyttäessä; laukaisu, kun kohde on poissa näkyvistä.
+       Ohjus lentää pisteet uusimmasta vanhimpaan eli botin jäljen takaisin taistelupaikalle. */
+    case 'wayp':{const air=own(s,'wmis').length>0;if(air)break;const W0=s.wps,last=W0[W0.length-1];
+      if(see){if(!W0.length&&td<220){I.fire=false;press(I);}}
+      else if(W0.length>=3&&B.lostT>1){I.fire=true;press(I);}
+      else if(W0.length&&W0.length<WP_MAX&&B.lostT<8&&Math.hypot(last[0]-s.x,last[1]-s.y)>70){I.fire=false;press(I);}
+      break;}
+    /* Maamiina: upotetaan, kun kohde näkyy ja maa on lähellä; räjäytetään, kun vastustaja on miinan kohdalla. */
+    case 'lmine':{const m=own(s,'lmine')[0];
+      if(m){if(oppShip&&Math.hypot(oppShip.x-m.x,oppShip.y-m.y)<20||opp&&opp.alive&&opp.mode==='pilot'&&Math.hypot(opp.x-m.x,opp.y-m.y)<14)press(I);}
+      else if(see&&td<180){const c=Math.cos(s.a),n=Math.sin(s.a);for(let d=0;d<=14;d++)if(solidAtB(s.x-c*6,s.y-n*6+d)){press(I);break;}}
+      break;}
+    case 'sonic':if(see&&td<70)press(I);break;
+    /* Gravitaatiotykki taakse, kun kohde on takana (vetäydyttäessä). */
+    case 'grav':if(see&&td<220&&Math.abs(bWrap(s.a+Math.PI-Math.atan2(t.y-s.y,t.x-s.x)))<0.5&&own(s,'grav').length===0)press(I);break;
+    case 'agshield':{const [,,tm]=threatAcc(s,1);if(tm>20||(oppShip&&Math.hypot(oppShip.x-s.x,oppShip.y-s.y)<45))I.special=true;break;}
+    /* Madonreikä: pää taisteluun, toinen pää kauemmas; läpi lentävä vastustaja ottaa vahinkoa. */
+    case 'worm':{const w=own(s,'worm');
+      if(w.length%2===0){if(see&&td<140)press(I);}
+      else{const l=w[w.length-1];if(Math.hypot(l.x-s.x,l.y-s.y)>220)press(I);}break;}
+    /* Kauko-ohjaus: tarttuu lähellä olevaan vastustajan alukseen. */
+    case 'remote':if(oppShip&&see&&td<RC_R-10&&s.hp>40&&s.ammo>40){B.rcT=0;press(I);}break;
+    /* Varjotanssija: varjoja uhattuna, paikanvaihto osuman jälkeen. */
+    case 'shadow':{const sh=own(s,'shadow');B.swapT-=dt;
+      const threat=t&&t.a!==undefined&&Math.abs(bWrap(t.a-Math.atan2(s.y-t.y,s.x-t.x)))<0.6;
+      if(see&&threat&&sh.length<2)press(I);
+      if(sh.length&&(s.dmgT||9)<1&&s.hp<70&&B.swapT<=0){I.left=true;I.right=true;B.swapT=2;}
+      break;}}}
+/* Kauko-ohjattu vastustaja: käännetään lähintä seinää kohti ja työnnetään; yhteys katkaistaan 3 s:n jälkeen. */
+function remoteDrive(s,I,dt){const t=ships[s.rcT];B.rcT+=dt;
+  if(!t||!t.alive||B.rcT>3||s.ammo<12){press(I);return I;}
+  let best=null,bd=1e9;for(let k=0;k<16;k++){const a=k*Math.PI/8,c=Math.cos(a),n=Math.sin(a);for(let r=6;r<80;r+=3)if(solidAtB(t.x+c*r,t.y+n*r)){if(r<bd){bd=r;best=a;}break;}}
+  if(best!==null){const err=botTurn(t,I,best,dt);if(err<0.5)I.thrust=true;}
+  B.spec=false;return I;}
 /* Jälkipoltin pitkillä suorilla. */
 function useBurner(s,I,wp){if(wp.id!=='burner'||s.ammo<15)return;const h=[Math.cos(s.a),Math.sin(s.a)];
   if(I.thrust&&h[1]<0.2&&passAt(s.x+h[0]*30,s.y+h[1]*30)===2&&passAt(s.x+h[0]*60,s.y+h[1]*60)===2&&Math.hypot(s.vx,s.vy)<200)I.special=true;}
 
 /* Huolto: reitti alustan yläpuolelle, laskeutuminen hitaasti ja odotus, kunnes kunnossa. */
 function serviceBot(s,I,dt,L,t,see,td){const p=B.pad,wp=WEAPONS[s.weapon];
-  const full=s.hp>=97&&s.fuel>=97&&(wp.cont?s.ammo>=wp.max*0.95:s.ammo>=wp.max);
+  const full=s.hp>=97&&s.fuel>=97&&(wp.cont?s.ammo>=wp.max*0.95:s.ammo>=wp.max)&&!(s.crit&&s.crit.some(v=>v>0));
   if(s.onBase){B.padT+=dt;
     /* Tausta-ammunta alustalta: jos kohde näkyy, käännytään ja ammutaan, mutta ei lähdetä. */
     if(full||B.padT>14||(see&&td<170&&s.hp>70)){B.mode='hunt';B.path=null;return I;}
-    if(see&&t&&td<220){const aim=leadAim(s,t,230,0.35);const err=botTurn(s,I,aim,dt);if(Math.abs(bWrap(aim+Math.PI/2))<1.2&&err<0.1)I.fire=true;}
+    if(see&&t&&td<220){const aim=leadAim(s,t,BULLET.sp,0.35);const err=botTurn(s,I,aim,dt);if(Math.abs(bWrap(aim+Math.PI/2))<1.2&&err<0.1)I.fire=true;}
     else if(Math.abs(bWrap(s.a+Math.PI/2))>0.15)botTurn(s,I,-Math.PI/2,dt);
     return I;}
   const ax0=p.x,ay0=p.y-24,dA=Math.hypot(ax0-s.x,ay0-s.y);
@@ -2252,10 +2587,10 @@ function serviceBot(s,I,dt,L,t,see,td){const p=B.pad,wp=WEAPONS[s.weapon];
     const [rx]=repel(s);steer(s,I,(vx-s.vx)*2.5+rx*0.3,(vy-s.vy)*2.5,dt,false);return I;}
   plan(s,ax0,ay0,dt,false);let A=followPath(s,L.vmax*0.9,true);
   if(!A)A=seekAcc(s,ax0,ay0,60,true);
-  const [rx,ry]=repel(s),[bx,by]=brakeAcc(s);A[0]+=rx+bx;A[1]+=ry+by;if(danger(s)){A[0]-=s.vx*1.5;A[1]-=s.vy*1.5;}
+  const [rx,ry]=repel(s),[bx,by]=brakeAcc(s),[tx,ty]=threatAcc(s,L.dodge);A[0]+=rx+bx+tx;A[1]+=ry+by+ty;if(danger(s)){A[0]-=s.vx*1.5;A[1]-=s.vy*1.5;}
   steer(s,I,A[0],A[1],dt,false);
   /* Matkalla ammutaan näkyvää kohdetta, jos tähtäys osuu kohdalleen sattumalta. */
-  if(see&&t){const aim=leadAim(s,t,230,0.35);if(Math.abs(bWrap(aim-s.a))<0.08)I.fire=true;}
+  if(see&&t){const aim=leadAim(s,t,BULLET.sp,0.35);if(Math.abs(bWrap(aim-s.a))<0.08)I.fire=true;}
   return I;}
 
 /* Lentäjä: kohti lähintä tyhjää alusta tai alustaa; laskuvarjo pudotessa, kaivu esteen kohdalla, ammunta lähellä. */
@@ -2271,15 +2606,24 @@ function pilotBot(s,I,dt){const o=ships[1-s.id];
     case PS_AIR:if(s.vy>70){B.spec=!B.spec;I.down=B.spec;}else side(dir);break;
     case PS_CHUTE:side(dir);break;
     case PS_WATER:I.thrust=true;side(dir);break;
-    case PS_ROPE:B.pilotT+=dt;if(B.pilotT>2.5){I.thrust=true;I.down=true;B.pilotT=0;}else I.thrust=true;break;
-    default:{/* Maassa: kävely; jos ei etene, ensin hyppy, sitten kaivu (alas+suunta: seinän läpi tai vinosti alas).
-       Kohde korkealla: lisäase+suunta kaivaa vinosti ylös. Kohde suoraan alla: kaivu alas. */
-      if(!dir){if(ty>s.y+12)I.down=true;break;}
+    case PS_ROPE:{/* Köydessä: kiivetään; kun köysi on lyhyt tai kiipeäminen ei etene, irrotetaan (ylös+alas) kohteen suuntaan. */
+      const len=s.rope?s.rope.len:0;if(len<B.ropeLen-0.5){B.ropeLen=len;B.ropeT=0;}else B.ropeT=(B.ropeT||0)+dt;
+      if(len<=5||B.ropeT>1.2){I.thrust=true;I.down=true;side(dir);B.ropeLen=1e9;B.ropeT=0;B.pilotT=0;}else{I.thrust=true;if(len<12)side(dir);}
+      break;}
+    default:{/* Maassa: kävely; jos ei etene, ensin hyppy, sitten köysi (kohde ylempänä), sitten kaivu: kohde ylempänä
+       lisäase+suunta kaivaa 45° portaikon ylös, muuten alas+suunta sivulle tai vinosti alas. Kohde suoraan alla: kaivu alas. */
+      /* Kohde (alustan pinta tai tyhjä alus) ylempänä kuin jalat (y+3). */
+      const above=ty<s.y+1;
+      if(!dir){if(ty>s.y+12)I.down=true;else if(above){B.pilotT+=dt;if(B.pilotT>0.3&&B.pilotT<0.35&&!s.rope){I.thrust=true;I.down=true;B.ropeLen=1e9;}else if(B.pilotT>1.5){I.special=true;side(s.face||1);}}break;}
       side(dir);
+      /* Aloitettu kaivu jatkuu, kun se etenee (muuten jumilaskuri nollautuisi ja sarja alkaisi alusta). */
+      if(B.dig){B.digHold-=dt;if(Math.abs(s.x-B.pilotX)>=0.4){B.digHold=1.5;B.pilotX=s.x;}
+        if(B.digHold>0&&(B.dig==='up'?above:true)){if(B.dig==='up')I.special=true;else I.down=true;break;}B.dig=null;B.pilotT=0;}
       if(Math.abs(s.x-B.pilotX)<0.4)B.pilotT+=dt;else{B.pilotT=0;B.pilotX=s.x;}
-      if(B.pilotT>0.4&&B.pilotT<0.6)I.thrust=true;
-      else if(B.pilotT>0.9){if(ty<s.y-20&&B.pilotT>4)I.special=true;else I.down=true;}
-      if(B.pilotT>9)B.pilotT=0;}}
+      if(B.pilotT>0.4&&B.pilotT<0.55)I.thrust=true;
+      else if(above&&B.pilotT>0.8&&B.pilotT<0.85&&!s.rope){I.thrust=true;I.down=true;B.ropeLen=1e9;}
+      else if(B.pilotT>1.4&&!s.rope){B.dig=above?'up':'down';B.digHold=1.5;}
+      if(B.pilotT>12)B.pilotT=0;}}
   return I;}
 /* Testeille: reitinhaku ja ruudukon tila. */
 function botDebug(x0,y0,x1,y1){buildNav();let n=0;for(let i=0;i<NW*NH;i++)if(nPass[i])n++;
@@ -2306,7 +2650,7 @@ function sendChunks(){const me=ships[1],gx=Math.floor(me.x/CS),gy=Math.floor(me.
   net.send({t:'c',l:out});}
 function applyChunks(l){for(const [b,str] of l){unrle(str,(k,t)=>setCell(chunkIdx(b,k),t));const x=(b%CWN)*CS,y=(b/CWN|0)*CS;wakeRect(x,y,x+CS-1,y+CS-1);}setMmDirty(true);}
 function makeSnap(){const r=v=>Math.round(v*100)/100;
-  return{t:'s',s:ships.map(s=>[r(s.x),r(s.y),r(s.vx),r(s.vy),r(s.a),Math.round(s.hp*10)/10,Math.round(s.fuel),s.alive?1:0,r(s.inv),s.thrusting?1:0,s.weapon,Math.round(s.ammo*10)/10,s.score,s.flash>0?1:0,s.life,(s.napalm>0?1:0)|(s.auxOn?2:0)|(s.frozen>0?4:0)|(s.dartT>0?8:0)|(s.spinT>0?16:0)|(s.rcT>=0?32:0),
+  return{t:'s',s:ships.map(s=>[r(s.x),r(s.y),r(s.vx),r(s.vy),r(s.a),Math.round(s.hp*10)/10,Math.round(s.fuel),s.alive?1:0,r(s.inv),s.thrusting?1:0,s.weapon,Math.round(s.ammo*10)/10,s.score,s.flash>0?1:0,s.life,(s.napalm>0?1:0)|(s.auxOn?2:0)|(s.frozen>0?4:0)|(s.dartT>0?8:0)|(s.spinT>0?16:0)|(s.rcT>=0?32:0)|(s.encased?64:0),
       MODE_I[s.mode]|0,s.pst|0,s.face|0,Math.round((s.air||0)*10)/10,s.rope?[r(s.rope.x),r(s.rope.y),s.rope.att?2:1]:0,Math.round((s.baseT||0)*10)/10,critStr(s),s.breakN|0,s.wps||[],s.ctrlBy>=0?inBits(s.inp):-1]),
     h:hulks.map(h=>[r(h.x),r(h.y),r(h.a),h.weapon]),
     en:enemySnap(),
@@ -2315,7 +2659,7 @@ function makeSnap(){const r=v=>Math.round(v*100)/100;
 function inBits(I){return (I.thrust?1:0)|(I.left?2:0)|(I.right?4:0)|(I.fire?8:0);}
 function applySnap(d){
   for(let k=0;k<2;k++){const a=d.s[k],s=ships[k];
-    s.hp=a[5];s.alive=!!a[7];s.inv=a[8];s.weapon=a[10];s.ammo=a[11];s.score=a[12];if(a[13])s.flash=0.1;s.napalm=a[15]&1?1:0;s.frozen=a[15]&4?1:0;
+    s.hp=a[5];s.alive=!!a[7];s.inv=a[8];s.weapon=a[10];s.ammo=a[11];s.score=a[12];if(a[13])s.flash=0.1;s.napalm=a[15]&1?1:0;s.frozen=a[15]&4?1:0;s.encased=!!(a[15]&64);
     s.air=a[19];s.baseT=a[21];critFrom(s,a[22]);s.breakN=a[23]|0;s.wps=a[24]||[];s.ci=a[25]===undefined?-1:a[25];s.rcOn=!!(a[15]&32);s.rcT=s.rcOn?1-k:-1;
     if(k===net.myId){if(a[14]!==s.life){
         /* Isäntä vaihtoi tilaa (uusi alus, uloshyppy, alukseen nousu): otetaan sen sijainti ja tila. */
@@ -2429,12 +2773,13 @@ function blitPilot(v,s){if(s.inv>0&&((s.inv*8)|0)%2)return;
   const x0=Math.round(s.x-v.camX),y0=Math.round(s.y-v.camY),VW=v.VW,pix=v.pix;
   const put=(x,y,c)=>{if(x>=0&&y>=0&&x<VW&&y<VH)pix[y*VW+x]=c;};
   if(s.rope){const rx=s.rope.x-v.camX,ry=s.rope.y-v.camY;line(v,x0,y0-1,rx,ry,C_ROPE);put(rx|0,ry|0,C_WHITE);}
-  if(s.pst===PS_CHUTE){for(let k=-3;k<=3;k++)put(x0+k,y0-8+(Math.abs(k)===3?1:0),k&1?C_CHUTE2:C_CHUTE);
-    line(v,x0-3,y0-7,x0-1,y0-2,C_ROPE);line(v,x0+3,y0-7,x0+1,y0-2,C_ROPE);}
+  if(s.pst===PS_CHUTE){for(let k=-3;k<=3;k++)put(x0+k,y0-6+(Math.abs(k)===3?1:0),k&1?C_CHUTE2:C_CHUTE);
+    line(v,x0-3,y0-5,x0-1,y0-1,C_ROPE);line(v,x0+3,y0-5,x0+1,y0-1,C_ROPE);}
   const walking=s.pst===PS_GROUND&&Math.abs(s.vx)>1,rows=PILOT_ROWS[walking&&((s.x/3)|0)%2?1:0],col=s.flash>0?C_WHITE:PCOL[s.id];
-  for(let ry=0;ry<5;ry++)for(let rx=0;rx<3;rx++){const ch=rows[ry][rx];if(ch==='.')continue;
-    put(x0-1+rx,y0-2+ry,ch==='h'?C_SKIN:ch==='l'?C_LEG:col);}
-  if(s.pst!==PS_WATER)put(x0+(s.face<0?-2:2),y0-1,C_LEG);}
+  for(let ry=0;ry<3;ry++)for(let rx=0;rx<3;rx++){const ch=rows[ry][rx];if(ch==='.')continue;
+    put(x0-1+rx,y0-1+ry,ch==='h'?C_SKIN:ch==='l'?C_LEG:col);}
+  /* Ase katseen suuntaan. */
+  if(s.pst!==PS_WATER)put(x0+(s.face<0?-2:2),y0,C_LEG);}
 function blitSprite(v,sp,x,y,a,flash,flame){
   const c=Math.cos(a),sn=Math.sin(a),lx0=x-v.camX,ly0=y-v.camY,VW=v.VW,pix=v.pix;
   const bx=Math.floor(lx0),by=Math.floor(ly0);
@@ -2500,9 +2845,8 @@ function renderView(v,left,width){
   const me=ships[v.k];
   for(const p of projs){const x=p.x-cx0,y=p.y-cy0;
     switch(p.type){
-      case 'bullet':put(x,y,p.owner.bcol);put(x-p.vx*0.006,y-p.vy*0.006,p.owner.bcol);break;
+      case 'bullet':if(p.owner&&p.owner.bcol){put(x,y,p.owner.bcol);put(x-p.vx*0.006,y-p.vy*0.006,p.owner.bcol);}else{put(x,y,C_SPK1);put(x-p.vx*0.006,y-p.vy*0.006,C_SPK2);}break;
       case 'pellet':put(x,y,p.owner.bcol);break;
-      case 'ebullet':put(x,y,C_EX1);put(x-p.vx*0.006,y-p.vy*0.006,C_EX2);break;
       case 'sonic':blitSpr(v,SPRS.sonic,p.x,p.y,null);break;
       case 'clay':blitSpr(v,SPRS.clay,p.x,p.y,p.age*6);break;
       case 'snow':blitSpr(v,SPRS.snow,p.x,p.y,p.age*5);break;
@@ -2514,7 +2858,6 @@ function renderView(v,left,width){
       case 'wraith':put(x,y,C_WR);put(x-p.vx*0.008,y-p.vy*0.008,C_WR2);break;
       case 'pulse':put(x,y,C_PULSE);if(Math.random()<0.5)put(x+(Math.random()*3|0)-1,y+(Math.random()*3|0)-1,C_PULSE2);break;
       case 'plastic':blitSpr(v,SPRS.plastic,p.x,p.y,p.age*4);break;
-      case 'shard':put(x,y,C_SPK1);put(x-p.vx*0.005,y-p.vy*0.005,C_SPK2);break;
       case 'grenade':blitSpr(v,SPRS.grenade,p.x,p.y,null);break;
       case 'mega':blitSpr(v,SPRS.mega,p.x,p.y,ang(p));break;
       case 'missile':{const sp=Math.hypot(p.vx,p.vy)||1,ux=p.vx/sp,uy=p.vy/sp;blitSpr(v,SPRS.missile,p.x,p.y,ang(p));
@@ -2670,14 +3013,93 @@ function render(el){
   drawHUD();
 }
 
+/* ===== changelog.js ===== */
+/* Versionumero ja muutosloki. Ainoa lähde: peli näyttää nämä valikon kohdassa Muutokset, ja build.py kirjoittaa niistä
+   tiedoston CHANGELOG.md. Uusin versio ensin. Data on JSON-muotoista (lainausmerkit), jotta build.py voi lukea sen.
+   Jokainen pelaajalle näkyvä muutos kirjataan tänne ja VERSION nostetaan (pieni muutos 0.8.1, uusi ominaisuus 0.9.0). */
+const VERSION="0.13.1";
+const CHANGELOG=[
+  {"v":"0.13.1","date":"27.11.2026","title":"Antigravitaatiokilpi ja muoviräjähde",
+   "items":["Antigravitaatiokilpi työntää myös maassa olevia aluksia ja lentäjiä sekä torjuu räjähdesirpaleet ja lentävän napalmin.",
+     "Muoviräjähdettä tulee enemmän, ja toinen pallo samaan kohtaan kasvattaa aluetta. Muoviräjähde tarttuu myös lumeen ja jäähän."]},
+  {"v":"0.13.0","date":"27.11.2026","title":"Pisteet, testikenttä ja jakautuva miina",
+   "items":["Piste tulee vasta, kun vastustajan lentäjä kuolee; pelkkä aluksen tuhoaminen ei anna pistettä.",
+     "Testikenttä kenttävalinnan lopussa: melko tyhjä tila, neljä alustaa ja näytteet kaikista maastotyypeistä sekä tunnelit alukselle ja lentäjälle.",
+     "Räjähdysten sirpaleet lentävät pidemmälle (lähtönopeus 70–160).",
+     "Jakautuva miina on tehokkaampi (isompi räjähdys ja enemmän sirpaleita) ja hakeutuu hitaasti ohi kulkeviin aluksiin."]},
+  {"v":"0.12.0","date":"27.11.2026","title":"Napalm ja kuolemantähti",
+   "items":["Palopommi ja maamiina: räjäytyspainallus ei enää ammu heti uutta, vaikka nappi olisi pohjassa.",
+     "Napalm on tahmeampaa ja pitkäkestoisempaa kaikissa aseissa: se tarttuu maahan ja seiniin ja palaa niissä useita sekunteja, ja alukseen tarttunut napalm palaa enintään 15 s.",
+     "Kuolemantähti on lähes kokonaan räjähdettä; vain pinnan muutaman solun kerros on tavallista maata.",
+     "Reittipisteohjus tippuu aluksen alle ja suuntaa heti kohti ensimmäistä pistettä (ei enää leveää kaarta maastoon)."]},
+  {"v":"0.11.1","date":"27.11.2026","title":"Kuolemantähti",
+   "items":["Old Spacestation: kuolemantähden sisään johtavan tunnelin päässä on räjähdettä, ja kanava ytimeen asti; tunnelin päähän ampuminen käynnistää ketjureaktion."]},
+  {"v":"0.11.0","date":"27.11.2026","title":"Pienempi alus ja lentäjä",
+   "items":["Alus on pienempi (9 × 7), jotta se mahtuu alkuperäisten kenttien tunneleihin, esimerkiksi Old Spacestationin kuolemantähden sisään.",
+     "Lentäjä on pienempi (3 × 3) ja mahtuu Citadel of Yoqun kapeisiin tunneleihin; lentäjä osaa astua myös askelman alas.",
+     "Lentäjä voi kaivaa kaiken maaston (myös räjähteen, metallin ja koristeet), joten se pääsee aina kaivamalla ulos. Kaivu on hieman hitaampaa.",
+     "Tähtäysjärjestelmän luoti lähtee tähtäyssuuntaan."]},
+  {"v":"0.10.0","date":"27.11.2026","title":"Jää, vesi ja sähkö",
+   "items":["Lumipallo veteen: vedessä oleva alus tai lentäjä jää jään sisään vangiksi, kunnes ampuu tai kaivaa itsensä ulos.",
+     "Jää ja lumi ovat liukkaita: alus liukuu ilman kitkaa, ja lentäjän liike jäällä lähtee ja pysähtyy hitaasti.",
+     "Maassa olevaan alukseen osuva lumipallo jäädyttää sen vähintään 2,5 sekunniksi.",
+     "Lumipallon suora osuma tappaa lentäjän heti.",
+     "Vesitykki ja lumipallo vaikuttavat toisiinsa: jäähän osuva vesi jäätyy kiinni, ja lumipallo jäädyttää vesisuihkun ilmaan.",
+     "Veteen ammuttu sähköpiiska on nelinkertainen ja johtuu vedessä kaikkiin lähellä oleviin (ei ampujaan).",
+     "Gravitaatiomiina liukuu pudotettaessa pienen matkan aluksen taakse, eikä se vedä pudottajaansa ensimmäisen 1,5 sekunnin aikana.",
+     "Korjaus: lentäjä pystyy hyppäämään, vaikka jalkojen alla olisi pieni luodin tekemä reikä."]},
+  {"v":"0.9.2","date":"27.11.2026","title":"Gravitaatiopilvi ja lentäjä",
+   "items":["Lentäjä kuolee heti koskettaessaan mitä tahansa erikoisaseen kappaletta (miinat, gravitaatiomiina ja -tykki, madonreikä, pommit ja muut).",
+     "Gravitaatiolähteen pilvi: sirpaleet ja luodit vedetään sisäänpäin ja ne jäävät kiertämään eri etäisyyksille sen sijaan, että lentäisivät kaarella ulos."]},
+  {"v":"0.9.1","date":"27.11.2026","title":"Korjauksia",
+   "items":["Gravitaatiomiinaan pudonnut lentäjä kuolee heti."]},
+  {"v":"0.9.0","date":"27.11.2026","title":"Sirpaleet ja luodit",
+   "items":["Räjähdysten sirpaleet, pääaseen ja lentäjän luodit sekä tykkitornien ja H-wingien luodit ovat samaa ammusta: luodit elävät noin viisi sekuntia.",
+     "Sirpaleet lentävät hitaammin ja niitä on vähemmän; tykkitornit, H-wingit ja alukset sinkoavat sirpaleita räjähtäessään.",
+     "Gravitaatiolähteen lähellä räjähdyksen sirpaleet jäävät kieppumaan sen ympärille vaarallisena ammuspilvenä."]},
+  {"v":"0.8.0","date":"27.11.2026","title":"Tietokonevastustaja",
+   "items":["Uusi pelimuoto: Pelaa tietokonetta vastaan. Tietokone etsii sinut luolasta, väistää ammuksia, käy huollossa, osaa käyttää kaikkia 33 asetta ja jatkaa lentäjänä. Taitotaso asetuksista (helppo, normaali, vaikea).",
+     "Lentäjän uusi ohjaus: oma alas-näppäin (S, K tai ↓), hyppy ylös-näppäimellä, köysi ylös+alas, kaivu alas+suunta, lisäase kaivaa ylös. Laskuvarjo ei enää aukea kaivaessa.",
+     "Vinokaivu tekee 45° portaikon, joten kuopasta pääsee ylös.",
+     "Kilpi palautuu itsestään, kun alukseen ei ole osunut hetkeen.",
+     "Oma ohjus ei enää osu ampujaansa.",
+     "Myrsky ratkaisee tilanteen, jossa molemmat lentäjät ovat jumissa.",
+     "Kaikki aseet toimivat H-wingeihin ja tykkitorneihin; H-wingit ampuvat myös lentäjää, ja varjotanssijan varjot hämäävät niitä.",
+     "Lumipallo tekee maahan paksun lumikerroksen.",
+     "Gravitaatioaseet vetävät kaikkia ammuksia ja sirpaleita, jotka jäävät kiertämään tappavana pilvenä. Gravitaatiotykin ammus on hitaampi ja elää viisi minuuttia.",
+     "Asetukset välilehdillä ja korteilla, selitys jokaiselle asetukselle, päälle/pois-asetukset kytkiminä.",
+     "Versionumero ja muutosloki."]},
+  {"v":"0.7.0","date":"27.11.2026","title":"Tykkitornit ja H-wingit",
+   "items":["Valinnaiset tykkitornit (viisi tyyppiä) ja H-wing-vihollisalukset asetuksista.",
+     "Aseenvalinnan kuvakeruudukko korjattu Safarissa."]},
+  {"v":"0.6.0","date":"27.11.2026","title":"Grafiikka, äänet ja valikot",
+   "items":["Kilpi ja runko omina palkkeina, alustojen vahinkoindikaattori.",
+     "Ammusten pikselikuvat ja aseiden kuvakkeet; aseenvalinta kuvakeruudukkona.",
+     "Alkuperäiset V-Wingin äänitehosteet ja selaimessa tuotettu musiikki (viisi pelikappaletta).",
+     "Asetusvalikko ja ohje."]},
+  {"v":"0.5.0","date":"26.11.2026","title":"Kaikki erikoisaseet",
+   "items":["Kriittiset osumat, kilpi ja panssari, romuksi jäävä alus.",
+     "Kaikki alkuperäisen V-Wingin 33 lisäasetta (Soldiers ja Helicopter jätetty pois)."]},
+  {"v":"0.4.0","date":"26.11.2026","title":"Alkuperäiset kentät",
+   "items":["Kymmenen alkuperäistä V-Wing-kenttää.",
+     "Räjähtävä maasto ketjureaktiona sirpaleina, kuolemantähti, muoviräjähde, räjähtävät laskeutumisalustat.",
+     "Pienempi ja kevyempi alus."]},
+  {"v":"0.3.0","date":"25.11.2026","title":"Lentäjä",
+   "items":["Lentäjä hyppää ulos tuhoutuneesta aluksesta: kävely, köysi, laskuvarjo, uinti ja kaivu."]},
+  {"v":"0.2.0","date":"25.11.2026","title":"Räjähtävä maasto ja aseet",
+   "items":["Räjähtävä maasto, ensimmäiset V-Wingin lisäaseet ja aseenvalinta ennen peliä."]},
+  {"v":"0.1.0","date":"25.11.2026","title":"Ensimmäinen versio",
+   "items":["Kahden pelaajan luolalentely samalla koneella ja verkossa.",
+     "Jakeluversio yhtenä HTML-tiedostona."]}];
+
 /* ===== ui.js ===== */
 /* Käyttöliittymä: valikot, tauko, pelin aloitus ja loppu, näppäimistö ja kosketusohjaimet. */
 
 const ov=document.getElementById('overlay'),codeIn=document.getElementById('codeIn');
-const ovTitle=document.getElementById('ovTitle'),ovSub=document.getElementById('ovSub'),ovCode=document.getElementById('ovCode'),ovJoin=document.getElementById('ovJoin'),ovHelp=document.getElementById('ovHelp'),ovBtns=document.getElementById('ovBtns'),ovSel=document.getElementById('ovSel'),ovCred=document.getElementById('ovCred'),ovSet=document.getElementById('ovSet');
+const ovTitle=document.getElementById('ovTitle'),ovSub=document.getElementById('ovSub'),ovCode=document.getElementById('ovCode'),ovJoin=document.getElementById('ovJoin'),ovHelp=document.getElementById('ovHelp'),ovBtns=document.getElementById('ovBtns'),ovSel=document.getElementById('ovSel'),ovCred=document.getElementById('ovCred'),ovSet=document.getElementById('ovSet'),ovLog=document.getElementById('ovLog'),ovVer=document.getElementById('ovVer');
 let primaryFn=null;
-function setOverlay(o){document.querySelector('.panel')&&document.querySelector('.panel').classList.toggle('selecting',!!o.select);ovTitle.textContent=o.title;ovSub.textContent=o.sub||'';ovCode.hidden=!o.code;if(o.code)ovCode.textContent=o.code;
-  ovJoin.hidden=!o.join;ovHelp.hidden=!o.help;ovSet.hidden=!o.settings;ovSel.hidden=!o.select;ovCred.hidden=!o.credits;ovBtns.innerHTML='';primaryFn=null;
+function setOverlay(o){document.querySelector('.panel')&&document.querySelector('.panel').classList.toggle('selecting',!!o.select);document.querySelector('.panel')&&document.querySelector('.panel').classList.toggle('wide',!!o.settings);ovTitle.textContent=o.title;ovSub.textContent=o.sub||'';ovCode.hidden=!o.code;if(o.code)ovCode.textContent=o.code;
+  ovJoin.hidden=!o.join;ovHelp.hidden=!o.help;ovSet.hidden=!o.settings;ovSel.hidden=!o.select;ovCred.hidden=!o.credits;ovLog.hidden=!o.log;ovVer.hidden=!o.ver;if(o.ver)ovVer.textContent=o.ver;ovBtns.innerHTML='';primaryFn=null;
   (o.buttons||[]).forEach(([label,fn,alt],k)=>{const b=document.createElement('button');b.type='button';b.className='b'+(alt?' alt':'');b.textContent=label;
     b.addEventListener('click',()=>{b.blur();fn();});ovBtns.appendChild(b);if(k===0)primaryFn=fn;});
   ov.hidden=false;if(o.join){codeIn.value='';setTimeout(()=>codeIn.focus(),50);}}
@@ -2691,8 +3113,8 @@ const restart=()=>game.bot?startBot():startLocal();
 function gameSong(){return game.level>=0?game.level:(Math.random()*sfx.GAME_SONGS)|0;}
 function beginLocal(){resetBot();newLevel(randSeed());sfx.music('game',gameSong());for(const s of ships)s.score=0;game.winner=null;down.clear();game.state='play';ov.hidden=true;msg(startText(),2.2);}
 /* Aloitusviesti: alkuperäisessä kentässä nimi ja alkuperä. */
-function startText(){return game.level>=0?`${levelName(game.level)} – V-Wing-kenttä`:'Taistelu alkaa!';}
-function levelLabel(l){return l<0?'Satunnainen luola':levelName(l);}
+function startText(){return game.level>=0?`${levelName(game.level)} – V-Wing-kenttä`:game.level===TEST_LEVEL?'Testikenttä':'Taistelu alkaa!';}
+function levelLabel(l){return l===TEST_LEVEL?'Testikenttä':l<0?'Satunnainen luola':levelName(l);}
 
 /* ---------- aseenvalinta ennen peliä ---------- */
 /* Paikallisessa pelissä kumpikin valitsee omilla kääntönäppäimillään. Verkkopelissä kumpikin valitsee oman aseensa,
@@ -2714,8 +3136,10 @@ function moveRow(id,d){const n=WEAPONS.length,c=ships[id].chosen;let t=c+d*SEL_C
   if(t<0){t=c+Math.floor((n-1-c)/SEL_COLS)*SEL_COLS;}else if(t>=n){t=c%SEL_COLS;}
   changeWeapon(id,t,true);}
 /* Kentän valinta: paikallisesti kumpi tahansa, verkossa vain pelin luoja. */
-function changeLevel(d){if(game.state!=='select'||net.mode==='guest')return;const n=levelCount()+1;
-  game.level=((game.level+1+d)%n+n)%n-1;if(net.mode==='host')net.send({t:'lv',l:game.level});refreshSelect();}
+/* Kenttävalinnan järjestys: satunnainen luola, alkuperäiset kentät, testikenttä. */
+function changeLevel(d){if(game.state!=='select'||net.mode==='guest')return;
+  const list=[-1,...Array.from({length:levelCount()},(_,i)=>i),TEST_LEVEL],i=Math.max(0,list.indexOf(game.level));
+  game.level=list[(i+d+list.length)%list.length];if(net.mode==='host')net.send({t:'lv',l:game.level});refreshSelect();}
 function setReady(){const me=net.myId;if(net.ready[me])return;net.ready[me]=true;net.send({t:'w',w:ships[me].chosen,r:1});refreshSelect();
   if(net.mode==='host'&&net.ready[1])hostNewGame();}
 function refreshSelect(){ovSel.innerHTML='';
@@ -2726,6 +3150,7 @@ function refreshSelect(){ovSel.innerHTML='';
     pick.append(mk('◀',-1,'edellinen kenttä'),nm,mk('▶',1,'seuraava kenttä'));row.appendChild(pick);
     const p=document.createElement('p');
     p.textContent=game.level>=0?'Alkuperäinen kenttä Simo Siiriän V-Wingistä (1995–1997; osa kentistä Kalle Ojalan).':
+      game.level===TEST_LEVEL?'Testikenttä: tyhjä tila, neljä alustaa ja näytteet kaikista maastotyypeistä.':
       net.mode==='guest'?'Pelin luoja valitsee kentän.':'Uusi luola joka pelissä. Uloshyppynäppäin (E tai O) vaihtaa kenttää.';
     row.appendChild(p);ovSel.appendChild(row);}
   for(const id of [0,1]){const s=ships[id],wp=WEAPONS[s.chosen],d=DEFS[id],col=document.createElement('div');col.className='c'+(id+1);
@@ -2748,17 +3173,53 @@ function refreshSelect(){ovSel.innerHTML='';
     am.textContent=st;tx.appendChild(am);det.appendChild(tx);col.appendChild(det);ovSel.appendChild(col);}}
 function showMenu(){leaveNet();game.state='menu';sfx.music('menu');
   setOverlay({title:'Luolalentely',sub:'Pelaa kaverin kanssa samalla koneella tai verkon yli. Ohjeet ja asetukset löytyvät alta.',
-    buttons:[['Pelaa samalla koneella',startLocal],['Pelaa tietokonetta vastaan',startBot,1],['Luo verkkopeli',hostGame,1],['Liity verkkopeliin',joinMenu,1],['Asetukset',showSettings,1],['Ohje',showHelp,1],['Tekijät',showCredits,1]]});}
+    buttons:[['Pelaa samalla koneella',startLocal],['Pelaa tietokonetta vastaan',startBot,1],['Luo verkkopeli',hostGame,1],['Liity verkkopeliin',joinMenu,1],['Asetukset',showSettings,1],['Ohje',showHelp,1],['Muutokset',showChangelog,1],['Tekijät',showCredits,1]],ver:`Versio ${VERSION}`});}
 function showHelp(){setOverlay({title:'Ohje',help:true,buttons:[['Takaisin',showMenu]]});}
-/* Asetukset: säätimet SETTING_DEFS-listasta ja äänenvoimakkuudet. Tallentuvat selaimeen; verkkopelissä pelin luojan asetukset. */
-function showSettings(){ovSet.innerHTML='';
-  const row=(label,input,val)=>{const r=document.createElement('label');r.className='srow';const t=document.createElement('span');t.textContent=label;const v=document.createElement('b');v.textContent=val;r.append(t,input,v);ovSet.appendChild(r);return v;};
-  for(const [k,name,lo,hi,st,fmt] of SETTING_DEFS){const el=document.createElement('input');el.type='range';el.min=lo;el.max=hi;el.step=st;el.value=SET[k];el.setAttribute('aria-label',name);
-    const v=row(name,el,fmt(SET[k]));el.addEventListener('input',()=>{SET[k]=+el.value;v.textContent=fmt(SET[k]);saveSettings();});}
-  for(const [k,name] of [['sfx','Tehosteet'],['music','Musiikki']]){const el=document.createElement('input');el.type='range';el.min=0;el.max=100;el.value=Math.round(sfx.getVol(k)*100);el.setAttribute('aria-label',name+', äänenvoimakkuus');
-    const v=row(name,el,el.value+' %');el.addEventListener('input',()=>{sfx.init();sfx.setVol(k,el.value/100);v.textContent=el.value+' %';if(k==='sfx')sfx.play('shoot',{vol:0.5});});}
-  setOverlay({title:'Asetukset',sub:'Verkkopelissä käytetään pelin luojan asetuksia. Muutokset tallentuvat tähän selaimeen.',settings:true,
-    buttons:[['Takaisin',showMenu],['Oletukset',()=>{resetSettings();showSettings();},1]]});}
+/* Asetukset ryhminä (SETTING_GROUPS): liukusäätimet, valintaruudut ja vaihtoehtopainikkeet sekä äänenvoimakkuudet.
+   Tallentuvat selaimeen; verkkopelissä käytetään pelin luojan asetuksia. Säädin, jonka valintaruutu (dep) ei ole päällä,
+   näkyy himmeänä. */
+let setUid=0,setTab='Ottelu';
+function showSettings(){ovSet.innerHTML='';const deps=[];
+  /* Välilehdet: yksi aihe kerrallaan, jotta kaikki mahtuu näkyviin ilman pitkää vieritystä. */
+  const tabs=[...new Set(SETTING_GROUPS.map(g=>g.tab)),'Äänet'],bar=document.createElement('div');bar.className='stabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Asetusten aiheet');{const row=document.createElement('div');row.className='stabrow';row.appendChild(bar);ovSet.appendChild(row);}
+  const showTab=name=>{setTab=name;for(const b of bar.children){const on=b.dataset.tab===name;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;}
+    for(const c of ovSet.querySelectorAll('.scard'))c.hidden=c.dataset.tab!==name;};
+  for(const t of tabs){const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.tab=t;b.setAttribute('role','tab');b.addEventListener('click',()=>showTab(t));
+    b.addEventListener('keydown',e=>{const i=tabs.indexOf(t),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.stopPropagation();const n=tabs[(i+d+tabs.length)%tabs.length];showTab(n);bar.querySelector(`[data-tab="${n}"]`).focus();});bar.appendChild(b);}
+  const refreshDeps=()=>{for(const [row,k] of deps){const off=!SET[k];row.classList.toggle('off',off);for(const el of row.querySelectorAll('input,button'))el.disabled=off;}};
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+  /* Kortti: otsikko ja kuvaus yläpalkissa, asetukset rivein. */
+  const card=(title,desc,tab)=>{const sec=el('section','scard');sec.dataset.tab=tab;sec.setAttribute('role','tabpanel');const hd=el('header','shead'),h=el('h3','',title);h.id='set'+(++setUid);sec.setAttribute('aria-labelledby',h.id);hd.appendChild(h);
+    if(desc)hd.appendChild(el('p','',desc));const body=el('div','sbody');sec.append(hd,body);ovSet.appendChild(sec);return body;};
+  /* Rivi: nimi ja selitys vasemmalla, säädin oikealla. */
+  const textBlock=(name,hint,forId)=>{const t=el('div','stext'),n=el(forId?'label':'span','sname',name);if(forId)n.htmlFor=forId;t.appendChild(n);if(hint)t.appendChild(el('span','shint',hint));return t;};
+  const slider=(body,name,hint,key,lo,hi,st,val,fmt,onInput)=>{const id='set'+(++setUid),row=el('div','sitem');
+    const ctl=el('div','sctl'),inp=el('input');inp.type='range';inp.id=id;inp.min=lo;inp.max=hi;inp.step=st;inp.value=val;inp.dataset.k=key;
+    const out=el('output','sval',fmt(val));out.htmlFor=id;inp.addEventListener('input',()=>{onInput(+inp.value);out.textContent=fmt(+inp.value);});
+    ctl.append(inp,out);row.append(textBlock(name,hint,id),ctl);body.appendChild(row);return row;};
+  for(const g of SETTING_GROUPS){const body=card(g.title,g.desc,g.tab);
+    for(const it of g.items){let row;
+      if(it.type==='check'){row=el('label','sitem stog');const inp=el('input','switch');inp.type='checkbox';inp.setAttribute('role','switch');inp.checked=!!SET[it.k];inp.dataset.k=it.k;
+        inp.addEventListener('change',()=>{SET[it.k]=inp.checked?1:0;saveSettings();refreshDeps();});
+        row.append(textBlock(it.name,it.hint),inp);body.appendChild(row);}
+      else if(it.type==='radio'){row=el('div','sitem');row.setAttribute('role','group');const t=textBlock(it.name,it.hint);const nm=t.firstChild;nm.id='set'+(++setUid);row.setAttribute('aria-labelledby',nm.id);
+        const seg=el('div','sctl seg');const sel=()=>{for(const x of seg.children)x.setAttribute('aria-pressed',+x.dataset.v===SET[it.k]?'true':'false');};
+        it.opts.forEach((o,i)=>{const b=el('button','',o);b.type='button';b.dataset.k=it.k;b.dataset.v=it.lo+i;b.addEventListener('click',()=>{SET[it.k]=it.lo+i;saveSettings();sel();});seg.appendChild(b);});
+        row.append(t,seg);body.appendChild(row);sel();}
+      else row=slider(body,it.name,it.hint,it.k,it.lo,it.hi,it.st,SET[it.k],it.fmt,v=>{SET[it.k]=v;saveSettings();});
+      if(it.dep){row.classList.add('sdep');deps.push([row,it.dep]);}}}
+  const body=card('Äänet','Äänenvoimakkuudet tallentuvat tähän selaimeen.','Äänet');
+  for(const [k,name,hint] of [['sfx','Äänitehosteet','Laukaukset, räjähdykset ja muut pelin äänet.'],['music','Musiikki','Valikon ja pelin taustamusiikki.']])
+    slider(body,name,hint,'vol-'+k,0,100,1,Math.round(sfx.getVol(k)*100),v=>v+' %',v=>{sfx.init();sfx.setVol(k,v/100);if(k==='sfx')sfx.play('shoot',{vol:0.5});});
+  refreshDeps();showTab(tabs.includes(setTab)?setTab:tabs[0]);
+  setOverlay({title:'Asetukset',sub:'Muutokset tallentuvat tähän selaimeen. Verkkopelissä käytetään pelin luojan asetuksia.',settings:true,
+    buttons:[['Takaisin',showMenu],['Palauta oletukset',()=>{resetSettings();showSettings();},1]]});}
+/* Muutosloki (src/changelog.js): versiot uusimmasta vanhimpaan. */
+function showChangelog(){ovLog.innerHTML='';
+  for(const e of CHANGELOG){const sec=document.createElement('section'),h=document.createElement('h3'),ul=document.createElement('ul');
+    h.textContent=`${e.v} – ${e.title}`;const d=document.createElement('span');d.className='cdate';d.textContent=e.date;h.appendChild(d);
+    for(const it of e.items){const li=document.createElement('li');li.textContent=it;ul.appendChild(li);}sec.append(h,ul);ovLog.appendChild(sec);}
+  setOverlay({title:'Muutokset',sub:`Nykyinen versio ${VERSION}`,log:true,buttons:[['Takaisin',showMenu]]});}
 /* Tekijät ja V-Wingin vapautusilmoitus, joka on säilytettävä pelin mukana. */
 function showCredits(){
   ovCred.textContent='Luolalentely on itsenäinen muunnelma, jonka innoittajana on Simo Siiriän V-Wing (1995–1997). '+
@@ -2906,7 +3367,7 @@ setBeamHook(addBeam);loadSettings();genLevel(randSeed());ships.push(new Ship(0),
 if(document.fonts&&document.fonts.load)document.fonts.load(`700 16px "Chakra Petch"`).catch(()=>{});
 requestAnimationFrame(loop);
 /* Testien käyttöön (tests/weapons.html). Peli ei käytä tätä itse. */
-window.__luola={STORM_T,botDebug,botInput,botState,resetBot,botPickWeapon,BOT_WEAPONS,ships,projs,hulks,parts,game,net,grid,aux,wakeRect,WEAPONS,explode,buildLevel,levelName,levelCount,bases,pads,flow,fgCol,XP,SET,beams,enemies,spawnEnemies,padState,coat,addCrit,clearCrits,CRIT_INFO,BREAK_N,
+window.__luola={tunnelEnd,hullHitAt,hurtEnemy,STORM_T,botDebug,botInput,botState,resetBot,botPickWeapon,BOT_WEAPONS,ships,projs,hulks,parts,game,net,grid,aux,wakeRect,WEAPONS,explode,buildLevel,levelName,levelCount,bases,pads,flow,fgCol,XP,SET,beams,enemies,spawnEnemies,padState,coat,addCrit,clearCrits,CRIT_INFO,BREAK_N,
   C:{get W(){return W;},get H(){return H;},EMPTY,WATER,EXPL,BASE,HARD,WOOD,RUBBLE,ICE}};
 
 })();
