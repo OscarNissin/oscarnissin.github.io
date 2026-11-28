@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Luolalentely">
+<meta name="theme-color" content="#05060b">
 <title>Luolalentely – kaksinpeli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +73,7 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
 .join input{font:inherit;font-size:22px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;width:8.5ch;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;text-align:center}
 .join input:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .stage.online .pad.p2{display:none}
+.stage.tsingle .pad{display:none}
 .note{font-size:clamp(11px,1.3vw,13px);color:#9aa3b8;margin:0 0 12px}
 .sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-bottom:14px}
 .sel > div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 10px;font-size:clamp(11px,1.4vw,14px);line-height:1.45}
@@ -153,6 +159,32 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
 .tgrid button.tuned::after{content:'';position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:#e98a24}
 .tgrid button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .sreset{margin-top:10px;align-self:flex-start;font-size:13px;padding:6px 12px}
+
+/* Kosketusohjaus yhdelle pelaajalle (src/touch.js): koko näkymän päällä, jotta ohjaimet mahtuvat myös pelialueen sivuille. */
+.tctl{position:fixed;inset:0;z-index:4;pointer-events:none}
+.tzone{position:absolute;left:0;top:44px;bottom:0;width:48%;pointer-events:auto;touch-action:none}
+.tbase{position:absolute;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(10,12,20,.25);display:none}
+.tbase.on{display:block}
+.tknob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.6)}
+.tbtns{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:180px;height:170px;pointer-events:none}
+.tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(10,12,20,.35);color:#fff;font:inherit;font-size:22px;padding:0;opacity:.75;-webkit-user-select:none;user-select:none}
+.tb.on{background:rgba(233,138,36,.75);border-color:#ffd08a}
+.tfire{right:0;bottom:0;width:84px;height:84px;font-size:28px}
+.tspec{right:92px;bottom:8px;width:66px;height:66px}
+.tej{right:14px;bottom:96px;width:50px;height:50px;font-size:20px}
+.tswap{right:84px;bottom:90px;width:50px;height:50px;font-size:20px}
+.toast{position:absolute;left:50%;top:44px;transform:translateX(-50%);max-width:min(92%,460px);background:rgba(8,10,18,.92);color:#e8ebf3;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.45;z-index:6;text-align:center}
+/* Puhelin vaakatasossa, koko näyttö tai Koti-valikosta avattu: pelialue täyttää ruudun korkeuden, sivuilla tilaa peukaloille. */
+@media (pointer:coarse) and (orientation:landscape){
+  body{background:#05060b}
+  .top,.hint{display:none!important}
+  .wrap{--stagew:min(100vw,calc(100vh * 5 / 3));padding:0;gap:0;min-height:100vh;justify-content:center}
+  .stage{border-radius:0;box-shadow:none}}
+@supports (height:100dvh){@media (pointer:coarse) and (orientation:landscape){.wrap{--stagew:min(100vw,calc(100dvh * 5 / 3));min-height:100dvh}}}
+:fullscreen body{background:#05060b}
+:fullscreen .top,:fullscreen .keys,:fullscreen .hint{display:none!important}
+:fullscreen .wrap{--stagew:min(100vw,calc(100vh * 5 / 3));padding:0;gap:0;min-height:100vh;justify-content:center}
+:fullscreen .stage{border-radius:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -168,6 +200,7 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
     <div class="mini">
       <button type="button" id="btnPause" aria-label="Tauko tai valikko">II</button>
       <button type="button" id="btnMute" aria-label="Äänet päälle tai pois">♪</button>
+      <button type="button" id="btnFull" aria-label="Koko näyttö">⛶</button>
     </div>
     <div class="overlay" id="overlay">
       <div class="panel">
@@ -203,6 +236,8 @@ button.b:focus-visible,.mini button:focus-visible{outline:2px solid #fff;outline
             <p><b>Räjähde</b> (asemien ytimet, muoviräjähde) hajoaa osumasta sirpaleiksi, jotka räjäyttävät lisää räjähdettä. Alustat räjähtävät, kun niitä ammutaan hetken; kotialustat kestävät paljon. Jää sulaa tulessa.</p>
             <h3>Lentäjä</h3>
             <p>Lentäjä hyppää ulos tuhoutuneesta aluksesta (tai uloshyppynäppäimellä, jolloin alus jää tyhjäksi). Ylös tarkoittaa työntönäppäintä (W, I tai ↑) ja alas omaa näppäintään (S, K tai ↓); aluksessa alas on lisäase. Kävele sivunäppäimillä ja hyppää ylös-näppäimellä (suunnan kanssa vinosti). Ylös ja alas yhtä aikaa heittää köyden liikesuuntaan. Köydessä sivunäppäimet keinuttavat, ylös kiipeää, alas laskee ja ylös+alas irrottaa. Alas avaa laskuvarjon, kun olet pudonnut hetken. Kaiva alas-näppäimellä: yksin suoraan alas, suunnan kanssa sivulle (jos edessä on seinä) tai vinosti alas. Lisäase kaivaa ylös, suunnan kanssa vinosti ylös. Vedessä ylös nostaa ja alas sukeltaa, mutta ilma loppuu pinnan alla. Pisteen saa vasta, kun vastustajan lentäjä kuolee; pelkkä aluksen tuhoaminen ei vielä riitä. Jos molemmat ovat lentäjinä eivätkä pääse liikkumaan, myrsky pyyhkii heidät noin 20 sekunnissa, eikä kumpikaan saa pistettä. Seiso kaksi sekuntia alustalla, niin saat uuden aluksen, tai nouse tyhjään alukseen.</p>
+            <h3>Kosketusnäyttö</h3>
+            <p>Kosketa näytön vasenta puolta: siihen ilmestyy joystick. Aluksella joystickin suunta kääntää aluksen, ja mitä pidemmälle sitä vetää, sitä enemmän alus kaasuttaa (lähellä keskikohtaa pelkkä kääntö). Oikealla ovat ammu (iso nappi), lisäase ja uloshyppy. Lentäjällä joystick kävelee sivuille, hyppää ylös ja kaivaa alas tai vinosti alas (myös laskuvarjo ja sukellus); lisäasenappi kaivaa ylös ja uloshyppynappi heittää köyden. Paikallisessa kaksinpelissä kummallakin on oma nappiristikko. Koko näytön painike on yläreunassa; iPhonessa lisää peli Koti-valikkoon (Jaa → Lisää Koti-valikkoon).</p>
             <h3>Tykkitornit ja H-wingit</h3>
             <p>Asetuksista voi lisätä kenttiin tykkitorneja (viisi tyyppiä: tykit, kranaatit, maasta nouseva ohjussiilo ja hitaasti tähtäävä hiukkassäde) ja tekoälyn ohjaamia H-wing-vartijoita. Ne ampuvat kumpaakin pelaajaa; H-wingit ampuvat myös lentäjää, tornit eivät. Varjotanssijan varjot hämäävät myös niitä. Tornit ja H-wingit voi ampua alas.</p>
             <h3>Tietokonevastustaja</h3>
@@ -2728,6 +2763,84 @@ function pilotBot(s,I,dt){const o=ships[1-s.id];
 function botDebug(x0,y0,x1,y1){buildNav();let n=0;for(let i=0;i<NW*NH;i++)if(nPass[i])n++;
   return {pass:n,path:(findPath(x0,y0,x1,y1)||[]).length};}
 
+/* ===== touch.js ===== */
+/* Kosketusohjaus yhdelle pelaajalle (tietokonetta vastaan ja verkkopeli): vasemmalla kelluva 360° joystick, oikealla
+   ammu, lisäase ja uloshyppy. Aluksessa joystickin suunta kääntää aluksen siihen suuntaan ja poikkeama kaasuttaa
+   (pieni poikkeama = pelkkä kääntö, välillä työntö pulssitettuna, reunalla täysi työntö). Lentäjällä joystick on
+   kahdeksansuuntainen: sivut kävelevät, ylös hyppää ja kiipeää, alas ja vinosti alas kaivaa (myös laskuvarjo ja sukellus);
+   lisäase kaivaa ylös ja uloshyppynappi heittää köyden (ylös+alas). Varjotanssijalla näkyy paikanvaihtonappi.
+   Paikallisessa kaksinpelissä käytetään ui.js:n vanhoja nappiristikoita.
+   Joystick tuottaa samat näppäintilat kuin näppäimistö (touchInput), joten verkko ja botti eivät tarvitse muutoksia. */
+
+const TS={on:false,sx:0,sy:0,dx:0,dy:0,id:-1,fire:false,special:false,eject:false,ejectP:false,swap:false,duty:0};
+const touchState=TS;
+const STICK_R=58;            // joystickin säde CSS-pikseleinä
+const T_DEAD=0.18,T_THR0=0.45,T_THR1=0.9,T_AIM=0.06,T_PIL=0.38;
+
+const tWrap=d=>{while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;};
+/* Lisää kosketuksen näppäintilat inp-olioon (näppäimistö toimii yhä rinnalla). s = oma pelaajaolio. */
+function touchInput(inp,s){
+  const o={...inp};
+  if(TS.fire)o.fire=true;
+  if(TS.special)o.special=true;
+  const pil=s.mode==='pilot';
+  if(TS.ejectP){if(pil){}else o.eject=true;TS.ejectP=false;}
+  if(pil&&TS.eject){o.thrust=true;o.down=true;}
+  if(TS.swap&&!pil){o.left=true;o.right=true;}
+  if(TS.on){const d=Math.min(1,Math.hypot(TS.dx,TS.dy)/STICK_R);
+    if(d>T_DEAD){const ta=Math.atan2(TS.dy,TS.dx);
+      if(pil){const cx=Math.cos(ta),cy=Math.sin(ta);if(d>T_PIL){
+        if(cx>T_PIL)o.right=true;else if(cx<-T_PIL)o.left=true;
+        if(cy<-T_PIL)o.thrust=true;else if(cy>T_PIL)o.down=true;}}
+      else{const diff=tWrap(ta-s.a);
+        if(diff>T_AIM)o.right=true;else if(diff<-T_AIM)o.left=true;
+        /* Työntö vain, kun keula osoittaa suunnilleen joystickin suuntaan; välialueella pulssitettuna. */
+        if(Math.abs(diff)<Math.PI/2&&d>T_THR0){const duty=Math.min(1,(d-T_THR0)/(T_THR1-T_THR0));
+          TS.duty+=duty;if(TS.duty>=1){TS.duty-=1;o.thrust=true;}}}}}
+  return o;}
+/* Onko kosketusohjaus käytössä tälle pelille (kosketusnäyttö ja yksi pelaaja tällä laitteella). */
+function touchSingle(){return net.mode!=='local'||!!game.bot;}
+
+let tEls=null;const tStage=document.getElementById('stage');
+function tBtn(cls,lab,aria,on,off){const b=document.createElement('button');b.type='button';b.className='tb '+cls;b.textContent=lab;b.setAttribute('aria-label',aria);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}b.classList.add('on');on();});
+  const up=()=>{b.classList.remove('on');off();};
+  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
+  b.addEventListener('contextmenu',e=>e.preventDefault());return b;}
+function initTouch(onFirst){
+  const root=document.createElement('div');root.className='tctl';root.hidden=true;
+  const zone=document.createElement('div');zone.className='tzone';
+  const base=document.createElement('div');base.className='tbase';const knob=document.createElement('div');knob.className='tknob';base.appendChild(knob);
+  zone.appendChild(base);
+  const place=()=>{base.style.left=TS.sx+'px';base.style.top=TS.sy+'px';
+    const d=Math.hypot(TS.dx,TS.dy),k=d>STICK_R?STICK_R/d:1;knob.style.transform=`translate(${TS.dx*k}px,${TS.dy*k}px)`;};
+  zone.addEventListener('pointerdown',e=>{if(TS.id>=0)return;e.preventDefault();try{zone.setPointerCapture(e.pointerId);}catch(_){}
+    TS.id=e.pointerId;TS.on=true;TS.sx=e.clientX;TS.sy=e.clientY;TS.dx=0;TS.dy=0;base.classList.add('on');place();onFirst();});
+  zone.addEventListener('pointermove',e=>{if(e.pointerId!==TS.id)return;e.preventDefault();TS.dx=e.clientX-TS.sx;TS.dy=e.clientY-TS.sy;
+    /* Kelluva: jos sormi menee kauas, keskikohta seuraa perässä. */
+    const d=Math.hypot(TS.dx,TS.dy),m=STICK_R*1.6;if(d>m){TS.sx+=TS.dx*(1-m/d);TS.sy+=TS.dy*(1-m/d);TS.dx=e.clientX-TS.sx;TS.dy=e.clientY-TS.sy;}place();});
+  const end=e=>{if(e.pointerId!==TS.id)return;TS.id=-1;TS.on=false;TS.dx=TS.dy=0;base.classList.remove('on');};
+  zone.addEventListener('pointerup',end);zone.addEventListener('pointercancel',end);zone.addEventListener('lostpointercapture',end);
+  zone.addEventListener('contextmenu',e=>e.preventDefault());
+  const pad=document.createElement('div');pad.className='tbtns';
+  const fire=tBtn('tfire','●','Ammu',()=>{TS.fire=true;onFirst();},()=>{TS.fire=false;});
+  const spec=tBtn('tspec','★','Lisäase',()=>{TS.special=true;onFirst();},()=>{TS.special=false;});
+  const ej=tBtn('tej','⏏','Hyppää ulos',()=>{TS.eject=true;TS.ejectP=true;},()=>{TS.eject=false;});
+  const swap=tBtn('tswap','⇄','Vaihda paikkaa varjon kanssa',()=>{TS.swap=true;},()=>{TS.swap=false;});
+  pad.append(swap,ej,spec,fire);root.append(zone,pad);document.body.appendChild(root);
+  tEls={root,spec,ej,swap,fire,last:''};}
+/* Päivittää näkyvyyden ja nappien merkinnät (kutsutaan joka ruudulla). me = oma pelaajaolio tai null. */
+function updateTouch(me,coarse,overlayOpen){if(!tEls)return;
+  if(tStage)tStage.classList.toggle('tsingle',touchSingle());
+  const show=coarse&&touchSingle()&&game.state==='play'&&!overlayOpen&&!!me;
+  if(tEls.root.hidden===show)tEls.root.hidden=!show;
+  if(!show){if(TS.on||TS.fire||TS.special){TS.on=false;TS.id=-1;TS.fire=TS.special=TS.eject=TS.swap=false;}return;}
+  const pil=me.mode==='pilot',sh=!pil&&WEAPONS[me.weapon]&&WEAPONS[me.weapon].id==='shadow';
+  const key=(pil?'p':'s')+(sh?'h':'');if(key===tEls.last)return;tEls.last=key;
+  tEls.spec.textContent=pil?'⤒':'★';tEls.spec.setAttribute('aria-label',pil?'Kaiva ylös':'Lisäase');
+  tEls.ej.textContent=pil?'⟋':'⏏';tEls.ej.setAttribute('aria-label',pil?'Köysi':'Hyppää ulos');
+  tEls.swap.hidden=!sh;}
+
 /* ===== net.js ===== */
 /* Verkkopeli (PeerJS). Isäntä on auktoriteetti osumille, pisteille, aseille ja maastolle.
    Viestit: i = liittyjän syöte, s = tilannekuva, x = räjähdys, n = napalm, imp = tönäisy,
@@ -3116,8 +3229,13 @@ function render(el){
 /* Versionumero ja muutosloki. Ainoa lähde: peli näyttää nämä valikon kohdassa Muutokset, ja build.py kirjoittaa niistä
    tiedoston CHANGELOG.md. Uusin versio ensin. Data on JSON-muotoista (lainausmerkit), jotta build.py voi lukea sen.
    Jokainen pelaajalle näkyvä muutos kirjataan tänne ja VERSION nostetaan (pieni muutos 0.8.1, uusi ominaisuus 0.9.0). */
-const VERSION="0.14.1";
+const VERSION="0.15.0";
 const CHANGELOG=[
+  {"v":"0.15.0","date":"27.11.2026","title":"Kosketusohjaus ja koko näyttö",
+   "items":["Uusi kosketusohjaus (tietokonetta vastaan ja verkkopelissä): vasemman peukalon 360° joystick kääntää aluksen osoitettuun suuntaan ja kaasuttaa sitä enemmän, mitä pidemmälle sitä vetää. Oikealla ammu, lisäase ja uloshyppy; varjotanssijalla lisäksi paikanvaihtonappi.",
+     "Lentäjä kosketuksella: joystick kävelee, hyppää (ylös), kaivaa (alas tai vinosti alas) ja avaa laskuvarjon; lisäasenappi kaivaa ylös ja uloshyppynappi heittää köyden.",
+     "Koko näytön painike. iPhonessa, jonka Safari ei salli koko näyttöä, painike neuvoo lisäämään pelin Koti-valikkoon, josta se aukeaa ilman osoitepalkkia.",
+     "Puhelin vaakatasossa: pelialue täyttää koko korkeuden, ja ohjaimet ovat sen sivuilla."]},
   {"v":"0.14.1","date":"27.11.2026","title":"Kaikki aseet säädettäviksi",
    "items":["Aseiden säätövalikossa on nyt asekohtaisia arvoja kaikille 33 aseelle: räjähdysten säteet, vahingot ja sirpaleiden määrät (myös ohjus, reittipisteohjus, miinat ja palopommi), nopeudet, haulikon haulit ja hajonta, D.A.R.T:n ja kuolonpyörijän arvot, madonreikä, kauko-ohjaus, varjo ym."]},
   {"v":"0.14.0","date":"27.11.2026","title":"Aseiden säädöt",
@@ -3395,7 +3513,26 @@ function initUI(){
       b.addEventListener('contextmenu',e=>e.preventDefault());
       pad.appendChild(b);}
     touchWrap.appendChild(pad);}
+  initTouch(()=>sfx.init());
+  initFullscreen();
 }
+/* Koko näyttö: Fullscreen API (Android, iPad, tietokone). iPhonen Safari ei tue sitä, joten siellä neuvotaan lisäämään
+   peli Koti-valikkoon; sieltä avattuna se aukeaa ilman osoitepalkkia (apple-mobile-web-app-capable index.html:ssä). */
+function initFullscreen(){const b=document.getElementById('btnFull'),de=document.documentElement;
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+  if(standalone){b.hidden=true;return;}
+  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  b.addEventListener('click',()=>{b.blur();sfx.init();
+    if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+    const rq=de.requestFullscreen||de.webkitRequestFullscreen;
+    if(rq){try{const r=rq.call(de,{navigationUI:'hide'});const lock=()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(_){}};
+        if(r&&r.then)r.then(lock,()=>toast(FS_HELP));else lock();}catch(_){toast(FS_HELP);}}
+    else toast(FS_HELP);});
+  const upd=()=>{b.textContent=fsEl()?'⤡':'⛶';};document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);}
+const FS_HELP='iPhonen Safari ei salli koko näyttöä verkkosivulle. Napauta Jaa-painiketta ja valitse Lisää Koti-valikkoon: sieltä avattuna peli täyttää koko näytön ilman osoitepalkkia.';
+function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.getElementById('stage').appendChild(el);
+    el.addEventListener('click',()=>{el.hidden=true;});}
+  el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;},9000);}
 
 /* ===== loop.js ===== */
 /* Pelisilmukka: kiinteä 60 Hz:n askel. Paikallinen peli ja isäntä ajavat tick(), liittyjä guestTick(). */
@@ -3420,8 +3557,8 @@ function stormTick(dt){const [a,b]=ships,st=game.storm||(game.storm={t:0,p:null,
     for(const s of ships)s.spawn();}}
 function tick(dt){
   buildAttractors();
-  if(net.mode==='local'){if(game.bot){ships[0].inp=game.bot===2?botInput(ships[0],dt):readKeys(KALL);ships[1].inp=botInput(ships[1],dt);}else{ships[0].inp=readKeys(K0);ships[1].inp=readKeys(K1);}}
-  else{ships[0].inp=readKeys(KALL);const b=net.rin?net.rin.b:0;ships[1].inp={thrust:!!(b&1),left:!!(b&2),right:!!(b&4),fire:!!(b&8),special:!!(b&16),eject:!!(b&32),down:!!(b&64)};}
+  if(net.mode==='local'){if(game.bot){ships[0].inp=game.bot===2?botInput(ships[0],dt):touchInput(readKeys(KALL),ships[0]);ships[1].inp=botInput(ships[1],dt);}else{ships[0].inp=readKeys(K0);ships[1].inp=readKeys(K1);}}
+  else{ships[0].inp=touchInput(readKeys(KALL),ships[0]);const b=net.rin?net.rin.b:0;ships[1].inp={thrust:!!(b&1),left:!!(b&2),right:!!(b&4),fire:!!(b&8),special:!!(b&16),eject:!!(b&32),down:!!(b&64)};}
   ships[0].shipKeys();ships[1].shipKeys();
   applyRemoteControl();
   ships[0].update(dt);
@@ -3435,7 +3572,7 @@ function tick(dt){
 function guestTick(dt){
   buildAttractors();
   const me=ships[1],o=ships[0];
-  me.inp=readKeys(KALL);me.shipKeys();
+  me.inp=touchInput(readKeys(KALL),me);me.shipKeys();
   /* Uloshyppy lähetetään usean viestin ajan, ettei se huku, jos isäntä ei ehdi lukea jokaista viestiä. */
   if(me.inp.eject&&me.mode==='ship')net.ejectT=6;if(net.ejectT>0)net.ejectT--;
   /* Oma lisäase: ääni ja jatkuvien aseiden suihku ennakoidaan heti, vaikutukset päättää isäntä. */
@@ -3481,7 +3618,10 @@ let last=performance.now(),acc=0;const DT=1/60;
 function resetClock(){last=performance.now();}
 function loop(now){requestAnimationFrame(loop);let el=(now-last)/1000;last=now;if(el>0.1)el=0.1;if(el<0)el=0;
   acc+=el;let n=0;while(acc>=DT&&n<4){if(game.state==='play'){if(net.mode==='guest')guestTick(DT);else tick(DT);}else if(game.state!=='pause')ambient(DT);acc-=DT;n++;}if(n>=4)acc=0;
-  render(el);}
+  render(el);
+  updateTouch(game.state==='play'?ships[net.mode==='guest'?1:0]:null,COARSE.matches,!OVL.hidden);}
+/* ?touch=1 pakottaa kosketusohjaimet näkyviin myös hiirellä (testaus). */
+const COARSE=/[?&]touch=1/.test(location.search)?{matches:true}:matchMedia('(pointer:coarse)'),OVL=document.getElementById('overlay');
 
 /* ===== main.js ===== */
 /* Käynnistys. */
@@ -3492,7 +3632,7 @@ setBeamHook(addBeam);loadSettings();loadTune();genLevel(randSeed());ships.push(n
 if(document.fonts&&document.fonts.load)document.fonts.load(`700 16px "Chakra Petch"`).catch(()=>{});
 requestAnimationFrame(loop);
 /* Testien käyttöön (tests/weapons.html). Peli ei käytä tätä itse. */
-window.__luola={TUNE,tuneParams,tunnelEnd,hullHitAt,hurtEnemy,STORM_T,botDebug,botInput,botState,resetBot,botPickWeapon,BOT_WEAPONS,ships,projs,hulks,parts,game,net,grid,aux,wakeRect,WEAPONS,explode,buildLevel,levelName,levelCount,bases,pads,flow,fgCol,XP,SET,beams,enemies,spawnEnemies,padState,coat,addCrit,clearCrits,CRIT_INFO,BREAK_N,
+window.__luola={touchInput,touchState,TUNE,tuneParams,tunnelEnd,hullHitAt,hurtEnemy,STORM_T,botDebug,botInput,botState,resetBot,botPickWeapon,BOT_WEAPONS,ships,projs,hulks,parts,game,net,grid,aux,wakeRect,WEAPONS,explode,buildLevel,levelName,levelCount,bases,pads,flow,fgCol,XP,SET,beams,enemies,spawnEnemies,padState,coat,addCrit,clearCrits,CRIT_INFO,BREAK_N,
   C:{get W(){return W;},get H(){return H;},EMPTY,WATER,EXPL,BASE,HARD,WOOD,RUBBLE,ICE}};
 
 })();
