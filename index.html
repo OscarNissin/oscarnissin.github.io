@@ -141,7 +141,7 @@ document.querySelectorAll(".tool-version[data-src]").forEach(function (el) {
     .then(function (v) {
       if (!v || !v.version) return;
       var p = String(v.date || "").split("-");
-      var date = p.length === 3 ? (+p[2]) + "." + (+p[1]) + "." + p[0] : "";
+      var date = p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : "";
       el.textContent = "v" + v.version + (date ? ", updated " + date : "");
     })
     .catch(function () {});
