@@ -2,6 +2,25 @@
 <html lang="fi">
 <head>
 <meta charset="utf-8">
+<script>
+// Sovellus on siirtynyt osoitteeseen https://stats.pilke.dev/. Selaimen muisti on osoitekohtainen, joten tallennettu ottelu
+// ja kieli viedään mukana osoitteen #-osassa (ei lähde palvelimelle). ?vanha jättää ohjauksen väliin.
+(function () {
+  if (/[?&]vanha(=|&|$)/.test(location.search)) return;
+  var url = 'https://stats.pilke.dev/';
+  try {
+    var game = localStorage.getItem('bbstats-v1'), lang = localStorage.getItem('bbstats-lang');
+    if (game || lang) {
+      var bytes = new TextEncoder().encode(JSON.stringify({ v: 1, game: game, lang: lang })), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      url += '#siirto=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+  } catch (e) {
+    alert('Tallennetun ottelun siirto epäonnistui (' + e.message + '). Vanha sivu: ' + location.pathname + '?vanha');
+  }
+  location.replace(url);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Koripallotilastot</title>
 <link rel="manifest" href="manifest.webmanifest">
