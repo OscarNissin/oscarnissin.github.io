@@ -9,3 +9,5 @@ Vanha GitHub Pages -sivu. Sivusto on siirtynyt osoitteeseen https://pilke.dev (2
 
 Ohjaus on tiedostossa `ohjaus.js`: se vie selaimeen tallennetut tiedot mukana, ja `?vanha` osoitteen perässä avaa vanhan sivun.
 `mqttdash/`, `demotestform/` ja `Demo 0 Test Record Form/` toimivat edelleen täällä.
+
+`vapaala/` on Vapaalan hallin 3D-malli (https://oscarnissin.github.io/vapaala/). Se julkaistaan tarkoituksella täällä eikä pilke.devissä, jotta se aukeaa myös verkoissa, jotka estävät .dev-osoitteet.
